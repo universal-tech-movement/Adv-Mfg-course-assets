@@ -1,0 +1,229 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Part 1 | Module 2: Personal Protective Equipment (PPE)</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Montserrat:ital,wght@0,400;0,600;0,700;0,800;1,400&display=swap" rel="stylesheet">
+<style>:root{--navy:#123A5C;--deep:#0B2C47;--teal:#7FCDCB;--tealtext:#2A7F7C;--yellow:#F5C518;--grey:#5F6672;--card:#F5F8FA;--strip:#E8ECEF;--border:#DDE4EA;--muted:#A9B6C2;--green:#2D7D46;--red:#B03A2E;--amber:#8A6500}
+*{box-sizing:border-box}
+body{margin:0;font-family:'Montserrat',Arial,sans-serif;color:var(--navy);background:#fff;line-height:1.6;font-size:16px}
+a{color:var(--navy)}
+.skip{position:absolute;left:-999px}.skip:focus{left:12px;top:12px;background:var(--yellow);padding:8px 12px;z-index:10}
+.top{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;padding:14px 32px;border-bottom:1px solid var(--border)}
+.brand{display:flex;align-items:center;gap:10px;font-weight:800;font-size:12px;letter-spacing:.08em}
+.course{font-size:11px;font-weight:700;letter-spacing:.08em;color:var(--grey)}
+.progress{display:flex;align-items:center;gap:14px;padding:10px 32px;background:var(--card);border-bottom:1px solid var(--border);flex-wrap:wrap}
+.plabel{font-size:11px;font-weight:800;letter-spacing:.12em}
+.track{flex:1;min-width:140px;height:10px;background:var(--border);border-radius:5px;overflow:hidden}
+.fill{height:100%;background:var(--yellow)}
+.ptext{font-size:13px;font-weight:700}
+.hero{background:var(--deep);color:#fff;display:flex;justify-content:space-between;align-items:center;padding:48px 32px;gap:24px}
+.heroin{max-width:720px}
+.eyebrow{font-size:12px;font-weight:800;letter-spacing:.16em;color:var(--tealtext);margin-bottom:6px}
+.eyebrow.light{color:var(--teal)}
+.pill{display:inline-block;background:var(--yellow);color:var(--deep);font-weight:800;font-size:12px;letter-spacing:.08em;border-radius:20px;padding:5px 16px;margin:6px 0 10px}
+h1{font-size:44px;line-height:1.15;margin:8px 0;color:#fff}
+.sub{font-size:18px;color:#fff;margin:0 0 18px}
+.meta{list-style:none;padding:0;margin:0;display:flex;flex-wrap:wrap;gap:10px}
+.meta li{border:1px solid #27435C;border-radius:20px;padding:5px 14px;font-size:13px;color:#DDE4EA}
+.chev{width:220px;flex-shrink:0}
+.tracker{position:sticky;top:0;z-index:5;display:flex;gap:6px;padding:10px 32px;background:#fff;border-bottom:1px solid var(--border);overflow-x:auto}
+.tracker a{font-size:11px;font-weight:700;letter-spacing:.1em;text-decoration:none;color:var(--grey);padding:6px 10px;border-bottom:4px solid var(--border);white-space:nowrap}
+.tracker a:hover,.tracker a:focus{color:var(--navy);border-bottom-color:var(--yellow)}
+main{max-width:1040px;margin:0 auto;padding:12px 24px 40px}
+.sec{padding:34px 0;border-bottom:1px solid var(--border)}
+h2{font-size:28px;line-height:1.25;margin:0 0 16px}
+h3{font-size:18px;margin:0 0 10px}
+h4{font-size:16px;margin:0 0 6px}
+.body p{max-width:760px}
+.q{margin-bottom:2px}
+.card{background:var(--card);border:1px solid var(--border);border-radius:10px;padding:20px 22px}
+.card.hi{background:var(--navy);color:#fff;border-color:var(--navy)}
+.card.hi h4{color:var(--yellow)}
+.cq{font-weight:600}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:20px}
+.three,.cards3{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin:18px 0}
+.checks{padding-left:0;list-style:none}.checks li{padding-left:28px;position:relative;margin:6px 0}.checks li:before{content:"✓";position:absolute;left:4px;color:var(--green);font-weight:800}
+.roadmap{list-style:none;padding:0;margin:0}.roadmap li{display:grid;grid-template-columns:26px 74px 1fr auto;gap:8px;align-items:center;padding:7px 0;border-bottom:1px solid var(--border);font-size:14px}
+.rk{font-weight:800;font-size:11px;letter-spacing:.08em;color:var(--tealtext)}.rmin{color:var(--grey);font-size:13px}
+.callout{border-radius:10px;padding:14px 18px;margin:16px 0;max-width:800px}
+.callout.key{background:var(--strip)}.callout.warn{background:#FFF6D6}.callout.ex{background:var(--card);border:1px solid var(--border)}
+ol.steps{padding-left:22px}ol.steps li{margin:8px 0}
+.flow{list-style:none;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:12px;margin:20px 0}
+.flow li{background:var(--card);border:1px solid var(--border);border-radius:10px;padding:14px;display:flex;flex-direction:column;gap:4px}
+.flow small{color:var(--grey)}
+.num{display:inline-flex;align-items:center;justify-content:center;width:30px;height:30px;border-radius:50%;background:var(--navy);color:var(--yellow);font-weight:800;font-size:14px;margin-right:10px;flex-shrink:0}
+.viz{margin:20px 0}.viz figcaption{font-size:13px;color:var(--grey);margin-top:6px}
+.chart{width:100%;height:auto;background:#fff;border:1px solid var(--border);border-radius:10px}
+.chart .ax{font-size:11px;fill:var(--grey);font-family:inherit}.chart .lim{font-size:11px;font-weight:700;font-family:inherit}
+svg .lab{font-size:13px;font-weight:700;fill:var(--navy);font-family:inherit}svg .ax{font-size:11px;fill:var(--grey);font-family:inherit}svg .lim{font-size:12px;font-weight:800;font-family:inherit}
+.datatable{font-size:13px;margin-top:6px}.datatable table{border-collapse:collapse;margin-top:6px;overflow-x:auto;display:block}.datatable th,.datatable td{border:1px solid var(--border);padding:4px 7px;text-align:center}
+.chart circle[data-hl="1"].show{fill:var(--red);r:7}
+.chip{display:inline-block;border-radius:16px;padding:4px 14px;font-size:12px;font-weight:800;letter-spacing:.06em;margin-bottom:10px;color:#fff}
+.z-acc{background:var(--green)}.z-rew{background:var(--yellow);color:var(--deep)}.z-rej{background:var(--red)}
+.note{background:var(--strip);border-radius:10px;padding:12px 16px}
+.ncr{border:2px solid var(--navy);border-radius:10px;padding:14px 18px;max-width:520px}.ncrhead{font-weight:800;font-size:13px;letter-spacing:.06em;margin-bottom:8px}
+.ncrrow{display:flex;gap:10px;align-items:flex-end;margin:8px 0;font-size:14px}.ncrrow span:first-child{width:130px}.ncrrow .line{flex:1;border-bottom:1px solid var(--muted);height:18px}
+.video{background:var(--card);border:1px solid var(--border);border-radius:10px;padding:18px 20px;margin-bottom:18px}
+.vbadge{font-size:11px;font-weight:800;letter-spacing:.1em;color:var(--tealtext)}
+.vplaceholder{background:var(--deep);color:#fff;border-radius:8px;padding:28px 20px;margin:10px 0;font-size:14px}
+details summary{cursor:pointer;font-weight:700}
+details summary h2{display:inline;font-size:22px}
+.lead{font-size:17px}.small{font-size:13px;color:var(--grey)}
+.act-item,.q-item{background:var(--card);border:1px solid var(--border);border-radius:10px;padding:18px 20px;margin:16px 0}
+.stem{display:flex;align-items:flex-start;font-weight:600;margin:0 0 12px}
+.opts{display:flex;flex-wrap:wrap;gap:10px}.q-item .opts{flex-direction:column}
+.opt,.btn,.chk-lim{font:inherit;font-size:15px;text-align:left;background:#fff;color:var(--navy);border:2px solid var(--border);border-radius:8px;padding:10px 14px;cursor:pointer}
+.opt:hover,.opt:focus,.btn:focus,.chk-lim:focus{border-color:var(--navy);outline:3px solid var(--yellow);outline-offset:1px}
+.opt.right{border-color:var(--green);background:#E3F2E7}.opt.wrong{border-color:var(--red);background:#F9E3E0}
+.opt:disabled{cursor:default}
+.btn,.chk-lim{background:var(--navy);color:#fff;border-color:var(--navy);font-weight:700}
+.fb{margin:10px 0 0;font-size:15px}.fb.hint{color:var(--amber)}.fb.ok{color:var(--green)}.fb.reveal{color:var(--red)}
+.limits{display:flex;flex-wrap:wrap;gap:14px;align-items:flex-end;margin-bottom:6px}.limits label{display:flex;flex-direction:column;font-size:13px;font-weight:700}
+.limits input{font:inherit;padding:8px;border:2px solid var(--border);border-radius:8px;width:150px;margin-top:4px}
+.result{margin-top:20px;font-size:18px;font-weight:700}
+.complete{background:var(--deep);color:#fff;border-radius:14px;padding:34px 32px;margin:34px 0}.complete h2{color:#fff}.upnext{color:var(--yellow);font-weight:800;font-size:18px}
+.terms dt{font-weight:800;margin-top:12px}.terms dd{margin:2px 0 0}
+.sources li{margin:8px 0;font-size:14px;word-break:break-word}
+sup a{text-decoration:none;font-weight:700;color:var(--tealtext)}
+.foot{border-top:1px solid var(--border);padding:16px 32px;font-size:12px;color:var(--grey)}
+@media(max-width:760px){.two,.three,.cards3{grid-template-columns:1fr}.hero{flex-direction:column;align-items:flex-start;padding:32px 16px}h1{font-size:32px}.chev{width:140px}.top,.progress,.tracker{padding-left:16px;padding-right:16px}main{padding:8px 16px 32px}.roadmap li{grid-template-columns:26px 1fr auto}.rk{display:none}}
+@media print{.tracker,.skip{display:none}}
+[hidden]{display:none!important}
+
+.cards4{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin:18px 0}.cards2{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin:18px 0}
+.cards4 .card,.cards3 .card,.cards2 .card{margin:0}
+.tablewrap{overflow-x:auto;margin:16px 0}
+table.cmp{border-collapse:collapse;width:100%;font-size:14px;min-width:520px}
+table.cmp th,table.cmp td{border:1px solid var(--border);padding:9px 11px;text-align:left;vertical-align:top}
+table.cmp thead th{background:var(--navy);color:#fff;font-weight:700}
+table.cmp tbody th{background:var(--card);color:var(--navy);font-weight:700;white-space:nowrap}
+table.cmp tbody tr:nth-child(even) td{background:#FAFBFC}
+@media(max-width:900px){.cards4{grid-template-columns:1fr 1fr}}
+@media(max-width:560px){.cards4,.cards2{grid-template-columns:1fr}}
+
+.quiz-card{background:var(--card);border:1px solid var(--border);border-radius:10px;padding:18px 20px;margin:16px 0}
+.quiz-card .opts{flex-direction:column}
+.quiz-feedback{margin:10px 0 0;font-size:15px}.quiz-feedback.hint{color:var(--amber)}.quiz-feedback.ok{color:var(--green)}.quiz-feedback.reveal{color:var(--red)}
+a.cite{text-decoration:none;font-weight:700;color:var(--tealtext)}
+table.code code{font-family:Consolas,'Courier New',monospace;font-size:15px}
+table.cmp caption{caption-side:top;text-align:left;margin-bottom:6px;font-weight:700}
+.tour{display:flex;flex-wrap:wrap;gap:10px;margin:14px 0}
+.tourpanel{background:var(--strip);border-radius:10px;padding:12px 16px;min-height:52px;max-width:800px}
+.tour .opt[aria-pressed="true"]{border-color:var(--navy);background:#FFF6D6}
+.timeline{list-style:none;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin:14px 0}
+.timeline li{border:2px dashed var(--border);border-radius:10px;padding:10px;min-height:64px;font-size:14px}
+.timeline li.filled{border-style:solid;border-color:var(--green);background:#E3F2E7}
+.timeline .tn{font-weight:800;color:var(--tealtext);font-size:12px;letter-spacing:.08em;display:block}
+.datatable caption{text-align:left}
+.card.hi .small{color:#DDE4EA}.card.hi a.cite{color:#7FCDCB}.card.hi .cq{color:#fff}
+.act-item .stem{white-space:pre-line}.mathbox{font-size:17px;font-weight:600}
+.flipbtn{margin-top:8px}.flipans{margin-top:8px;font-weight:600}
+
+.cards3 .card ul,.cards2 .card ul{padding-left:18px;margin:6px 0}.card.hi li{color:#fff}
+.spotlist,.gear ul{list-style:none;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:10px 0 18px}
+.spotlist li,.gear li{border:2px dashed var(--border);border-radius:8px;padding:8px 10px;font-size:14px}
+.gear li.set{border-style:solid;border-color:var(--green);background:#E3F2E7}.gear{background:var(--card);border:1px solid var(--border);border-radius:12px;padding:12px 16px;margin:14px 0}
+.gear h3{margin:0 0 6px;font-size:16px}
+.parts{list-style:none;padding:0;display:grid;gap:6px}.parts li{background:var(--card);border:1px solid var(--border);border-radius:8px;padding:8px 12px}
+.parts li.start{background:var(--navy);color:#fff}.parts .pn{font-weight:800;color:var(--tealtext);margin-right:8px}.parts li.start .pn{color:#F5C518}
+.golink{display:inline-block;background:#F5C518;color:#0B2C47;font-weight:800;border-color:#F5C518}
+@media (max-width:700px){.spotlist,.gear ul{grid-template-columns:1fr}}
+</style></head><body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="top"><div class="brand"><svg width="22" height="17" viewBox="0 0 22 17" aria-hidden="true"><path d="M0 0h11l11 8.5L11 17H0l11-8.5z" fill="#7FCDCB"/></svg><span>UNIVERSAL TECH MOVEMENT</span></div>
+<div class="course">Advanced Manufacturing Foundations Course  |  PART 1  |  MODULE 2 OF 3</div></header>
+<div class="progress-wrap"><div class="progress" aria-label="Part 1 progress"><div class="plabel">PART 1 PROGRESS</div><div class="track"><div class="fill progress-fill" style="width:66%"></div></div><div class="ptext">Module 2 of 3 - 66%</div></div></div>
+<div class="hero"><div class="heroin"><div class="eyebrow light">PART 1  |  MANUFACTURING SAFETY &amp; OSHA FUNDAMENTALS</div><span class="pill">MODULE 2 OF 3</span>
+<h1>Personal Protective Equipment (PPE)</h1><p class="sub">The right gear for the job, every time</p>
+<ul class="meta"><li>⏱ About 1 hour</li><li>✅ Passing score: 75%</li><li>🎯 5-question learning check</li><li>No prior experience needed</li></ul></div>
+<svg class="chev" viewBox="0 0 220 120" aria-hidden="true"><path d="M0 0h60l50 60-50 60H0l50-60z" fill="#fff"/><path d="M90 0h60l50 60-50 60H90l50-60z" fill="#7FCDCB"/></svg></div>
+<nav class="tracker" aria-label="Module sections"><a href="#sec1">WHAT IT IS</a><a href="#sec2">RIGHT GEAR</a><a href="#sec3">LAST LINE</a><a href="#sec4">FIT AND CARE</a><a href="#quiz">LEARNING CHECK</a></nav>
+<main id="main">
+<section class="sec intro"><div class="two"><div class="card"><div class="eyebrow">WHAT YOU WILL LEARN</div><h3>By the end of this module, you will be able to:</h3><ul class="checks"><li>Name the main types of PPE</li><li>Explain when and why PPE is required</li><li>Match PPE to job tasks and hazards</li><li>Explain what can happen when PPE is skipped</li></ul></div>
+<div class="card"><div class="eyebrow">MODULE ROADMAP</div><h3>Here is what you will do</h3><ol class="roadmap"><li><span class="ricon" aria-hidden="true">▶</span><span class="rk">Watch</span><span class="rt">Gear Up Right</span><span class="rmin">3 min</span></li><li><span class="ricon" aria-hidden="true">📄</span><span class="rk">Read</span><span class="rt">What PPE Is</span><span class="rmin">6 min</span></li><li><span class="ricon" aria-hidden="true">📄</span><span class="rk">Read</span><span class="rt">The Right Gear</span><span class="rmin">10 min</span></li><li><span class="ricon" aria-hidden="true">📄</span><span class="rk">Read</span><span class="rt">The Last Line of Defense</span><span class="rmin">8 min</span></li><li><span class="ricon" aria-hidden="true">📄</span><span class="rk">Read</span><span class="rt">Fit, Care, and When PPE Is Skipped</span><span class="rmin">8 min</span></li><li><span class="ricon" aria-hidden="true">🖱</span><span class="rk">Activity</span><span class="rt">Equip the Worker</span><span class="rmin">12 min</span></li><li><span class="ricon" aria-hidden="true">✅</span><span class="rk">Check</span><span class="rt">Learning Check</span><span class="rmin">10 min</span></li></ol></div></div></section>
+<section id="sec1" class="sec"><div class="eyebrow">SECTION 1  ·  WHAT IT IS</div><h2>What PPE is</h2>
+<div class="video"><div class="vbadge">▶ WATCH FIRST · ABOUT 3 MINUTES</div><h4>Gear Up Right</h4>
+<div class="vplaceholder" role="note">Video coming soon. This video will appear here once it is recorded.</div>
+<details><summary>Read the transcript</summary><p>Welcome to Module 2. Personal protective equipment, or PPE, is the gear you wear to protect yourself from hazards. In this module, you will learn which gear fits which job, and why PPE is the last line of defense.</p><p>PPE is equipment you wear to reduce your exposure to hazards. Your employer must look for hazards and choose the right PPE for each job. Your part is to wear it correctly, every time.</p><p>Each type of PPE protects a different part of you. Safety glasses, goggles, and face shields protect your eyes and face. A hard hat protects your head. The right gloves protect your hands. Safety-toe boots protect your feet. Earplugs or earmuffs protect your hearing. A respirator protects your lungs.</p><p>Safety teams use the hierarchy of controls. The best fix removes the hazard. Next, replace it with something safer. Then guard it with engineering controls, or change how the work is done. PPE comes last. It works only if you wear it, and wear it right.</p><p>PPE only works if it fits and is in good shape. Use the right size. Check it before each use. If it is cracked, torn, or worn out, tell your supervisor and get a new one.</p><p>Picture a worker who skips goggles for a quick chemical pour. One splash can injure an eye in seconds. Now picture a worker who puts on goggles and gloves every time. Same job, very different result. Wear it every time.</p><p>Now it is your turn. Read through the module, then try the Equip the Worker activity. Then take the short learning check.</p></details></div>
+<div class="body"><p>PPE is equipment you wear to reduce your exposure to hazards.<a class="cite" href="#src-5" aria-label="Source 5"><sup>5</sup></a></p>
+<p>Your employer must assess the workplace for hazards and choose the right PPE. In most cases, the employer pays for it.<a class="cite" href="#src-6" aria-label="Source 6"><sup>6</sup></a> Your part is to wear it correctly, every time.</p>
+<div class="cards2"><div class="card"><h4>Employer</h4><p>Assess hazards, choose PPE, provide it, and train you</p></div><div class="card hi"><h4>You</h4><p>Wear it, check it, and report damage</p></div></div></div></section>
+<section id="sec2" class="sec"><div class="eyebrow">SECTION 2  ·  RIGHT GEAR</div><h2>The right gear</h2>
+<div class="body"><p>Each type of PPE protects a different part of you:<a class="cite" href="#src-6" aria-label="Source 6"><sup>6</sup></a></p>
+<div class="cards3"><div class="card hi"><h4>Eyes and face</h4><p>Safety glasses, goggles, face shields (1910.133)</p></div><div class="card"><h4>Head</h4><p>Hard hat (1910.135)</p></div><div class="card"><h4>Hands</h4><p>The right gloves for the task (1910.138)</p></div><div class="card"><h4>Feet</h4><p>Safety-toe boots (1910.136)</p></div><div class="card"><h4>Lungs</h4><p>Respirators chosen by your employer for the hazard (1910.134)</p></div><div class="card"><h4>Ears</h4><p>Earplugs or earmuffs (1910.95)</p></div></div>
+<div class="callout key"><strong>Hearing:</strong> When noise averages 85 dBA or more over an 8-hour shift, employers must offer hearing protection and run a hearing conservation program (1910.95).<a class="cite" href="#src-4" aria-label="Source 4"><sup>4</sup></a> dBA is a decibel scale that matches how people hear.</div></div></section>
+<section id="sec3" class="sec"><div class="eyebrow">SECTION 3  ·  LAST LINE</div><h2>The last line of defense</h2>
+<div class="body"><p>The hierarchy of controls ranks ways to control a hazard, from most to least effective:<a class="cite" href="#src-9" aria-label="Source 9"><sup>9</sup></a></p>
+<figure class="viz"><svg viewBox="0 0 680 330" class="chart" role="img" aria-labelledby="pyT pyD"><title id="pyT">Hierarchy of controls</title><desc id="pyD">An upside-down pyramid with five levels, most effective at the top: elimination, substitution, engineering controls, administrative controls, and PPE at the bottom. Example for a loud press: move it, buy a quieter press, build a sound enclosure, rotate jobs, wear earplugs.</desc>
+<g font-family="Montserrat,Arial,sans-serif"><text x="10" y="22" font-size="12" font-weight="700" fill="#2A7F7C">MOST EFFECTIVE</text><text x="10" y="322" font-size="12" font-weight="700" fill="#5F6672">LEAST EFFECTIVE</text><rect x="40.0" y="32" width="600" height="50" rx="8" fill="#123A5C"/><text x="340" y="53" text-anchor="middle" font-size="15" font-weight="800" fill="#FFFFFF">1. Elimination</text><text x="340" y="72" text-anchor="middle" font-size="12" fill="#DDE4EA">Remove the hazard</text><rect x="80.0" y="90" width="520" height="50" rx="8" fill="#123A5C"/><text x="340" y="111" text-anchor="middle" font-size="15" font-weight="800" fill="#FFFFFF">2. Substitution</text><text x="340" y="130" text-anchor="middle" font-size="12" fill="#DDE4EA">Use something safer</text><rect x="120.0" y="148" width="440" height="50" rx="8" fill="#123A5C"/><text x="340" y="169" text-anchor="middle" font-size="15" font-weight="800" fill="#FFFFFF">3. Engineering controls</text><text x="340" y="188" text-anchor="middle" font-size="12" fill="#DDE4EA">Guard or isolate the hazard</text><rect x="160.0" y="206" width="360" height="50" rx="8" fill="#123A5C"/><text x="340" y="227" text-anchor="middle" font-size="15" font-weight="800" fill="#FFFFFF">4. Administrative controls</text><text x="340" y="246" text-anchor="middle" font-size="12" fill="#DDE4EA">Change how the work is done</text><rect x="200.0" y="264" width="280" height="50" rx="8" fill="#F5C518"/><text x="340" y="285" text-anchor="middle" font-size="15" font-weight="800" fill="#0B2C47">5. PPE</text><text x="340" y="304" text-anchor="middle" font-size="12" fill="#0B2C47">Protect the worker</text></g></svg><figcaption>Hierarchy of controls, with a loud press example.</figcaption></figure>
+<div class="datatable"><table><caption class="small">Hierarchy of controls (text version), with a loud press example (Scenario)</caption><thead><tr><th scope="col">Level</th><th scope="col">What it means</th><th scope="col">Example</th></tr></thead><tbody><tr><td>1. Elimination</td><td>Remove the hazard</td><td>Move the loud press out of the work area</td></tr><tr><td>2. Substitution</td><td>Use something safer</td><td>Buy a quieter press</td></tr><tr><td>3. Engineering controls</td><td>Guard or isolate the hazard</td><td>Build a sound enclosure</td></tr><tr><td>4. Administrative controls</td><td>Change how the work is done</td><td>Rotate jobs to limit time near it</td></tr><tr><td>5. PPE</td><td>Protect the worker</td><td>Wear earplugs or earmuffs</td></tr></tbody></table></div>
+<p>PPE comes last because it works only if it is worn, fits, and is in good shape.<a class="cite" href="#src-5" aria-label="Source 5"><sup>5</sup></a></p></div></section>
+<section id="sec4" class="sec"><div class="eyebrow">SECTION 4  ·  FIT AND CARE</div><h2>Fit, care, and when PPE is skipped</h2>
+<div class="body"><p>PPE only works if it fits and is in good shape:</p>
+<ul><li>Use the right size.</li><li>Check it before each use.</li><li>Tell your supervisor if it is damaged, and get a replacement.</li></ul>
+<div class="cards2"><div class="card"><h4>Wore PPE (Scenario)</h4><p>Marcus, at a Western North Carolina composites shop, puts on goggles and gloves before mixing resin, every time.</p></div><div class="card"><h4>Skipped PPE (Scenario)</h4><p>A worker skips goggles for a quick chemical pour. One splash can injure an eye in seconds.</p></div></div></div></section>
+<section class="sec activity" id="activity"><div class="eyebrow">PRACTICE  ·  NOT GRADED</div><h2>Activity: Equip the Worker</h2>
+<p class="lead">Read each job task. Choose the PPE that fits best. In a real plant, always follow your site&#x27;s PPE assessment.</p>
+<div class="gear" aria-live="polite"><h3>Gear panel</h3><ul><li id="gear1">Task 1: not chosen yet</li><li id="gear2">Task 2: not chosen yet</li><li id="gear3">Task 3: not chosen yet</li><li id="gear4">Task 4: not chosen yet</li><li id="gear5">Task 5: not chosen yet</li><li id="gear6">Task 6: not chosen yet</li></ul></div>
+<p class="small">You get one hint if you miss. Miss again and we will show you the answer and explain why.</p>
+<div class="act-item" data-ans="Safety glasses plus a face shield"><p class="stem"><span class="num">1</span>Grinding a metal part. Sparks and small chips fly toward the face.</p><div class="opts" role="group" aria-label="Choose an answer for item 1"><button type="button" class="opt" data-v="A hard hat">A hard hat</button><button type="button" class="opt" data-v="Safety glasses plus a face shield">Safety glasses plus a face shield</button><button type="button" class="opt" data-v="Earplugs">Earplugs</button></div><p class="fb" aria-live="polite" data-hint="Sparks and chips can hit the eyes and the face." data-explanation="A face shield protects the face, and it is worn over safety glasses, not instead of them."></p></div>
+<div class="act-item" data-ans="Chemical splash goggles and chemical-resistant gloves"><p class="stem"><span class="num">2</span>Pouring a cleaning chemical into a tank.</p><div class="opts" role="group" aria-label="Choose an answer for item 2"><button type="button" class="opt" data-v="Chemical splash goggles and chemical-resistant gloves">Chemical splash goggles and chemical-resistant gloves</button><button type="button" class="opt" data-v="A hard hat">A hard hat</button><button type="button" class="opt" data-v="Cotton work gloves only">Cotton work gloves only</button></div><p class="fb" aria-live="polite" data-hint="What could splash, and onto what?" data-explanation="Splash goggles protect the eyes and chemical-resistant gloves protect the hands. Check the chemical&#x27;s safety data sheet for the right glove."></p></div>
+<div class="act-item" data-ans="Earplugs or earmuffs"><p class="stem"><span class="num">3</span>Working all shift next to a very loud stamping press.</p><div class="opts" role="group" aria-label="Choose an answer for item 3"><button type="button" class="opt" data-v="Safety glasses">Safety glasses</button><button type="button" class="opt" data-v="Earplugs or earmuffs">Earplugs or earmuffs</button><button type="button" class="opt" data-v="A face shield">A face shield</button></div><p class="fb" aria-live="polite" data-hint="Which body part does noise hurt?" data-explanation="Loud noise can damage hearing over time, so hearing protection is needed."></p></div>
+<div class="act-item" data-ans="Safety-toe boots and work gloves"><p class="stem"><span class="num">4</span>Moving heavy steel parts by hand.</p><div class="opts" role="group" aria-label="Choose an answer for item 4"><button type="button" class="opt" data-v="A hard hat only">A hard hat only</button><button type="button" class="opt" data-v="Earplugs">Earplugs</button><button type="button" class="opt" data-v="Safety-toe boots and work gloves">Safety-toe boots and work gloves</button></div><p class="fb" aria-live="polite" data-hint="What could drop, and what could cut?" data-explanation="Safety-toe boots protect feet from dropped parts, and gloves protect hands from sharp edges."></p></div>
+<div class="act-item" data-ans="A hard hat"><p class="stem"><span class="num">5</span>Working in a marked crane area where objects could fall from above. You stay clear of any load the crane is carrying.</p><div class="opts" role="group" aria-label="Choose an answer for item 5"><button type="button" class="opt" data-v="A hard hat">A hard hat</button><button type="button" class="opt" data-v="Earplugs">Earplugs</button><button type="button" class="opt" data-v="A respirator">A respirator</button></div><p class="fb" aria-live="polite" data-hint="What could fall from above?" data-explanation="A hard hat protects your head from falling objects. It does not make it safe to stand under a load, so always stay clear of suspended loads."></p></div>
+<div class="act-item" data-ans="The respirator your employer selected for this job, used under the site&#x27;s respirator program"><p class="stem"><span class="num">6</span>Spray painting in a booth where fumes build up.</p><div class="opts" role="group" aria-label="Choose an answer for item 6"><button type="button" class="opt" data-v="A dust mask from home">A dust mask from home</button><button type="button" class="opt" data-v="Safety glasses">Safety glasses</button><button type="button" class="opt" data-v="The respirator your employer selected for this job, used under the site&#x27;s respirator program">The respirator your employer selected for this job, used under the site&#x27;s respirator program</button></div><p class="fb" aria-live="polite" data-hint="Which body part do fumes reach, and who chooses the right respirator?" data-explanation="A respirator protects your lungs. Your employer chooses the right type for the hazard. Before you use it, you get a medical check, training, and a fit test for tight-fitting types."></p></div>
+<script>(function(){const items=[...document.querySelectorAll("#activity .act-item")];document.getElementById("activity").addEventListener("click",()=>setTimeout(()=>{items.forEach((it,i)=>{const g=document.getElementById("gear"+(i+1));if(it.dataset.done&&g&&!g.dataset.set){g.dataset.set=1;g.classList.add("set");g.textContent="Task "+(i+1)+": "+it.dataset.ans;}});},0));})();</script>
+</section>
+<section class="sec quiz" id="quiz"><div class="eyebrow">LEARNING CHECK</div><h2>Learning Check: 5 questions</h2>
+<p class="lead">Passing score 75%: you need at least 4 out of 5 correct. If you miss a question, you will get a hint and one more try. A question counts as correct if you get it right on either try. If you miss it twice, we will show you the right answer and explain why, and that question counts as incorrect.</p>
+<div class="quiz-card" data-ans="1"><p class="stem"><span class="num">1</span>Where does PPE fall in the hierarchy of controls?</p><div class="opts" role="group" aria-label="Question 1 options"><button type="button" class="opt" data-v="0">A. It is always the first choice</button><button type="button" class="opt" data-v="1">B. It is the last line of defense, after other controls</button><button type="button" class="opt" data-v="2">C. It is only for visitors</button><button type="button" class="opt" data-v="3">D. It is not part of the hierarchy</button></div><div class="quiz-feedback" aria-live="polite" data-hint="Think about the ranked list from best to least effective." data-explanation="PPE is the least effective level. Teams first try to remove, replace, guard, or change how the work is done."></div></div>
+<div class="quiz-card" data-ans="2"><p class="stem"><span class="num">2</span>Who must assess the workplace for hazards and choose the right PPE?</p><div class="opts" role="group" aria-label="Question 2 options"><button type="button" class="opt" data-v="0">A. Each worker on their own</button><button type="button" class="opt" data-v="1">B. A customer</button><button type="button" class="opt" data-v="2">C. The employer</button><button type="button" class="opt" data-v="3">D. No one</button></div><div class="quiz-feedback" aria-live="polite" data-hint="OSHA puts this duty on the company." data-explanation="The employer must assess hazards and select PPE that fits each job."></div></div>
+<div class="quiz-card" data-ans="3"><p class="stem"><span class="num">3</span>Scenario: You are grinding metal, and sparks and chips fly toward your face. What PPE fits best?</p><div class="opts" role="group" aria-label="Question 3 options"><button type="button" class="opt" data-v="0">A. A hard hat only</button><button type="button" class="opt" data-v="1">B. Earplugs only</button><button type="button" class="opt" data-v="2">C. Cotton gloves only</button><button type="button" class="opt" data-v="3">D. Safety glasses plus a face shield</button></div><div class="quiz-feedback" aria-live="polite" data-hint="Protect both the eyes and the face." data-explanation="A face shield worn over safety glasses protects the eyes and the face from sparks and chips."></div></div>
+<div class="quiz-card" data-ans="0"><p class="stem"><span class="num">4</span>Which OSHA standard covers eye and face protection?</p><div class="opts" role="group" aria-label="Question 4 options"><button type="button" class="opt" data-v="0">A. 1910.133</button><button type="button" class="opt" data-v="1">B. 1910.1200</button><button type="button" class="opt" data-v="2">C. 1910.212</button><button type="button" class="opt" data-v="3">D. 1910.147</button></div><div class="quiz-feedback" aria-live="polite" data-hint="It is in the PPE standards (Subpart I)." data-explanation="1910.133 covers eye and face protection."></div></div>
+<div class="quiz-card" data-ans="1"><p class="stem"><span class="num">5</span>Scenario: A worker skips goggles for a quick chemical pour, and a drop splashes near their eye. What is the lesson?</p><div class="opts" role="group" aria-label="Question 5 options"><button type="button" class="opt" data-v="0">A. Quick jobs do not need PPE</button><button type="button" class="opt" data-v="1">B. Wear the required PPE every time, even for quick jobs</button><button type="button" class="opt" data-v="2">C. Use any glasses you have</button><button type="button" class="opt" data-v="3">D. Only wear PPE when a supervisor is watching</button></div><div class="quiz-feedback" aria-live="polite" data-hint="Hazards do not wait for long jobs." data-explanation="One splash can injure an eye in seconds. Wear the required PPE every time."></div></div>
+<div class="result" id="result" aria-live="polite"></div><button type="button" id="retake" class="btn" hidden>Retake the learning check</button></section>
+<section class="sec wrap" id="wrap"><div class="eyebrow">WRAP-UP</div><div class="body"><p>Nice work. You can now match PPE to the job, explain why PPE is the last line of defense, and explain why it must be worn every time.</p><p>Up next in Part 1: Introduction to Process Safety and Risk Analysis (UC Davis), then Module 3, Emergency Response &amp; LOTO.</p></div></section>
+<section class="sec refs"><details open><summary><h2>Key terms</h2></summary><dl class="terms"><dt>PPE</dt><dd>Personal protective equipment: gear you wear to protect yourself from a hazard, like safety glasses or gloves.</dd><dt>Hazard Assessment</dt><dd>A check of the workplace to find hazards and choose the right PPE. Employers must do it.</dd><dt>Hierarchy of Controls</dt><dd>A ranked list of ways to control a hazard, from most effective (remove it) to least effective (PPE).</dd><dt>Engineering Control</dt><dd>A change to equipment or the workspace that keeps the hazard away from people, like a machine guard.</dd><dt>Face Shield</dt><dd>A clear shield that protects the whole face. It is worn over safety glasses, not instead of them.</dd><dt>Respirator</dt><dd>A device that protects your lungs from harmful air. Your employer chooses the right type, and you get a medical check, training, and a fit test (for tight-fitting types) before you use it.</dd><dt>Decibel (dB)</dt><dd>A unit for how loud a sound is.</dd></dl></details>
+<details><summary><h2>Sources</h2></summary><p class="small">APA 7th edition. Numbers match the superscripts in this module and the Part 1 section of the course Sources document.</p><ol class="sources"><li id="src-4" value="4">Occupational Safety and Health Administration. (n.d.). OSHA standards: General industry (29 CFR 1910). U.S. Department of Labor. <a href="https://www.osha.gov/laws-regs/regulations/standardnumber/1910">https://www.osha.gov/laws-regs/regulations/standardnumber/1910</a></li><li id="src-5" value="5">Occupational Safety and Health Administration. (n.d.). Personal protective equipment. U.S. Department of Labor. <a href="https://www.osha.gov/personal-protective-equipment">https://www.osha.gov/personal-protective-equipment</a></li><li id="src-6" value="6">Occupational Safety and Health Administration. (n.d.). Personal protective equipment standards (29 CFR 1910, Subpart I). U.S. Department of Labor. <a href="https://www.osha.gov/laws-regs/regulations/standardnumber/1910#1910_Subpart_I">https://www.osha.gov/laws-regs/regulations/standardnumber/1910#1910_Subpart_I</a></li><li id="src-9" value="9">National Institute for Occupational Safety and Health. (n.d.). Hierarchy of controls. Centers for Disease Control and Prevention. <a href="https://www.cdc.gov/niosh/hierarchy-of-controls/about/index.html">https://www.cdc.gov/niosh/hierarchy-of-controls/about/index.html</a></li></ol></details></section>
+</main>
+<footer class="foot">Universal Tech Movement  |  Part 1, Module 2: Personal Protective Equipment (PPE)  |  Advanced Manufacturing Foundations Course</footer>
+<script>
+(function(){
+  function fbOf(item){return item.querySelector('.quiz-feedback, .fb');}
+  function twoAttempt(item,isRight,onDone){
+    const fb=fbOf(item);const hint=fb.dataset.hint, explanation=fb.dataset.explanation;
+    item._tries=(item._tries||0)+1;
+    if(isRight){fb.className=fb.classList[0]+' ok';fb.innerHTML='<strong>Correct.</strong> '+explanation;finish(item,true);onDone&&onDone(true);return;}
+    if(item._tries === 1){fb.className=fb.classList[0]+' hint';fb.innerHTML='<strong>Not quite. Try again.</strong> Hint: '+hint;return;}
+    fb.className=fb.classList[0]+' reveal';fb.innerHTML='<strong>The correct answer is now highlighted.</strong> '+explanation;finish(item,false);onDone&&onDone(false);
+  }
+  function finish(item,ok){
+    item.querySelectorAll('.opts .opt').forEach(b=>{b.disabled=true;if(b.dataset.v===item.dataset.ans)b.classList.add('right');});
+    item.dataset.done=ok?'right':'wrong';
+    const slot=item.dataset.slot&&document.getElementById(item.dataset.slot);
+    if(slot){slot.classList.add('filled');slot.querySelector('.st').textContent=item.dataset.label||item.dataset.ans;}
+  }
+  function bindChoice(item,onDone){
+    item.querySelectorAll('.opts .opt').forEach(b=>b.addEventListener('click',()=>{
+      if(item.dataset.done)return;
+      item.querySelectorAll('.opt.wrong').forEach(x=>x.classList.remove('wrong'));
+      const right=b.dataset.v===item.dataset.ans;
+      if(!right)b.classList.add('wrong');
+      twoAttempt(item,right,onDone);
+    }));
+  }
+  document.querySelectorAll('.activity .act-item').forEach(item=>bindChoice(item));
+  document.querySelectorAll('.flipbtn').forEach(b=>b.addEventListener('click',()=>{
+    const a=document.getElementById(b.getAttribute('aria-controls'));const open=a.hidden;a.hidden=!open;
+    b.setAttribute('aria-expanded',String(open));b.textContent=open?'Hide what to do':'Show what to do';}));
+  const qs=[...document.querySelectorAll('.quiz-card')];let answered=0,score=0;
+  const res=document.getElementById('result'),retake=document.getElementById('retake');
+  qs.forEach(item=>bindChoice(item,ok=>{answered++;if(ok)score++;if(answered===qs.length){
+    const pct=Math.round(score/qs.length*100),pass=pct >= 75;
+    res.innerHTML=(pass?'You passed: ':'You scored ')+score+' of '+qs.length+'. '+(pass?'Nice work. You can move on.':'You need at least 4 of 5 correct to pass. Review the sections, then try again.');
+    res.style.color=pass?'#2D7D46':'#B03A2E';if(!pass)retake.hidden=false;
+    const done=document.querySelector('section.complete[data-gated]'),note=document.getElementById('finishnote');
+    if(pass&&done){done.hidden=false;if(note)note.hidden=true;}}}));
+  retake&&retake.addEventListener('click',()=>{answered=0;score=0;res.textContent='';retake.hidden=true;
+    qs.forEach(it=>{delete it.dataset.done;it._tries=0;it.querySelectorAll('.opt').forEach(b=>{b.disabled=false;b.classList.remove('right','wrong');});const f=fbOf(it);f.className='quiz-feedback';f.textContent='';});
+    document.getElementById('quiz').scrollIntoView();});
+})();
+</script></body></html>

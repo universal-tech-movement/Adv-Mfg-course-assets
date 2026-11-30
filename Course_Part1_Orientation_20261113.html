@@ -1,0 +1,164 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Welcome | Welcome to Advanced Manufacturing</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Montserrat:ital,wght@0,400;0,600;0,700;0,800;1,400&display=swap" rel="stylesheet">
+<style>:root{--navy:#123A5C;--deep:#0B2C47;--teal:#7FCDCB;--tealtext:#2A7F7C;--yellow:#F5C518;--grey:#5F6672;--card:#F5F8FA;--strip:#E8ECEF;--border:#DDE4EA;--muted:#A9B6C2;--green:#2D7D46;--red:#B03A2E;--amber:#8A6500}
+*{box-sizing:border-box}
+body{margin:0;font-family:'Montserrat',Arial,sans-serif;color:var(--navy);background:#fff;line-height:1.6;font-size:16px}
+a{color:var(--navy)}
+.skip{position:absolute;left:-999px}.skip:focus{left:12px;top:12px;background:var(--yellow);padding:8px 12px;z-index:10}
+.top{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;padding:14px 32px;border-bottom:1px solid var(--border)}
+.brand{display:flex;align-items:center;gap:10px;font-weight:800;font-size:12px;letter-spacing:.08em}
+.course{font-size:11px;font-weight:700;letter-spacing:.08em;color:var(--grey)}
+.progress{display:flex;align-items:center;gap:14px;padding:10px 32px;background:var(--card);border-bottom:1px solid var(--border);flex-wrap:wrap}
+.plabel{font-size:11px;font-weight:800;letter-spacing:.12em}
+.track{flex:1;min-width:140px;height:10px;background:var(--border);border-radius:5px;overflow:hidden}
+.fill{height:100%;background:var(--yellow)}
+.ptext{font-size:13px;font-weight:700}
+.hero{background:var(--deep);color:#fff;display:flex;justify-content:space-between;align-items:center;padding:48px 32px;gap:24px}
+.heroin{max-width:720px}
+.eyebrow{font-size:12px;font-weight:800;letter-spacing:.16em;color:var(--tealtext);margin-bottom:6px}
+.eyebrow.light{color:var(--teal)}
+.pill{display:inline-block;background:var(--yellow);color:var(--deep);font-weight:800;font-size:12px;letter-spacing:.08em;border-radius:20px;padding:5px 16px;margin:6px 0 10px}
+h1{font-size:44px;line-height:1.15;margin:8px 0;color:#fff}
+.sub{font-size:18px;color:#fff;margin:0 0 18px}
+.meta{list-style:none;padding:0;margin:0;display:flex;flex-wrap:wrap;gap:10px}
+.meta li{border:1px solid #27435C;border-radius:20px;padding:5px 14px;font-size:13px;color:#DDE4EA}
+.chev{width:220px;flex-shrink:0}
+.tracker{position:sticky;top:0;z-index:5;display:flex;gap:6px;padding:10px 32px;background:#fff;border-bottom:1px solid var(--border);overflow-x:auto}
+.tracker a{font-size:11px;font-weight:700;letter-spacing:.1em;text-decoration:none;color:var(--grey);padding:6px 10px;border-bottom:4px solid var(--border);white-space:nowrap}
+.tracker a:hover,.tracker a:focus{color:var(--navy);border-bottom-color:var(--yellow)}
+main{max-width:1040px;margin:0 auto;padding:12px 24px 40px}
+.sec{padding:34px 0;border-bottom:1px solid var(--border)}
+h2{font-size:28px;line-height:1.25;margin:0 0 16px}
+h3{font-size:18px;margin:0 0 10px}
+h4{font-size:16px;margin:0 0 6px}
+.body p{max-width:760px}
+.q{margin-bottom:2px}
+.card{background:var(--card);border:1px solid var(--border);border-radius:10px;padding:20px 22px}
+.card.hi{background:var(--navy);color:#fff;border-color:var(--navy)}
+.card.hi h4{color:var(--yellow)}
+.cq{font-weight:600}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:20px}
+.three,.cards3{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin:18px 0}
+.checks{padding-left:0;list-style:none}.checks li{padding-left:28px;position:relative;margin:6px 0}.checks li:before{content:"✓";position:absolute;left:4px;color:var(--green);font-weight:800}
+.roadmap{list-style:none;padding:0;margin:0}.roadmap li{display:grid;grid-template-columns:26px 74px 1fr auto;gap:8px;align-items:center;padding:7px 0;border-bottom:1px solid var(--border);font-size:14px}
+.rk{font-weight:800;font-size:11px;letter-spacing:.08em;color:var(--tealtext)}.rmin{color:var(--grey);font-size:13px}
+.callout{border-radius:10px;padding:14px 18px;margin:16px 0;max-width:800px}
+.callout.key{background:var(--strip)}.callout.warn{background:#FFF6D6}.callout.ex{background:var(--card);border:1px solid var(--border)}
+ol.steps{padding-left:22px}ol.steps li{margin:8px 0}
+.flow{list-style:none;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:12px;margin:20px 0}
+.flow li{background:var(--card);border:1px solid var(--border);border-radius:10px;padding:14px;display:flex;flex-direction:column;gap:4px}
+.flow small{color:var(--grey)}
+.num{display:inline-flex;align-items:center;justify-content:center;width:30px;height:30px;border-radius:50%;background:var(--navy);color:var(--yellow);font-weight:800;font-size:14px;margin-right:10px;flex-shrink:0}
+.viz{margin:20px 0}.viz figcaption{font-size:13px;color:var(--grey);margin-top:6px}
+.chart{width:100%;height:auto;background:#fff;border:1px solid var(--border);border-radius:10px}
+.chart .ax{font-size:11px;fill:var(--grey);font-family:inherit}.chart .lim{font-size:11px;font-weight:700;font-family:inherit}
+svg .lab{font-size:13px;font-weight:700;fill:var(--navy);font-family:inherit}svg .ax{font-size:11px;fill:var(--grey);font-family:inherit}svg .lim{font-size:12px;font-weight:800;font-family:inherit}
+.datatable{font-size:13px;margin-top:6px}.datatable table{border-collapse:collapse;margin-top:6px;overflow-x:auto;display:block}.datatable th,.datatable td{border:1px solid var(--border);padding:4px 7px;text-align:center}
+.chart circle[data-hl="1"].show{fill:var(--red);r:7}
+.chip{display:inline-block;border-radius:16px;padding:4px 14px;font-size:12px;font-weight:800;letter-spacing:.06em;margin-bottom:10px;color:#fff}
+.z-acc{background:var(--green)}.z-rew{background:var(--yellow);color:var(--deep)}.z-rej{background:var(--red)}
+.note{background:var(--strip);border-radius:10px;padding:12px 16px}
+.ncr{border:2px solid var(--navy);border-radius:10px;padding:14px 18px;max-width:520px}.ncrhead{font-weight:800;font-size:13px;letter-spacing:.06em;margin-bottom:8px}
+.ncrrow{display:flex;gap:10px;align-items:flex-end;margin:8px 0;font-size:14px}.ncrrow span:first-child{width:130px}.ncrrow .line{flex:1;border-bottom:1px solid var(--muted);height:18px}
+.video{background:var(--card);border:1px solid var(--border);border-radius:10px;padding:18px 20px;margin-bottom:18px}
+.vbadge{font-size:11px;font-weight:800;letter-spacing:.1em;color:var(--tealtext)}
+.vplaceholder{background:var(--deep);color:#fff;border-radius:8px;padding:28px 20px;margin:10px 0;font-size:14px}
+details summary{cursor:pointer;font-weight:700}
+details summary h2{display:inline;font-size:22px}
+.lead{font-size:17px}.small{font-size:13px;color:var(--grey)}
+.act-item,.q-item{background:var(--card);border:1px solid var(--border);border-radius:10px;padding:18px 20px;margin:16px 0}
+.stem{display:flex;align-items:flex-start;font-weight:600;margin:0 0 12px}
+.opts{display:flex;flex-wrap:wrap;gap:10px}.q-item .opts{flex-direction:column}
+.opt,.btn,.chk-lim{font:inherit;font-size:15px;text-align:left;background:#fff;color:var(--navy);border:2px solid var(--border);border-radius:8px;padding:10px 14px;cursor:pointer}
+.opt:hover,.opt:focus,.btn:focus,.chk-lim:focus{border-color:var(--navy);outline:3px solid var(--yellow);outline-offset:1px}
+.opt.right{border-color:var(--green);background:#E3F2E7}.opt.wrong{border-color:var(--red);background:#F9E3E0}
+.opt:disabled{cursor:default}
+.btn,.chk-lim{background:var(--navy);color:#fff;border-color:var(--navy);font-weight:700}
+.fb{margin:10px 0 0;font-size:15px}.fb.hint{color:var(--amber)}.fb.ok{color:var(--green)}.fb.reveal{color:var(--red)}
+.limits{display:flex;flex-wrap:wrap;gap:14px;align-items:flex-end;margin-bottom:6px}.limits label{display:flex;flex-direction:column;font-size:13px;font-weight:700}
+.limits input{font:inherit;padding:8px;border:2px solid var(--border);border-radius:8px;width:150px;margin-top:4px}
+.result{margin-top:20px;font-size:18px;font-weight:700}
+.complete{background:var(--deep);color:#fff;border-radius:14px;padding:34px 32px;margin:34px 0}.complete h2{color:#fff}.upnext{color:var(--yellow);font-weight:800;font-size:18px}
+.terms dt{font-weight:800;margin-top:12px}.terms dd{margin:2px 0 0}
+.sources li{margin:8px 0;font-size:14px;word-break:break-word}
+sup a{text-decoration:none;font-weight:700;color:var(--tealtext)}
+.foot{border-top:1px solid var(--border);padding:16px 32px;font-size:12px;color:var(--grey)}
+@media(max-width:760px){.two,.three,.cards3{grid-template-columns:1fr}.hero{flex-direction:column;align-items:flex-start;padding:32px 16px}h1{font-size:32px}.chev{width:140px}.top,.progress,.tracker{padding-left:16px;padding-right:16px}main{padding:8px 16px 32px}.roadmap li{grid-template-columns:26px 1fr auto}.rk{display:none}}
+@media print{.tracker,.skip{display:none}}
+[hidden]{display:none!important}
+
+.cards4{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin:18px 0}.cards2{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin:18px 0}
+.cards4 .card,.cards3 .card,.cards2 .card{margin:0}
+.tablewrap{overflow-x:auto;margin:16px 0}
+table.cmp{border-collapse:collapse;width:100%;font-size:14px;min-width:520px}
+table.cmp th,table.cmp td{border:1px solid var(--border);padding:9px 11px;text-align:left;vertical-align:top}
+table.cmp thead th{background:var(--navy);color:#fff;font-weight:700}
+table.cmp tbody th{background:var(--card);color:var(--navy);font-weight:700;white-space:nowrap}
+table.cmp tbody tr:nth-child(even) td{background:#FAFBFC}
+@media(max-width:900px){.cards4{grid-template-columns:1fr 1fr}}
+@media(max-width:560px){.cards4,.cards2{grid-template-columns:1fr}}
+
+.quiz-card{background:var(--card);border:1px solid var(--border);border-radius:10px;padding:18px 20px;margin:16px 0}
+.quiz-card .opts{flex-direction:column}
+.quiz-feedback{margin:10px 0 0;font-size:15px}.quiz-feedback.hint{color:var(--amber)}.quiz-feedback.ok{color:var(--green)}.quiz-feedback.reveal{color:var(--red)}
+a.cite{text-decoration:none;font-weight:700;color:var(--tealtext)}
+table.code code{font-family:Consolas,'Courier New',monospace;font-size:15px}
+table.cmp caption{caption-side:top;text-align:left;margin-bottom:6px;font-weight:700}
+.tour{display:flex;flex-wrap:wrap;gap:10px;margin:14px 0}
+.tourpanel{background:var(--strip);border-radius:10px;padding:12px 16px;min-height:52px;max-width:800px}
+.tour .opt[aria-pressed="true"]{border-color:var(--navy);background:#FFF6D6}
+.timeline{list-style:none;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin:14px 0}
+.timeline li{border:2px dashed var(--border);border-radius:10px;padding:10px;min-height:64px;font-size:14px}
+.timeline li.filled{border-style:solid;border-color:var(--green);background:#E3F2E7}
+.timeline .tn{font-weight:800;color:var(--tealtext);font-size:12px;letter-spacing:.08em;display:block}
+.datatable caption{text-align:left}
+.card.hi .small{color:#DDE4EA}.card.hi a.cite{color:#7FCDCB}.card.hi .cq{color:#fff}
+.act-item .stem{white-space:pre-line}.mathbox{font-size:17px;font-weight:600}
+.flipbtn{margin-top:8px}.flipans{margin-top:8px;font-weight:600}
+
+.cards3 .card ul,.cards2 .card ul{padding-left:18px;margin:6px 0}.card.hi li{color:#fff}
+.spotlist,.gear ul{list-style:none;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:10px 0 18px}
+.spotlist li,.gear li{border:2px dashed var(--border);border-radius:8px;padding:8px 10px;font-size:14px}
+.gear li.set{border-style:solid;border-color:var(--green);background:#E3F2E7}.gear{background:var(--card);border:1px solid var(--border);border-radius:12px;padding:12px 16px;margin:14px 0}
+.gear h3{margin:0 0 6px;font-size:16px}
+.parts{list-style:none;padding:0;display:grid;gap:6px}.parts li{background:var(--card);border:1px solid var(--border);border-radius:8px;padding:8px 12px}
+.parts li.start{background:var(--navy);color:#fff}.parts .pn{font-weight:800;color:var(--tealtext);margin-right:8px}.parts li.start .pn{color:#F5C518}
+.golink{display:inline-block;background:#F5C518;color:#0B2C47;font-weight:800;border-color:#F5C518}
+@media (max-width:700px){.spotlist,.gear ul{grid-template-columns:1fr}}
+</style></head><body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="top"><div class="brand"><svg width="22" height="17" viewBox="0 0 22 17" aria-hidden="true"><path d="M0 0h11l11 8.5L11 17H0l11-8.5z" fill="#7FCDCB"/></svg><span>UNIVERSAL TECH MOVEMENT</span></div>
+<div class="course">Advanced Manufacturing Foundations Course  |  WELCOME</div></header>
+<div class="hero"><div class="heroin"><div class="eyebrow light">ADVANCED MANUFACTURING FOUNDATIONS COURSE</div><span class="pill">WELCOME</span>
+<h1>Welcome to Advanced Manufacturing</h1><p class="sub">Your first look at the field, this course, and where it can lead</p>
+<ul class="meta"><li>⏱ About 20 minutes</li><li>No graded check</li><li>No prior experience needed</li></ul></div>
+<svg class="chev" viewBox="0 0 220 120" aria-hidden="true"><path d="M0 0h60l50 60-50 60H0l50-60z" fill="#fff"/><path d="M90 0h60l50 60-50 60H90l50-60z" fill="#7FCDCB"/></svg></div>
+<nav class="tracker" aria-label="Page sections"><a href="#sec1">WHAT IT IS</a><a href="#sec2">WHERE</a><a href="#sec3">WHY</a><a href="#sec4">YOUR PATH</a><a href="#wrap">NEXT STEP</a></nav>
+<main id="main">
+<section class="sec intro"><div class="card"><div class="eyebrow">WHAT YOU WILL GET FROM THIS PAGE</div><h3>By the end of this page, you will be able to:</h3><ul class="checks"><li>Describe the main types of manufacturing</li><li>Explain why advanced manufacturing matters for jobs</li><li>Recognize Industry 4.0 as a theme of the course</li><li>Preview the 9 Parts and your Certificate of Completion</li></ul></div></section>
+<section id="sec1" class="sec"><div class="eyebrow">SECTION 1  ·  WHAT IT IS</div><h2>What is advanced manufacturing?</h2>
+<div class="video"><div class="vbadge">▶ WATCH FIRST · ABOUT 2 MINUTES</div><h4>Welcome to Advanced Manufacturing</h4>
+<div class="vplaceholder" role="note">Video coming soon. This video will appear here once it is recorded.</div>
+<details><summary>Read the transcript</summary><p>Welcome to the Advanced Manufacturing Foundations Course from Universal Tech Movement. This course is your starting point for a career in modern manufacturing. No experience is needed. We will take it one step at a time.</p><p>Manufacturing turns raw materials into products we use every day. Advanced manufacturing adds technology, like computer-controlled machines, robots, sensors, and data. People still run it. They set up machines, check quality, and solve problems.</p><p>You will see examples from many industries in this course: computer chips and electronics, aerospace, cars and electric vehicles, and food processing. The skills you learn carry over from one industry to another.</p><p>Manufacturing has job openings every year. Many roles do not need a four-year degree, and skilled workers are in demand. The more skills you build, the more doors open.</p><p>This course has nine Parts. You start with safety, because everything else depends on it. Then you build skills in blueprints, quality, processes, machines, robots, data, and math. You finish with career planning and earn a Certificate of Completion from Universal Tech Movement.</p><p>Your next step is the Manufacturing Industry 101 course on Coursera. It takes about three hours. Then you will start Part 1, Manufacturing Safety and OSHA Fundamentals.</p></details></div>
+<div class="body"><p>Manufacturing turns raw materials into products we use every day. Advanced manufacturing adds technology, like computer-controlled machines, robots, sensors, and data.</p>
+<figure class="viz"><svg viewBox="0 0 680 170" class="chart" role="img" aria-labelledby="rpT rpD"><title id="rpT">From raw material to product</title><desc id="rpD">Three boxes connected by arrows: raw material, then a process with people, machines, and data, then a finished product.</desc>
+<g font-family="Montserrat,Arial,sans-serif"><rect x="20" y="40" width="180" height="90" rx="14" fill="#F5F8FA" stroke="#123A5C" stroke-width="2"/><text x="110" y="80" text-anchor="middle" font-size="18" font-weight="800" fill="#123A5C">Raw material</text><text x="110" y="105" text-anchor="middle" font-size="13" fill="#5F6672">metal, plastic, silicon</text><rect x="250" y="40" width="180" height="90" rx="14" fill="#123A5C" stroke="#123A5C" stroke-width="2"/><text x="340" y="80" text-anchor="middle" font-size="18" font-weight="800" fill="#F5C518">Process</text><text x="340" y="105" text-anchor="middle" font-size="13" fill="#FFFFFF">people, machines, data</text><rect x="480" y="40" width="180" height="90" rx="14" fill="#F5F8FA" stroke="#123A5C" stroke-width="2"/><text x="570" y="80" text-anchor="middle" font-size="18" font-weight="800" fill="#123A5C">Product</text><text x="570" y="105" text-anchor="middle" font-size="13" fill="#5F6672">cars, chips, food</text><path d="M205 85 L245 85" stroke="#2A7F7C" stroke-width="5"/><path d="M243 74 L258 85 L243 96 Z" fill="#2A7F7C"/><path d="M435 85 L475 85" stroke="#2A7F7C" stroke-width="5"/><path d="M473 74 L488 85 L473 96 Z" fill="#2A7F7C"/></g></svg><figcaption>From raw material to product.</figcaption></figure>
+<p>People still run it. They set up machines, check quality, and solve problems.</p></div></section>
+<section id="sec2" class="sec"><div class="eyebrow">SECTION 2  ·  WHERE</div><h2>Where it happens</h2>
+<div class="body"><p>You will see examples from many industries:</p>
+<div class="cards3"><div class="card hi"><h4>Chips and electronics</h4><p>Computer chips, circuit boards, sensors</p></div><div class="card"><h4>Aerospace</h4><p>Aircraft parts and composites</p></div><div class="card"><h4>Cars and EVs</h4><p>Vehicles, batteries, and parts</p></div><div class="card"><h4>Food and beverage</h4><p>Packaged food and drinks</p></div><div class="card"><h4>Medical devices</h4><p>Tools and implants</p></div><div class="card"><h4>Metals and machinery</h4><p>Machined parts and equipment</p></div></div>
+<p>This course highlights three regions and the industries they focus on:</p>
+<div class="cards3"><div class="card"><h4>Central Texas</h4><p>Chips and electronics</p></div><div class="card"><h4>Western North Carolina</h4><p>Aerospace and composites</p></div><div class="card"><h4>Georgia</h4><p>EVs, cars, and food processing</p></div></div></div></section>
+<section id="sec3" class="sec"><div class="eyebrow">SECTION 3  ·  WHY</div><h2>Why it matters</h2>
+<div class="body"><div class="cards3"><div class="card hi"><h4>Openings</h4><p>Manufacturing has job openings every year.<a class="cite" href="#src-1" aria-label="Source 1"><sup>1</sup></a></p></div><div class="card"><h4>Many paths in</h4><p>Many manufacturing jobs do not need a four-year degree, and they offer room to grow.<a class="cite" href="#src-2" aria-label="Source 2"><sup>2</sup></a></p></div><div class="card"><h4>Skills in demand</h4><p>Skilled workers are in demand.<a class="cite" href="#src-3" aria-label="Source 3"><sup>3</sup></a></p></div></div>
+<div class="callout key"><strong>Industry 4.0:</strong> Connected machines, sensors, and data help teams run and improve production. You will see this theme across the course, mostly in Parts 5 to 7.</div></div></section>
+<section id="sec4" class="sec"><div class="eyebrow">SECTION 4  ·  YOUR PATH</div><h2>Your path through the course</h2>
+<div class="body"><p>The course has 9 Parts:</p>
+<ol class="parts"><li class="start"><span class="pn">Part 1</span> Manufacturing Safety & OSHA Fundamentals <strong>(start here)</strong></li><li><span class="pn">Part 2</span> Blueprint Reading & Precision Measurement</li><li><span class="pn">Part 3</span> Quality Control & Inspection</li><li><span class="pn">Part 4</span> Manufacturing Processes & Materials</li><li><span class="pn">Part 5</span> Computer Integrated Manufacturing</li><li><span class="pn">Part 6</span> Robotics & Automation Systems</li><li><span class="pn">Part 7</span> Digital Manufacturing / Industry 4.0</li><li><span class="pn">Part 8</span> Applied Math for Advanced Manufacturing</li><li><span class="pn">Part 9</span> Manufacturing Careers & Skills Readiness</li></ol>
+<div class="callout key"><strong>Your goal:</strong> When you finish, you earn a Certificate of Completion from Universal Tech Movement.</div></div></section>
+<section class="complete" id="wrap" aria-label="Next step"><div class="eyebrow light">YOUR NEXT STEP</div><h2>Take Manufacturing Industry 101 (Coursera, about 3 hours).</h2><p>Then start Part 1 with OSHA Basics (SkillUp) and Module 1, Hazard ID &amp; OSHA Standards.</p><p><span class="btn golink" role="note">Go to Manufacturing Industry 101 (link set in your LMS)</span></p></section>
+<section class="sec refs"><details open><summary><h2>Key terms</h2></summary><dl class="terms"><dt>Manufacturing</dt><dd>Turning raw materials into finished products, like cars, chips, or packaged food.</dd><dt>Advanced Manufacturing</dt><dd>Manufacturing that uses newer technology, like robots, computer-controlled machines, sensors, and data.</dd><dt>Industry 4.0</dt><dd>The use of connected machines, sensors, and data to run and improve production.</dd><dt>Career Pathway</dt><dd>A series of jobs that build on each other, from entry roles to more skilled and advanced roles.</dd></dl></details>
+<details><summary><h2>Sources</h2></summary><p class="small">APA 7th edition. Numbers match the superscripts on this page and the Program Overview section of the course Sources document.</p><ol class="sources"><li id="src-1" value="1">Riles, D. (2023, October). Occupational openings in manufacturing careers, projected 2022-32. Career Outlook. U.S. Bureau of Labor Statistics. <a href="https://www.bls.gov/careeroutlook/2023/data-on-display/manufacturing.htm">https://www.bls.gov/careeroutlook/2023/data-on-display/manufacturing.htm</a></li><li id="src-2" value="2">Manufacturing Institute &amp; Deloitte. (2024). Taking charge [Report]. <a href="https://themanufacturinginstitute.org/manufacturers-need-as-many-as-3-8-million-new-employees-by-2033/">https://themanufacturinginstitute.org/manufacturers-need-as-many-as-3-8-million-new-employees-by-2033/</a></li><li id="src-3" value="3">ARM Institute. (2025). Labor market &amp; skills report for manufacturing. U.S. Department of Defense. <a href="https://arminstitute.org/news/labor-skills-fow/">https://arminstitute.org/news/labor-skills-fow/</a></li></ol></details></section>
+</main>
+<footer class="foot">Universal Tech Movement  |  Advanced Manufacturing Foundations Course  |  Welcome</footer></body></html>

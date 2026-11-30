@@ -1,0 +1,231 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Part 1 | Module 3: Emergency Response &amp; LOTO</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Montserrat:ital,wght@0,400;0,600;0,700;0,800;1,400&display=swap" rel="stylesheet">
+<style>:root{--navy:#123A5C;--deep:#0B2C47;--teal:#7FCDCB;--tealtext:#2A7F7C;--yellow:#F5C518;--grey:#5F6672;--card:#F5F8FA;--strip:#E8ECEF;--border:#DDE4EA;--muted:#A9B6C2;--green:#2D7D46;--red:#B03A2E;--amber:#8A6500}
+*{box-sizing:border-box}
+body{margin:0;font-family:'Montserrat',Arial,sans-serif;color:var(--navy);background:#fff;line-height:1.6;font-size:16px}
+a{color:var(--navy)}
+.skip{position:absolute;left:-999px}.skip:focus{left:12px;top:12px;background:var(--yellow);padding:8px 12px;z-index:10}
+.top{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;padding:14px 32px;border-bottom:1px solid var(--border)}
+.brand{display:flex;align-items:center;gap:10px;font-weight:800;font-size:12px;letter-spacing:.08em}
+.course{font-size:11px;font-weight:700;letter-spacing:.08em;color:var(--grey)}
+.progress{display:flex;align-items:center;gap:14px;padding:10px 32px;background:var(--card);border-bottom:1px solid var(--border);flex-wrap:wrap}
+.plabel{font-size:11px;font-weight:800;letter-spacing:.12em}
+.track{flex:1;min-width:140px;height:10px;background:var(--border);border-radius:5px;overflow:hidden}
+.fill{height:100%;background:var(--yellow)}
+.ptext{font-size:13px;font-weight:700}
+.hero{background:var(--deep);color:#fff;display:flex;justify-content:space-between;align-items:center;padding:48px 32px;gap:24px}
+.heroin{max-width:720px}
+.eyebrow{font-size:12px;font-weight:800;letter-spacing:.16em;color:var(--tealtext);margin-bottom:6px}
+.eyebrow.light{color:var(--teal)}
+.pill{display:inline-block;background:var(--yellow);color:var(--deep);font-weight:800;font-size:12px;letter-spacing:.08em;border-radius:20px;padding:5px 16px;margin:6px 0 10px}
+h1{font-size:44px;line-height:1.15;margin:8px 0;color:#fff}
+.sub{font-size:18px;color:#fff;margin:0 0 18px}
+.meta{list-style:none;padding:0;margin:0;display:flex;flex-wrap:wrap;gap:10px}
+.meta li{border:1px solid #27435C;border-radius:20px;padding:5px 14px;font-size:13px;color:#DDE4EA}
+.chev{width:220px;flex-shrink:0}
+.tracker{position:sticky;top:0;z-index:5;display:flex;gap:6px;padding:10px 32px;background:#fff;border-bottom:1px solid var(--border);overflow-x:auto}
+.tracker a{font-size:11px;font-weight:700;letter-spacing:.1em;text-decoration:none;color:var(--grey);padding:6px 10px;border-bottom:4px solid var(--border);white-space:nowrap}
+.tracker a:hover,.tracker a:focus{color:var(--navy);border-bottom-color:var(--yellow)}
+main{max-width:1040px;margin:0 auto;padding:12px 24px 40px}
+.sec{padding:34px 0;border-bottom:1px solid var(--border)}
+h2{font-size:28px;line-height:1.25;margin:0 0 16px}
+h3{font-size:18px;margin:0 0 10px}
+h4{font-size:16px;margin:0 0 6px}
+.body p{max-width:760px}
+.q{margin-bottom:2px}
+.card{background:var(--card);border:1px solid var(--border);border-radius:10px;padding:20px 22px}
+.card.hi{background:var(--navy);color:#fff;border-color:var(--navy)}
+.card.hi h4{color:var(--yellow)}
+.cq{font-weight:600}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:20px}
+.three,.cards3{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin:18px 0}
+.checks{padding-left:0;list-style:none}.checks li{padding-left:28px;position:relative;margin:6px 0}.checks li:before{content:"✓";position:absolute;left:4px;color:var(--green);font-weight:800}
+.roadmap{list-style:none;padding:0;margin:0}.roadmap li{display:grid;grid-template-columns:26px 74px 1fr auto;gap:8px;align-items:center;padding:7px 0;border-bottom:1px solid var(--border);font-size:14px}
+.rk{font-weight:800;font-size:11px;letter-spacing:.08em;color:var(--tealtext)}.rmin{color:var(--grey);font-size:13px}
+.callout{border-radius:10px;padding:14px 18px;margin:16px 0;max-width:800px}
+.callout.key{background:var(--strip)}.callout.warn{background:#FFF6D6}.callout.ex{background:var(--card);border:1px solid var(--border)}
+ol.steps{padding-left:22px}ol.steps li{margin:8px 0}
+.flow{list-style:none;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:12px;margin:20px 0}
+.flow li{background:var(--card);border:1px solid var(--border);border-radius:10px;padding:14px;display:flex;flex-direction:column;gap:4px}
+.flow small{color:var(--grey)}
+.num{display:inline-flex;align-items:center;justify-content:center;width:30px;height:30px;border-radius:50%;background:var(--navy);color:var(--yellow);font-weight:800;font-size:14px;margin-right:10px;flex-shrink:0}
+.viz{margin:20px 0}.viz figcaption{font-size:13px;color:var(--grey);margin-top:6px}
+.chart{width:100%;height:auto;background:#fff;border:1px solid var(--border);border-radius:10px}
+.chart .ax{font-size:11px;fill:var(--grey);font-family:inherit}.chart .lim{font-size:11px;font-weight:700;font-family:inherit}
+svg .lab{font-size:13px;font-weight:700;fill:var(--navy);font-family:inherit}svg .ax{font-size:11px;fill:var(--grey);font-family:inherit}svg .lim{font-size:12px;font-weight:800;font-family:inherit}
+.datatable{font-size:13px;margin-top:6px}.datatable table{border-collapse:collapse;margin-top:6px;overflow-x:auto;display:block}.datatable th,.datatable td{border:1px solid var(--border);padding:4px 7px;text-align:center}
+.chart circle[data-hl="1"].show{fill:var(--red);r:7}
+.chip{display:inline-block;border-radius:16px;padding:4px 14px;font-size:12px;font-weight:800;letter-spacing:.06em;margin-bottom:10px;color:#fff}
+.z-acc{background:var(--green)}.z-rew{background:var(--yellow);color:var(--deep)}.z-rej{background:var(--red)}
+.note{background:var(--strip);border-radius:10px;padding:12px 16px}
+.ncr{border:2px solid var(--navy);border-radius:10px;padding:14px 18px;max-width:520px}.ncrhead{font-weight:800;font-size:13px;letter-spacing:.06em;margin-bottom:8px}
+.ncrrow{display:flex;gap:10px;align-items:flex-end;margin:8px 0;font-size:14px}.ncrrow span:first-child{width:130px}.ncrrow .line{flex:1;border-bottom:1px solid var(--muted);height:18px}
+.video{background:var(--card);border:1px solid var(--border);border-radius:10px;padding:18px 20px;margin-bottom:18px}
+.vbadge{font-size:11px;font-weight:800;letter-spacing:.1em;color:var(--tealtext)}
+.vplaceholder{background:var(--deep);color:#fff;border-radius:8px;padding:28px 20px;margin:10px 0;font-size:14px}
+details summary{cursor:pointer;font-weight:700}
+details summary h2{display:inline;font-size:22px}
+.lead{font-size:17px}.small{font-size:13px;color:var(--grey)}
+.act-item,.q-item{background:var(--card);border:1px solid var(--border);border-radius:10px;padding:18px 20px;margin:16px 0}
+.stem{display:flex;align-items:flex-start;font-weight:600;margin:0 0 12px}
+.opts{display:flex;flex-wrap:wrap;gap:10px}.q-item .opts{flex-direction:column}
+.opt,.btn,.chk-lim{font:inherit;font-size:15px;text-align:left;background:#fff;color:var(--navy);border:2px solid var(--border);border-radius:8px;padding:10px 14px;cursor:pointer}
+.opt:hover,.opt:focus,.btn:focus,.chk-lim:focus{border-color:var(--navy);outline:3px solid var(--yellow);outline-offset:1px}
+.opt.right{border-color:var(--green);background:#E3F2E7}.opt.wrong{border-color:var(--red);background:#F9E3E0}
+.opt:disabled{cursor:default}
+.btn,.chk-lim{background:var(--navy);color:#fff;border-color:var(--navy);font-weight:700}
+.fb{margin:10px 0 0;font-size:15px}.fb.hint{color:var(--amber)}.fb.ok{color:var(--green)}.fb.reveal{color:var(--red)}
+.limits{display:flex;flex-wrap:wrap;gap:14px;align-items:flex-end;margin-bottom:6px}.limits label{display:flex;flex-direction:column;font-size:13px;font-weight:700}
+.limits input{font:inherit;padding:8px;border:2px solid var(--border);border-radius:8px;width:150px;margin-top:4px}
+.result{margin-top:20px;font-size:18px;font-weight:700}
+.complete{background:var(--deep);color:#fff;border-radius:14px;padding:34px 32px;margin:34px 0}.complete h2{color:#fff}.upnext{color:var(--yellow);font-weight:800;font-size:18px}
+.terms dt{font-weight:800;margin-top:12px}.terms dd{margin:2px 0 0}
+.sources li{margin:8px 0;font-size:14px;word-break:break-word}
+sup a{text-decoration:none;font-weight:700;color:var(--tealtext)}
+.foot{border-top:1px solid var(--border);padding:16px 32px;font-size:12px;color:var(--grey)}
+@media(max-width:760px){.two,.three,.cards3{grid-template-columns:1fr}.hero{flex-direction:column;align-items:flex-start;padding:32px 16px}h1{font-size:32px}.chev{width:140px}.top,.progress,.tracker{padding-left:16px;padding-right:16px}main{padding:8px 16px 32px}.roadmap li{grid-template-columns:26px 1fr auto}.rk{display:none}}
+@media print{.tracker,.skip{display:none}}
+[hidden]{display:none!important}
+
+.cards4{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin:18px 0}.cards2{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin:18px 0}
+.cards4 .card,.cards3 .card,.cards2 .card{margin:0}
+.tablewrap{overflow-x:auto;margin:16px 0}
+table.cmp{border-collapse:collapse;width:100%;font-size:14px;min-width:520px}
+table.cmp th,table.cmp td{border:1px solid var(--border);padding:9px 11px;text-align:left;vertical-align:top}
+table.cmp thead th{background:var(--navy);color:#fff;font-weight:700}
+table.cmp tbody th{background:var(--card);color:var(--navy);font-weight:700;white-space:nowrap}
+table.cmp tbody tr:nth-child(even) td{background:#FAFBFC}
+@media(max-width:900px){.cards4{grid-template-columns:1fr 1fr}}
+@media(max-width:560px){.cards4,.cards2{grid-template-columns:1fr}}
+
+.quiz-card{background:var(--card);border:1px solid var(--border);border-radius:10px;padding:18px 20px;margin:16px 0}
+.quiz-card .opts{flex-direction:column}
+.quiz-feedback{margin:10px 0 0;font-size:15px}.quiz-feedback.hint{color:var(--amber)}.quiz-feedback.ok{color:var(--green)}.quiz-feedback.reveal{color:var(--red)}
+a.cite{text-decoration:none;font-weight:700;color:var(--tealtext)}
+table.code code{font-family:Consolas,'Courier New',monospace;font-size:15px}
+table.cmp caption{caption-side:top;text-align:left;margin-bottom:6px;font-weight:700}
+.tour{display:flex;flex-wrap:wrap;gap:10px;margin:14px 0}
+.tourpanel{background:var(--strip);border-radius:10px;padding:12px 16px;min-height:52px;max-width:800px}
+.tour .opt[aria-pressed="true"]{border-color:var(--navy);background:#FFF6D6}
+.timeline{list-style:none;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin:14px 0}
+.timeline li{border:2px dashed var(--border);border-radius:10px;padding:10px;min-height:64px;font-size:14px}
+.timeline li.filled{border-style:solid;border-color:var(--green);background:#E3F2E7}
+.timeline .tn{font-weight:800;color:var(--tealtext);font-size:12px;letter-spacing:.08em;display:block}
+.datatable caption{text-align:left}
+.card.hi .small{color:#DDE4EA}.card.hi a.cite{color:#7FCDCB}.card.hi .cq{color:#fff}
+.act-item .stem{white-space:pre-line}.mathbox{font-size:17px;font-weight:600}
+.flipbtn{margin-top:8px}.flipans{margin-top:8px;font-weight:600}
+
+.cards3 .card ul,.cards2 .card ul{padding-left:18px;margin:6px 0}.card.hi li{color:#fff}
+.spotlist,.gear ul{list-style:none;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:10px 0 18px}
+.spotlist li,.gear li{border:2px dashed var(--border);border-radius:8px;padding:8px 10px;font-size:14px}
+.gear li.set{border-style:solid;border-color:var(--green);background:#E3F2E7}.gear{background:var(--card);border:1px solid var(--border);border-radius:12px;padding:12px 16px;margin:14px 0}
+.gear h3{margin:0 0 6px;font-size:16px}
+.parts{list-style:none;padding:0;display:grid;gap:6px}.parts li{background:var(--card);border:1px solid var(--border);border-radius:8px;padding:8px 12px}
+.parts li.start{background:var(--navy);color:#fff}.parts .pn{font-weight:800;color:var(--tealtext);margin-right:8px}.parts li.start .pn{color:#F5C518}
+.golink{display:inline-block;background:#F5C518;color:#0B2C47;font-weight:800;border-color:#F5C518}
+@media (max-width:700px){.spotlist,.gear ul{grid-template-columns:1fr}}
+</style></head><body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="top"><div class="brand"><svg width="22" height="17" viewBox="0 0 22 17" aria-hidden="true"><path d="M0 0h11l11 8.5L11 17H0l11-8.5z" fill="#7FCDCB"/></svg><span>UNIVERSAL TECH MOVEMENT</span></div>
+<div class="course">Advanced Manufacturing Foundations Course  |  PART 1  |  MODULE 3 OF 3</div></header>
+<div class="hero"><div class="heroin"><div class="eyebrow light">PART 1  |  MANUFACTURING SAFETY &amp; OSHA FUNDAMENTALS</div><span class="pill">MODULE 3 OF 3</span>
+<h1>Emergency Response &amp; LOTO</h1><p class="sub">Know what to do when it counts</p>
+<ul class="meta"><li>⏱ About 1 hour</li><li>✅ Passing score: 75%</li><li>🎯 5-question learning check</li><li>No prior experience needed</li></ul></div>
+<svg class="chev" viewBox="0 0 220 120" aria-hidden="true"><path d="M0 0h60l50 60-50 60H0l50-60z" fill="#fff"/><path d="M90 0h60l50 60-50 60H90l50-60z" fill="#7FCDCB"/></svg></div>
+<nav class="tracker" aria-label="Module sections"><a href="#sec1">EMERGENCIES</a><a href="#sec2">YOUR PLAN</a><a href="#sec3">LOTO</a><a href="#sec4">VERIFY</a><a href="#quiz">LEARNING CHECK</a></nav>
+<main id="main">
+<section class="sec intro"><div class="two"><div class="card"><div class="eyebrow">WHAT YOU WILL LEARN</div><h3>By the end of this module, you will be able to:</h3><ul class="checks"><li>Name common manufacturing emergencies</li><li>Follow the steps in an emergency response plan</li><li>Explain Lockout/Tagout and its six basic steps</li><li>Explain why the verify step matters</li></ul></div>
+<div class="card"><div class="eyebrow">MODULE ROADMAP</div><h3>Here is what you will do</h3><ol class="roadmap"><li><span class="ricon" aria-hidden="true">▶</span><span class="rk">Watch</span><span class="rt">When Seconds Count</span><span class="rmin">3 min</span></li><li><span class="ricon" aria-hidden="true">📄</span><span class="rk">Read</span><span class="rt">Common Emergencies</span><span class="rmin">6 min</span></li><li><span class="ricon" aria-hidden="true">📄</span><span class="rk">Read</span><span class="rt">Your Emergency Action Plan</span><span class="rmin">8 min</span></li><li><span class="ricon" aria-hidden="true">📄</span><span class="rk">Read</span><span class="rt">Lockout/Tagout Basics</span><span class="rmin">10 min</span></li><li><span class="ricon" aria-hidden="true">📄</span><span class="rk">Read</span><span class="rt">Verify Before Work Begins</span><span class="rmin">6 min</span></li><li><span class="ricon" aria-hidden="true">🖱</span><span class="rk">Activity</span><span class="rt">What Would You Do?</span><span class="rmin">12 min</span></li><li><span class="ricon" aria-hidden="true">✅</span><span class="rk">Check</span><span class="rt">Learning Check</span><span class="rmin">10 min</span></li></ol></div></div></section>
+<section id="sec1" class="sec"><div class="eyebrow">SECTION 1  ·  EMERGENCIES</div><h2>Common emergencies</h2>
+<div class="video"><div class="vbadge">▶ WATCH FIRST · ABOUT 3 MINUTES</div><h4>When Seconds Count</h4>
+<div class="vplaceholder" role="note">Video coming soon. This video will appear here once it is recorded.</div>
+<details><summary>Read the transcript</summary><p>Welcome to Module 3, the last module in Part 1. In an emergency, knowing what to do keeps people safe. In this module, you will learn the first steps in an emergency, and how Lockout/Tagout keeps machines from starting while someone works on them.</p><p>Plants plan for a few common emergencies: fires or explosions, chemical spills, worker injuries, and equipment failures. Each one has a first priority. For a fire, get out. For a spill, move away and warn others. For an injury, call for help.</p><p>Your site has an Emergency Action Plan. It tells you how to sound the alarm, which way to get out, where to meet outside, and who to tell. Learn it before you need it. Then, when seconds count, you will know what to do.</p><p>Machines can start or move while someone is fixing them. Lockout/Tagout, or LOTO, prevents that. The basic steps are: prepare, shut down, isolate the energy, apply locks and tags, release stored energy, and verify. A lock holds the switch in place. A tag is only a warning. Only trained, authorized employees lock out and service equipment.</p><p>The last step is verify. The authorized employee follows the machine&#x27;s written procedure to check that the energy is isolated and off. That may include a tryout of the normal controls and other tests. A machine that does not start is not proof by itself. Skipping verification can be deadly.</p><p>This module is awareness training only. Real lockout procedures are written for each machine and include steps not shown here. If a machine is locked or tagged out, never try to start it, never bypass the lock, and never remove someone else&#x27;s lock or tag. You need hands-on training and permission at your site before you take part.</p><p>Now it is your turn. Read through the module, then try the What Would You Do activity. Then take the short learning check to finish Part 1.</p></details></div>
+<div class="body"><p>Plants plan for common emergencies:<a class="cite" href="#src-7" aria-label="Source 7"><sup>7</sup></a></p>
+<div class="cards2"><div class="card hi"><h4>Fire or explosion</h4><p>Get out.</p></div><div class="card"><h4>Chemical spill</h4><p>Move away and warn others.</p></div><div class="card"><h4>Worker injury</h4><p>Make sure the area is safe, then call for help.</p></div><div class="card"><h4>Equipment failure</h4><p>Stop, stay clear, and report it.</p></div></div></div></section>
+<section id="sec2" class="sec"><div class="eyebrow">SECTION 2  ·  YOUR PLAN</div><h2>Your Emergency Action Plan</h2>
+<div class="body"><p>Your site's Emergency Action Plan (EAP) tells you how to report an emergency and sound the alarm, your exit route, where to meet outside (the assembly point), and who is in charge.<a class="cite" href="#src-4" aria-label="Source 4"><sup>4</sup></a><sup>,</sup><a class="cite" href="#src-7" aria-label="Source 7"><sup>7</sup></a></p>
+<p>In an emergency:</p>
+<ol><li>Stay calm and check for danger.</li><li>Warn people nearby.</li><li>Sound the alarm or call your site's emergency number.</li><li>Leave by your exit route, or shelter in place if your plan says to.</li><li>If you leave, go to the assembly point and get counted. If you shelter, follow your site's shelter and head-count instructions.</li><li>Report what you saw to your supervisor.</li></ol>
+<div class="callout ex"><strong>Scenario:</strong> At a Central Texas electronics plant, new hires walk their exit route on day one.</div></div></section>
+<section id="sec3" class="sec"><div class="eyebrow">SECTION 3  ·  LOTO</div><h2>Lockout/Tagout basics</h2>
+<div class="body"><p>Machines can start or move while someone is servicing them. Lockout/Tagout (LOTO) prevents that. It is covered by OSHA standard 29 CFR 1910.147, and it is done by trained, authorized employees.<a class="cite" href="#src-8" aria-label="Source 8"><sup>8</sup></a></p>
+<p>Types of hazardous energy include electrical, mechanical, hydraulic, pneumatic, chemical, and thermal.</p>
+<p><strong>Applying energy control: six basic steps</strong> (they do not cover returning the machine to service)</p>
+<ol class="flow"><li><strong>1. Prepare</strong><small>Know the types of energy, how strong they are, and how to control them. Notify affected workers.</small></li><li><strong>2. Shut down</strong><small>The normal, orderly way</small></li><li><strong>3. Isolate</strong><small>From every energy source</small></li><li><strong>4. Lock and tag</strong><small>A lock keeps the switch from moving. A tag is a warning only.</small></li><li><strong>5. Release stored energy</strong><small>Release or block it, and watch for energy that can build back up</small></li><li><strong>6. Verify</strong><small>Check that the energy is isolated and off, using the written procedure</small></li></ol>
+<div class="callout warn"><strong>Everyone else:</strong> Never try to start a machine that is locked or tagged out. Never bypass a lock or tag, and never remove someone else's lock or tag. Follow your employer's procedure.</div>
+<div class="callout key"><strong>Awareness only:</strong> Doing this work takes hands-on training and permission at your site, and real procedures include steps not shown here.</div></div></section>
+<section id="sec4" class="sec"><div class="eyebrow">SECTION 4  ·  VERIFY</div><h2>Verify before work begins</h2>
+<div class="body"><p>Before work begins, the authorized employee verifies that the energy is isolated and off, using the machine's written procedure.<a class="cite" href="#src-8" aria-label="Source 8"><sup>8</sup></a> This may include:</p>
+<ol class="flow"><li><strong>Clear</strong><small>Check that everyone is clear of the machine</small></li><li><strong>Try and test</strong><small>Try the normal controls (a tryout) and do any tests the procedure requires</small></li><li><strong>Return</strong><small>Put the controls back to off or neutral</small></li></ol>
+<div class="callout warn"><strong>No start does not mean safe.</strong> A machine that does not start is not proof that every energy source is controlled. Stored energy can also build back up, so the procedure may call for checking again.</div>
+<p>A missed energy source can still move the machine. Skipping verification can be deadly.</p>
+<div class="callout ex"><strong>Scenario:</strong> At a Georgia EV plant, a technician follows the conveyor's written procedure: everyone is clear, the tryout and the required tests show the energy is off, and the controls go back to off before anyone reaches in.</div></div></section>
+<section class="sec activity" id="activity"><div class="eyebrow">PRACTICE  ·  NOT GRADED</div><h2>Activity: What Would You Do?</h2>
+<p class="lead">Work through two short scenarios. At each step, choose what to do next.</p>
+<p class="small">Scenario A is a chemical spill. Scenario B is an injury, then a machine repair. Each next step opens after you answer.</p>
+<p class="small">You get one hint if you miss. Miss again and we will show you the answer and explain why.</p>
+<div class="act-item" data-ans="Move away and warn people nearby"><p class="stem"><span class="num">1</span>Scenario A, step 1: A large chemical spill is spreading across the floor, and you smell strong fumes. What do you do first?</p><div class="opts" role="group" aria-label="Choose an answer for item 1"><button type="button" class="opt" data-v="Take a closer look to find the source">Take a closer look to find the source</button><button type="button" class="opt" data-v="Move away and warn people nearby">Move away and warn people nearby</button><button type="button" class="opt" data-v="Keep working until your break">Keep working until your break</button></div><p class="fb" aria-live="polite" data-hint="Your own safety comes first." data-explanation="Get yourself and others away from the spill and the fumes first."></p></div>
+<div class="act-item" data-ans="Report it right away using the alarm or emergency number in your site&#x27;s plan"><p class="stem"><span class="num">2</span>Scenario A, step 2: You are at a safe distance. What next?</p><div class="opts" role="group" aria-label="Choose an answer for item 2"><button type="button" class="opt" data-v="Post about it on social media">Post about it on social media</button><button type="button" class="opt" data-v="Wait to see if it spreads">Wait to see if it spreads</button><button type="button" class="opt" data-v="Report it right away using the alarm or emergency number in your site&#x27;s plan">Report it right away using the alarm or emergency number in your site&#x27;s plan</button></div><p class="fb" aria-live="polite" data-hint="Who needs to know?" data-explanation="Your site&#x27;s Emergency Action Plan says how to report a spill so trained responders can act."></p></div>
+<div class="act-item" data-ans="Wait for the trained spill team"><p class="stem"><span class="num">3</span>Scenario A, step 3: A coworker grabs a mop to clean up the spill. What do you say?</p><div class="opts" role="group" aria-label="Choose an answer for item 3"><button type="button" class="opt" data-v="Wait for the trained spill team">Wait for the trained spill team</button><button type="button" class="opt" data-v="Help mop it up">Help mop it up</button><button type="button" class="opt" data-v="Cover it with cardboard">Cover it with cardboard</button></div><p class="fb" aria-live="polite" data-hint="Do you know what the chemical is?" data-explanation="Only trained responders with the right gear should clean up a hazardous spill."></p></div>
+<div class="act-item" data-ans="Make sure the area is safe, then call for help using your site&#x27;s emergency number"><p class="stem"><span class="num">4</span>Scenario B, step 1: A coworker is hurt at a machine and bleeding. What do you do first?</p><div class="opts" role="group" aria-label="Choose an answer for item 4"><button type="button" class="opt" data-v="Pull the person out right away, without checking">Pull the person out right away, without checking</button><button type="button" class="opt" data-v="Make sure the area is safe, then call for help using your site&#x27;s emergency number">Make sure the area is safe, then call for help using your site&#x27;s emergency number</button><button type="button" class="opt" data-v="Finish your task first">Finish your task first</button></div><p class="fb" aria-live="polite" data-hint="Check for danger, then get help." data-explanation="Check that the machine and area are safe for you, then call for help right away."></p></div>
+<div class="act-item" data-ans="An authorized employee locks out and tags all energy sources"><p class="stem"><span class="num">5</span>Scenario B, step 2: Later, maintenance will fix the jammed machine. Before anyone reaches in, what must happen?</p><div class="opts" role="group" aria-label="Choose an answer for item 5"><button type="button" class="opt" data-v="Unplug it and reach in">Unplug it and reach in</button><button type="button" class="opt" data-v="Ask the operator to hold the switch off">Ask the operator to hold the switch off</button><button type="button" class="opt" data-v="An authorized employee locks out and tags all energy sources">An authorized employee locks out and tags all energy sources</button></div><p class="fb" aria-live="polite" data-hint="Think about the six LOTO steps." data-explanation="An authorized employee shuts down, isolates, locks, and tags every energy source and releases stored energy."></p></div>
+<div class="act-item" data-ans="Verify the energy is off using the machine&#x27;s written procedure, with everyone clear"><p class="stem"><span class="num">6</span>Scenario B, step 3: The locks and tags are on. What is the last step before work starts?</p><div class="opts" role="group" aria-label="Choose an answer for item 6"><button type="button" class="opt" data-v="Verify the energy is off using the machine&#x27;s written procedure, with everyone clear">Verify the energy is off using the machine&#x27;s written procedure, with everyone clear</button><button type="button" class="opt" data-v="Start work right away">Start work right away</button><button type="button" class="opt" data-v="Remove one lock to save time">Remove one lock to save time</button></div><p class="fb" aria-live="polite" data-hint="This is the verify step." data-explanation="Verification follows the written procedure. It may include a tryout and tests. A machine that does not start is not proof by itself."></p></div>
+<script>(function(){const items=[...document.querySelectorAll("#activity .act-item")];items.forEach((it,i)=>{if(i%3)it.hidden=true;});document.getElementById("activity").addEventListener("click",()=>setTimeout(()=>{items.forEach((it,i)=>{if(it.dataset.done&&items[i+1]&&(i+1)%3){items[i+1].hidden=false;}});if(items[2].dataset.done&&items[3].hidden){items[3].hidden=false;}},0));})();</script>
+</section>
+<section class="sec quiz" id="quiz"><div class="eyebrow">LEARNING CHECK</div><h2>Learning Check: 5 questions</h2>
+<p class="lead">Passing score 75%: you need at least 4 out of 5 correct. If you miss a question, you will get a hint and one more try. A question counts as correct if you get it right on either try. If you miss it twice, we will show you the right answer and explain why, and that question counts as incorrect.</p>
+<div class="quiz-card" data-ans="2"><p class="stem"><span class="num">1</span>Scenario: The fire alarm sounds. What should you do?</p><div class="opts" role="group" aria-label="Question 1 options"><button type="button" class="opt" data-v="0">A. Finish your task, then decide</button><button type="button" class="opt" data-v="1">B. Look for the fire</button><button type="button" class="opt" data-v="2">C. Leave by your exit route and go to the assembly point</button><button type="button" class="opt" data-v="3">D. Take the elevator</button></div><div class="quiz-feedback" aria-live="polite" data-hint="Your site&#x27;s plan tells you where to go." data-explanation="Follow your Emergency Action Plan: leave by your exit route and go to the assembly point so everyone is counted."></div></div>
+<div class="quiz-card" data-ans="0"><p class="stem"><span class="num">2</span>What does an Emergency Action Plan (EAP) tell workers?</p><div class="opts" role="group" aria-label="Question 2 options"><button type="button" class="opt" data-v="0">A. How to report, get out, and where to meet in an emergency</button><button type="button" class="opt" data-v="1">B. How to run a machine faster</button><button type="button" class="opt" data-v="2">C. Which PPE to buy</button><button type="button" class="opt" data-v="3">D. How to schedule shifts</button></div><div class="quiz-feedback" aria-live="polite" data-hint="Think about alarms, routes, and assembly points." data-explanation="An EAP tells workers how to report an emergency, how to get out, and where to meet."></div></div>
+<div class="quiz-card" data-ans="3"><p class="stem"><span class="num">3</span>Which OSHA standard covers Lockout/Tagout?</p><div class="opts" role="group" aria-label="Question 3 options"><button type="button" class="opt" data-v="0">A. 1910.95</button><button type="button" class="opt" data-v="1">B. 1910.133</button><button type="button" class="opt" data-v="2">C. 1910.1200</button><button type="button" class="opt" data-v="3">D. 1910.147</button></div><div class="quiz-feedback" aria-live="polite" data-hint="It is the control of hazardous energy standard." data-explanation="29 CFR 1910.147, the control of hazardous energy, covers Lockout/Tagout."></div></div>
+<div class="quiz-card" data-ans="1"><p class="stem"><span class="num">4</span>What is the purpose of the verify step?</p><div class="opts" role="group" aria-label="Question 4 options"><button type="button" class="opt" data-v="0">A. To test how fast the machine runs</button><button type="button" class="opt" data-v="1">B. To check that the energy is isolated and off before work begins</button><button type="button" class="opt" data-v="2">C. To check the PPE</button><button type="button" class="opt" data-v="3">D. To finish the shift</button></div><div class="quiz-feedback" aria-live="polite" data-hint="It happens after the locks and tags are on." data-explanation="Verification checks that the energy is isolated and off, using the machine&#x27;s written procedure. A machine that does not start is not proof by itself."></div></div>
+<div class="quiz-card" data-ans="2"><p class="stem"><span class="num">5</span>Scenario: A machine needs a repair. Who may lock out and service it?</p><div class="opts" role="group" aria-label="Question 5 options"><button type="button" class="opt" data-v="0">A. Anyone who is nearby</button><button type="button" class="opt" data-v="1">B. A visitor</button><button type="button" class="opt" data-v="2">C. A trained, authorized employee</button><button type="button" class="opt" data-v="3">D. The newest worker on the line</button></div><div class="quiz-feedback" aria-live="polite" data-hint="LOTO takes training." data-explanation="Only trained, authorized employees lock out and service equipment."></div></div>
+<div class="result" id="result" aria-live="polite"></div><button type="button" id="retake" class="btn" hidden>Retake the learning check</button></section>
+<section class="complete" id="wrap" aria-label="Part 1 complete"><div class="eyebrow light">PART 1 COMPLETE</div><h2>Part 1 complete - 1 of 9 Parts finished in the Advanced Manufacturing Foundations Course.</h2><p class="upnext">Up Next: Part 2 - Blueprint Reading &amp; Precision Measurement.</p><p>Great work. You can now spot hazards, choose the right PPE, respond in an emergency, and explain why Lockout/Tagout matters.</p></section>
+<section class="sec refs"><details open><summary><h2>Key terms</h2></summary><dl class="terms"><dt>Emergency Action Plan (EAP)</dt><dd>A written plan that tells workers what to do in an emergency, including how to get out and where to meet.</dd><dt>Assembly Point</dt><dd>The safe place outside where everyone meets after leaving the building, so no one is missing.</dd><dt>Hazardous Energy</dt><dd>Energy that can hurt someone if a machine starts or moves during service, such as electrical, mechanical, hydraulic, pneumatic, chemical, or thermal energy.</dd><dt>Stored Energy</dt><dd>Energy still held in a machine after it is shut off, like a compressed spring or pressure in a line.</dd><dt>Lockout/Tagout (LOTO)</dt><dd>Steps that shut off and lock energy sources so a machine cannot start while someone services it.</dd><dt>Verify Step</dt><dd>Checking that a locked-out machine&#x27;s energy is isolated and off, using its written procedure. It may include a tryout of the normal controls and required tests. A machine that does not start is not proof by itself.</dd><dt>Authorized Employee</dt><dd>A trained worker who is allowed to lock out and service a machine.</dd></dl></details>
+<details><summary><h2>Sources</h2></summary><p class="small">APA 7th edition. Numbers match the superscripts in this module and the Part 1 section of the course Sources document.</p><ol class="sources"><li id="src-4" value="4">Occupational Safety and Health Administration. (n.d.). OSHA standards: General industry (29 CFR 1910). U.S. Department of Labor. <a href="https://www.osha.gov/laws-regs/regulations/standardnumber/1910">https://www.osha.gov/laws-regs/regulations/standardnumber/1910</a></li><li id="src-7" value="7">Occupational Safety and Health Administration. (n.d.). Emergency preparedness and response. U.S. Department of Labor. <a href="https://www.osha.gov/emergency-preparedness">https://www.osha.gov/emergency-preparedness</a></li><li id="src-8" value="8">Occupational Safety and Health Administration. (n.d.). The control of hazardous energy (lockout/tagout) (29 CFR 1910.147). U.S. Department of Labor. <a href="https://www.osha.gov/laws-regs/regulations/standardnumber/1910/1910.147">https://www.osha.gov/laws-regs/regulations/standardnumber/1910/1910.147</a></li></ol></details></section>
+</main>
+<footer class="foot">Universal Tech Movement  |  Part 1, Module 3: Emergency Response &amp; LOTO  |  Advanced Manufacturing Foundations Course</footer>
+<script>
+(function(){
+  function fbOf(item){return item.querySelector('.quiz-feedback, .fb');}
+  function twoAttempt(item,isRight,onDone){
+    const fb=fbOf(item);const hint=fb.dataset.hint, explanation=fb.dataset.explanation;
+    item._tries=(item._tries||0)+1;
+    if(isRight){fb.className=fb.classList[0]+' ok';fb.innerHTML='<strong>Correct.</strong> '+explanation;finish(item,true);onDone&&onDone(true);return;}
+    if(item._tries === 1){fb.className=fb.classList[0]+' hint';fb.innerHTML='<strong>Not quite. Try again.</strong> Hint: '+hint;return;}
+    fb.className=fb.classList[0]+' reveal';fb.innerHTML='<strong>The correct answer is now highlighted.</strong> '+explanation;finish(item,false);onDone&&onDone(false);
+  }
+  function finish(item,ok){
+    item.querySelectorAll('.opts .opt').forEach(b=>{b.disabled=true;if(b.dataset.v===item.dataset.ans)b.classList.add('right');});
+    item.dataset.done=ok?'right':'wrong';
+    const slot=item.dataset.slot&&document.getElementById(item.dataset.slot);
+    if(slot){slot.classList.add('filled');slot.querySelector('.st').textContent=item.dataset.label||item.dataset.ans;}
+  }
+  function bindChoice(item,onDone){
+    item.querySelectorAll('.opts .opt').forEach(b=>b.addEventListener('click',()=>{
+      if(item.dataset.done)return;
+      item.querySelectorAll('.opt.wrong').forEach(x=>x.classList.remove('wrong'));
+      const right=b.dataset.v===item.dataset.ans;
+      if(!right)b.classList.add('wrong');
+      twoAttempt(item,right,onDone);
+    }));
+  }
+  document.querySelectorAll('.activity .act-item').forEach(item=>bindChoice(item));
+  document.querySelectorAll('.flipbtn').forEach(b=>b.addEventListener('click',()=>{
+    const a=document.getElementById(b.getAttribute('aria-controls'));const open=a.hidden;a.hidden=!open;
+    b.setAttribute('aria-expanded',String(open));b.textContent=open?'Hide what to do':'Show what to do';}));
+  const qs=[...document.querySelectorAll('.quiz-card')];let answered=0,score=0;
+  const res=document.getElementById('result'),retake=document.getElementById('retake');
+  qs.forEach(item=>bindChoice(item,ok=>{answered++;if(ok)score++;if(answered===qs.length){
+    const pct=Math.round(score/qs.length*100),pass=pct >= 75;
+    res.innerHTML=(pass?'You passed: ':'You scored ')+score+' of '+qs.length+'. '+(pass?'Nice work. You can move on.':'You need at least 4 of 5 correct to pass. Review the sections, then try again.');
+    res.style.color=pass?'#2D7D46':'#B03A2E';if(!pass)retake.hidden=false;
+    const done=document.querySelector('section.complete[data-gated]'),note=document.getElementById('finishnote');
+    if(pass&&done){done.hidden=false;if(note)note.hidden=true;}}}));
+  retake&&retake.addEventListener('click',()=>{answered=0;score=0;res.textContent='';retake.hidden=true;
+    qs.forEach(it=>{delete it.dataset.done;it._tries=0;it.querySelectorAll('.opt').forEach(b=>{b.disabled=false;b.classList.remove('right','wrong');});const f=fbOf(it);f.className='quiz-feedback';f.textContent='';});
+    document.getElementById('quiz').scrollIntoView();});
+})();
+</script></body></html>
