@@ -1,0 +1,241 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Part 6 | Module 1: Industrial Robot Types &amp; Safety</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Montserrat:ital,wght@0,400;0,600;0,700;0,800;1,400&display=swap" rel="stylesheet">
+<style>:root{--navy:#123A5C;--deep:#0B2C47;--teal:#7FCDCB;--tealtext:#2A7F7C;--yellow:#F5C518;--grey:#5F6672;--card:#F5F8FA;--strip:#E8ECEF;--border:#DDE4EA;--muted:#A9B6C2;--green:#2D7D46;--red:#B03A2E;--amber:#8A6500}
+*{box-sizing:border-box}
+body{margin:0;font-family:'Montserrat',Arial,sans-serif;color:var(--navy);background:#fff;line-height:1.6;font-size:16px}
+a{color:var(--navy)}
+.skip{position:absolute;left:-999px}.skip:focus{left:12px;top:12px;background:var(--yellow);padding:8px 12px;z-index:10}
+.top{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;padding:14px 32px;border-bottom:1px solid var(--border)}
+.brand{display:flex;align-items:center;gap:10px;font-weight:800;font-size:12px;letter-spacing:.08em}
+.course{font-size:11px;font-weight:700;letter-spacing:.08em;color:var(--grey)}
+.progress{display:flex;align-items:center;gap:14px;padding:10px 32px;background:var(--card);border-bottom:1px solid var(--border);flex-wrap:wrap}
+.plabel{font-size:11px;font-weight:800;letter-spacing:.12em}
+.track{flex:1;min-width:140px;height:10px;background:var(--border);border-radius:5px;overflow:hidden}
+.fill{height:100%;background:var(--yellow)}
+.ptext{font-size:13px;font-weight:700}
+.hero{background:var(--deep);color:#fff;display:flex;justify-content:space-between;align-items:center;padding:48px 32px;gap:24px}
+.heroin{max-width:720px}
+.eyebrow{font-size:12px;font-weight:800;letter-spacing:.16em;color:var(--tealtext);margin-bottom:6px}
+.eyebrow.light{color:var(--teal)}
+.pill{display:inline-block;background:var(--yellow);color:var(--deep);font-weight:800;font-size:12px;letter-spacing:.08em;border-radius:20px;padding:5px 16px;margin:6px 0 10px}
+h1{font-size:44px;line-height:1.15;margin:8px 0;color:#fff}
+.sub{font-size:18px;color:#fff;margin:0 0 18px}
+.meta{list-style:none;padding:0;margin:0;display:flex;flex-wrap:wrap;gap:10px}
+.meta li{border:1px solid #27435C;border-radius:20px;padding:5px 14px;font-size:13px;color:#DDE4EA}
+.chev{width:220px;flex-shrink:0}
+.tracker{position:sticky;top:0;z-index:5;display:flex;gap:6px;padding:10px 32px;background:#fff;border-bottom:1px solid var(--border);overflow-x:auto}
+.tracker a{font-size:11px;font-weight:700;letter-spacing:.1em;text-decoration:none;color:var(--grey);padding:6px 10px;border-bottom:4px solid var(--border);white-space:nowrap}
+.tracker a:hover,.tracker a:focus{color:var(--navy);border-bottom-color:var(--yellow)}
+main{max-width:1040px;margin:0 auto;padding:12px 24px 40px}
+.sec{padding:34px 0;border-bottom:1px solid var(--border)}
+h2{font-size:28px;line-height:1.25;margin:0 0 16px}
+h3{font-size:18px;margin:0 0 10px}
+h4{font-size:16px;margin:0 0 6px}
+.body p{max-width:760px}
+.q{margin-bottom:2px}
+.card{background:var(--card);border:1px solid var(--border);border-radius:10px;padding:20px 22px}
+.card.hi{background:var(--navy);color:#fff;border-color:var(--navy)}
+.card.hi h4{color:var(--yellow)}
+.cq{font-weight:600}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:20px}
+.three,.cards3{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin:18px 0}
+.checks{padding-left:0;list-style:none}.checks li{padding-left:28px;position:relative;margin:6px 0}.checks li:before{content:"✓";position:absolute;left:4px;color:var(--green);font-weight:800}
+.roadmap{list-style:none;padding:0;margin:0}.roadmap li{display:grid;grid-template-columns:26px 74px 1fr auto;gap:8px;align-items:center;padding:7px 0;border-bottom:1px solid var(--border);font-size:14px}
+.rk{font-weight:800;font-size:11px;letter-spacing:.08em;color:var(--tealtext)}.rmin{color:var(--grey);font-size:13px}
+.callout{border-radius:10px;padding:14px 18px;margin:16px 0;max-width:800px}
+.callout.key{background:var(--strip)}.callout.warn{background:#FFF6D6}.callout.ex{background:var(--card);border:1px solid var(--border)}
+ol.steps{padding-left:22px}ol.steps li{margin:8px 0}
+.flow{list-style:none;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:12px;margin:20px 0}
+.flow li{background:var(--card);border:1px solid var(--border);border-radius:10px;padding:14px;display:flex;flex-direction:column;gap:4px}
+.flow small{color:var(--grey)}
+.num{display:inline-flex;align-items:center;justify-content:center;width:30px;height:30px;border-radius:50%;background:var(--navy);color:var(--yellow);font-weight:800;font-size:14px;margin-right:10px;flex-shrink:0}
+.viz{margin:20px 0}.viz figcaption{font-size:13px;color:var(--grey);margin-top:6px}
+.chart{width:100%;height:auto;background:#fff;border:1px solid var(--border);border-radius:10px}
+.chart .ax{font-size:11px;fill:var(--grey);font-family:inherit}.chart .lim{font-size:11px;font-weight:700;font-family:inherit}
+svg .lab{font-size:13px;font-weight:700;fill:var(--navy);font-family:inherit}svg .ax{font-size:11px;fill:var(--grey);font-family:inherit}svg .lim{font-size:12px;font-weight:800;font-family:inherit}
+.datatable{font-size:13px;margin-top:6px}.datatable table{border-collapse:collapse;margin-top:6px;overflow-x:auto;display:block}.datatable th,.datatable td{border:1px solid var(--border);padding:4px 7px;text-align:center}
+.chart circle[data-hl="1"].show{fill:var(--red);r:7}
+.chip{display:inline-block;border-radius:16px;padding:4px 14px;font-size:12px;font-weight:800;letter-spacing:.06em;margin-bottom:10px;color:#fff}
+.z-acc{background:var(--green)}.z-rew{background:var(--yellow);color:var(--deep)}.z-rej{background:var(--red)}
+.note{background:var(--strip);border-radius:10px;padding:12px 16px}
+.ncr{border:2px solid var(--navy);border-radius:10px;padding:14px 18px;max-width:520px}.ncrhead{font-weight:800;font-size:13px;letter-spacing:.06em;margin-bottom:8px}
+.ncrrow{display:flex;gap:10px;align-items:flex-end;margin:8px 0;font-size:14px}.ncrrow span:first-child{width:130px}.ncrrow .line{flex:1;border-bottom:1px solid var(--muted);height:18px}
+.video{background:var(--card);border:1px solid var(--border);border-radius:10px;padding:18px 20px;margin-bottom:18px}
+.vbadge{font-size:11px;font-weight:800;letter-spacing:.1em;color:var(--tealtext)}
+.vplaceholder{background:var(--deep);color:#fff;border-radius:8px;padding:28px 20px;margin:10px 0;font-size:14px}
+details summary{cursor:pointer;font-weight:700}
+details summary h2{display:inline;font-size:22px}
+.lead{font-size:17px}.small{font-size:13px;color:var(--grey)}
+.act-item,.q-item{background:var(--card);border:1px solid var(--border);border-radius:10px;padding:18px 20px;margin:16px 0}
+.stem{display:flex;align-items:flex-start;font-weight:600;margin:0 0 12px}
+.opts{display:flex;flex-wrap:wrap;gap:10px}.q-item .opts{flex-direction:column}
+.opt,.btn,.chk-lim{font:inherit;font-size:15px;text-align:left;background:#fff;color:var(--navy);border:2px solid var(--border);border-radius:8px;padding:10px 14px;cursor:pointer}
+.opt:hover,.opt:focus,.btn:focus,.chk-lim:focus{border-color:var(--navy);outline:3px solid var(--yellow);outline-offset:1px}
+.opt.right{border-color:var(--green);background:#E3F2E7}.opt.wrong{border-color:var(--red);background:#F9E3E0}
+.opt:disabled{cursor:default}
+.btn,.chk-lim{background:var(--navy);color:#fff;border-color:var(--navy);font-weight:700}
+.fb{margin:10px 0 0;font-size:15px}.fb.hint{color:var(--amber)}.fb.ok{color:var(--green)}.fb.reveal{color:var(--red)}
+.limits{display:flex;flex-wrap:wrap;gap:14px;align-items:flex-end;margin-bottom:6px}.limits label{display:flex;flex-direction:column;font-size:13px;font-weight:700}
+.limits input{font:inherit;padding:8px;border:2px solid var(--border);border-radius:8px;width:150px;margin-top:4px}
+.result{margin-top:20px;font-size:18px;font-weight:700}
+.complete{background:var(--deep);color:#fff;border-radius:14px;padding:34px 32px;margin:34px 0}.complete h2{color:#fff}.upnext{color:var(--yellow);font-weight:800;font-size:18px}
+.terms dt{font-weight:800;margin-top:12px}.terms dd{margin:2px 0 0}
+.sources li{margin:8px 0;font-size:14px;word-break:break-word}
+sup a{text-decoration:none;font-weight:700;color:var(--tealtext)}
+.foot{border-top:1px solid var(--border);padding:16px 32px;font-size:12px;color:var(--grey)}
+@media(max-width:760px){.two,.three,.cards3{grid-template-columns:1fr}.hero{flex-direction:column;align-items:flex-start;padding:32px 16px}h1{font-size:32px}.chev{width:140px}.top,.progress,.tracker{padding-left:16px;padding-right:16px}main{padding:8px 16px 32px}.roadmap li{grid-template-columns:26px 1fr auto}.rk{display:none}}
+@media print{.tracker,.skip{display:none}}
+[hidden]{display:none!important}
+
+.cards4{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin:18px 0}.cards2{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin:18px 0}
+.cards4 .card,.cards3 .card,.cards2 .card{margin:0}
+.tablewrap{overflow-x:auto;margin:16px 0}
+table.cmp{border-collapse:collapse;width:100%;font-size:14px;min-width:520px}
+table.cmp th,table.cmp td{border:1px solid var(--border);padding:9px 11px;text-align:left;vertical-align:top}
+table.cmp thead th{background:var(--navy);color:#fff;font-weight:700}
+table.cmp tbody th{background:var(--card);color:var(--navy);font-weight:700;white-space:nowrap}
+table.cmp tbody tr:nth-child(even) td{background:#FAFBFC}
+@media(max-width:900px){.cards4{grid-template-columns:1fr 1fr}}
+@media(max-width:560px){.cards4,.cards2{grid-template-columns:1fr}}
+
+.quiz-card{background:var(--card);border:1px solid var(--border);border-radius:10px;padding:18px 20px;margin:16px 0}
+.quiz-card .opts{flex-direction:column}
+.quiz-feedback{margin:10px 0 0;font-size:15px}.quiz-feedback.hint{color:var(--amber)}.quiz-feedback.ok{color:var(--green)}.quiz-feedback.reveal{color:var(--red)}
+a.cite{text-decoration:none;font-weight:700;color:var(--tealtext)}
+table.code code{font-family:Consolas,'Courier New',monospace;font-size:15px}
+table.cmp caption{caption-side:top;text-align:left;margin-bottom:6px;font-weight:700}
+.tour{display:flex;flex-wrap:wrap;gap:10px;margin:14px 0}
+.tourpanel{background:var(--strip);border-radius:10px;padding:12px 16px;min-height:52px;max-width:800px}
+.tour .opt[aria-pressed="true"]{border-color:var(--navy);background:#FFF6D6}
+.timeline{list-style:none;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin:14px 0}
+.timeline li{border:2px dashed var(--border);border-radius:10px;padding:10px;min-height:64px;font-size:14px}
+.timeline li.filled{border-style:solid;border-color:var(--green);background:#E3F2E7}
+.timeline .tn{font-weight:800;color:var(--tealtext);font-size:12px;letter-spacing:.08em;display:block}
+.datatable caption{text-align:left}
+.card.hi .small{color:#DDE4EA}.card.hi a.cite{color:#7FCDCB}.card.hi .cq{color:#fff}
+</style></head><body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="top"><div class="brand"><svg width="22" height="17" viewBox="0 0 22 17" aria-hidden="true"><path d="M0 0h11l11 8.5L11 17H0l11-8.5z" fill="#7FCDCB"/></svg><span>UNIVERSAL TECH MOVEMENT</span></div>
+<div class="course">Advanced Manufacturing Foundations Course  |  PART 6  |  MODULE 1 OF 3</div></header>
+<div class="progress-wrap"><div class="progress" aria-label="Part 6 progress"><div class="plabel">PART 6 PROGRESS</div><div class="track"><div class="fill progress-fill" style="width:33%"></div></div><div class="ptext">Module 1 of 3 - 33%</div></div></div>
+<div class="hero"><div class="heroin"><div class="eyebrow light">PART 6  |  ROBOTICS &amp; AUTOMATION SYSTEMS (INCLUDES PLC FUNDAMENTALS)</div><span class="pill">MODULE 1 OF 3</span>
+<h1>Industrial Robot Types &amp; Safety</h1><p class="sub">Which robot does which job, and how people stay safe</p>
+<ul class="meta"><li>⏱ About 1 hour</li><li>✅ Passing score: 75%</li><li>🎯 5-question learning check</li><li>No prior experience needed</li></ul></div>
+<svg class="chev" viewBox="0 0 220 120" aria-hidden="true"><path d="M0 0h60l50 60-50 60H0l50-60z" fill="#fff"/><path d="M90 0h60l50 60-50 60H90l50-60z" fill="#7FCDCB"/></svg></div>
+<nav class="tracker" aria-label="Module sections"><a href="#sec1">TYPES</a><a href="#sec2">JOBS</a><a href="#sec3">SAFETY</a><a href="#sec4">COBOTS</a><a href="#quiz">LEARNING CHECK</a></nav>
+<main id="main">
+<section class="sec intro"><div class="two"><div class="card"><div class="eyebrow">WHAT YOU WILL LEARN</div><h3>By the end of this module, you will be able to:</h3><ul class="checks"><li>Name four common types of industrial robots</li><li>Match a robot type to the job it does best</li><li>Explain how guards, interlocks, and sensors keep people safe</li><li>Explain how cobots are different from traditional robots</li></ul></div>
+<div class="card"><div class="eyebrow">MODULE ROADMAP</div><h3>Here is what you will do</h3><ol class="roadmap"><li><span class="ricon" aria-hidden="true">▶</span><span class="rk">Watch</span><span class="rt">Robots at Work</span><span class="rmin">3 min</span></li><li><span class="ricon" aria-hidden="true">📄</span><span class="rk">Read</span><span class="rt">Four Robot Types</span><span class="rmin">8 min</span></li><li><span class="ricon" aria-hidden="true">📄</span><span class="rk">Read</span><span class="rt">Right Robot, Right Job</span><span class="rmin">6 min</span></li><li><span class="ricon" aria-hidden="true">🖱</span><span class="rk">Activity</span><span class="rt">Right Robot for the Job</span><span class="rmin">8 min</span></li><li><span class="ricon" aria-hidden="true">📄</span><span class="rk">Read</span><span class="rt">Staying Safe Around Robots</span><span class="rmin">8 min</span></li><li><span class="ricon" aria-hidden="true">📄</span><span class="rk">Read</span><span class="rt">Cobots</span><span class="rmin">5 min</span></li><li><span class="ricon" aria-hidden="true">✅</span><span class="rk">Check</span><span class="rt">Learning Check</span><span class="rmin">10 min</span></li></ol></div></div></section>
+<section id="sec1" class="sec"><div class="eyebrow">SECTION 1  ·  TYPES</div><h2>Four robot types</h2>
+<div class="video"><div class="vbadge">▶ WATCH FIRST · ABOUT 3 MINUTES</div><h4>Robots at Work</h4>
+<div class="vplaceholder" role="note">Video coming soon. This video will appear here once it is recorded.</div>
+<details><summary>Read the transcript</summary><p>Welcome to Part 6, Robotics and Automation Systems. In this first module, you will meet the main types of industrial robots, see which jobs each one does best, and learn how people stay safe around them.</p><p>Here are four common types of industrial robots you may see. There are other types too. An articulated arm has rotating joints, a lot like your arm. A SCARA robot is fast and moves mostly on a flat level. A gantry robot slides along straight rails, often from overhead. And a cobot, or collaborative robot, is built to work near people.</p><p>The job decides which robot fits. To weld a car body, a robot has to reach around corners, so an articulated arm fits. To place tiny parts on a circuit board quickly, a SCARA robot fits. To move large, flat panels across a big work area, a gantry robot fits.</p><p>Industrial robots are strong and fast. So most robot safety means keeping people out of the robot&#x27;s space while it runs. Fences and guards block the way. Interlocked gates stop the robot when they open. Light curtains stop it when someone walks in. Many injuries happen during setup, programming, and repairs, not during normal running.</p><p>Cobots are different. They are designed to work near people. Depending on the task and how they are set up, they may slow down or stop when a person comes close, or limit how hard they push. But a cobot is not safe on its own. If it holds a sharp tool, the whole task still needs a safety check.</p><p>This module is awareness training only. Never step into a robot&#x27;s work area unless you are trained and allowed. Setting up, programming, and repairing robots all need hands-on training and permission at your site.</p><p>Now it is your turn. Read through the module, then try the Right Robot for the Job activity. Then take the short learning check. You have got this.</p></details></div>
+<div class="body"><p>Here are four common types of industrial robots you may see in manufacturing.<a class="cite" href="#src-1" aria-label="Source 1"><sup>1</sup></a> There are other types too.</p>
+<div class="cards4" role="group" aria-label="Robot Type Guide">
+<div class="card"><svg viewBox="0 0 80 50" width="80" aria-hidden="true"><rect x="5" y="40" width="30" height="8" fill="#5F6672"/><path d="M20 40 L30 18 L55 10 L68 22" stroke="#123A5C" stroke-width="6" fill="none" stroke-linecap="round"/><circle cx="30" cy="18" r="4" fill="#F5C518"/><circle cx="55" cy="10" r="4" fill="#F5C518"/></svg><h4>Articulated arm</h4><p class="cq">Rotating joints, like your arm</p><p>Typical job: welding, painting</p><p class="small">Works behind guards.</p></div>
+<div class="card"><svg viewBox="0 0 80 50" width="80" aria-hidden="true"><rect x="10" y="10" width="10" height="38" fill="#5F6672"/><path d="M15 14 L45 14 L68 26" stroke="#123A5C" stroke-width="6" fill="none" stroke-linecap="round"/><line x1="68" y1="26" x2="68" y2="44" stroke="#2A7F7C" stroke-width="4"/></svg><h4>SCARA</h4><p class="cq">Fast, mostly on a flat level</p><p>Typical job: pick-and-place, assembly</p><p class="small">Works behind guards.</p></div>
+<div class="card"><svg viewBox="0 0 80 50" width="80" aria-hidden="true"><rect x="5" y="6" width="6" height="42" fill="#5F6672"/><rect x="69" y="6" width="6" height="42" fill="#5F6672"/><rect x="5" y="6" width="70" height="6" fill="#123A5C"/><rect x="34" y="12" width="10" height="24" fill="#2A7F7C"/></svg><h4>Gantry</h4><p class="cq">Straight rails in X, Y, Z</p><p>Typical job: moving large parts</p><p class="small">Works behind guards.</p></div>
+<div class="card hi"><svg viewBox="0 0 80 50" width="80" aria-hidden="true"><rect x="5" y="40" width="22" height="8" fill="#5F6672"/><path d="M16 40 L24 22 L44 18" stroke="#2A7F7C" stroke-width="6" fill="none" stroke-linecap="round"/><circle cx="62" cy="16" r="7" fill="#123A5C"/><rect x="56" y="24" width="12" height="20" rx="4" fill="#123A5C"/></svg><h4>Cobot</h4><p class="cq">Designed to work near people</p><p>Typical job: shared bench tasks</p><p class="small">The whole task still needs a safety check.</p></div></div>
+<ul><li><strong>Articulated arm:</strong> rotating joints, a lot like your arm. It can reach around and over parts.</li>
+<li><strong>SCARA:</strong> fast, and moves mostly side to side on a flat level.<a class="cite" href="#src-2" aria-label="Source 2"><sup>2</sup></a></li>
+<li><strong>Gantry (Cartesian):</strong> slides along straight rails in X, Y, and Z, often from overhead.<a class="cite" href="#src-1" aria-label="Source 1"><sup>1</sup></a></li>
+<li><strong>Cobot:</strong> designed to work near people.<a class="cite" href="#src-1" aria-label="Source 1"><sup>1</sup></a></li></ul></div></section>
+<section id="sec2" class="sec"><div class="eyebrow">SECTION 2  ·  JOBS</div><h2>Right robot, right job</h2>
+<div class="body"><p>The job decides which robot fits best.</p>
+<div class="cards3"><div class="card"><h4>Welding a car body</h4><p class="cq">Articulated arm</p><p>It can reach around corners and over the top.</p></div>
+<div class="card hi"><h4>Placing tiny parts on circuit boards</h4><p class="cq">SCARA</p><p>It is fast on a flat level.<a class="cite" href="#src-2" aria-label="Source 2"><sup>2</sup></a></p></div>
+<div class="card"><h4>Moving large composite panels</h4><p class="cq">Gantry</p><p>It covers a big area from above.<a class="cite" href="#src-1" aria-label="Source 1"><sup>1</sup></a></p></div></div>
+<div class="callout ex"><strong>Scenario:</strong> Picture three plants in our region: an EV body shop in Georgia, an electronics line in Central Texas, and an aerospace composites shop in Western North Carolina. Each one picks the robot that fits its job.</div></div></section>
+<section class="sec activity" id="activity"><div class="eyebrow">PRACTICE  ·  NOT GRADED</div><h2>Activity: Right Robot for the Job</h2>
+<p class="lead">Read each job. Choose the robot type that fits best: Articulated arm, SCARA, Gantry, or Cobot.</p>
+
+<p class="small">You get one hint if you miss. Miss again and we will show you the answer and explain why.</p>
+<div class="act-item" data-ans="Articulated arm"><p class="stem"><span class="num">1</span>A robot welds seams on a car body. It must reach around corners and over the top.</p><div class="opts" role="group" aria-label="Choose an answer for item 1"><button type="button" class="opt" data-v="Articulated arm">Articulated arm</button><button type="button" class="opt" data-v="SCARA">SCARA</button><button type="button" class="opt" data-v="Gantry">Gantry</button><button type="button" class="opt" data-v="Cobot">Cobot</button></div><p class="fb" aria-live="polite" data-hint="Which robot has joints that bend like your arm?" data-explanation="An articulated arm fits. Its rotating joints let it reach around and over the car body."></p></div>
+<div class="act-item" data-ans="SCARA"><p class="stem"><span class="num">2</span>A robot places tiny parts on circuit boards, very fast, over and over.</p><div class="opts" role="group" aria-label="Choose an answer for item 2"><button type="button" class="opt" data-v="Articulated arm">Articulated arm</button><button type="button" class="opt" data-v="SCARA">SCARA</button><button type="button" class="opt" data-v="Gantry">Gantry</button><button type="button" class="opt" data-v="Cobot">Cobot</button></div><p class="fb" aria-live="polite" data-hint="Think fast, flat, and small." data-explanation="A SCARA robot fits. It is built for fast pick-and-place work on a flat level."></p></div>
+<div class="act-item" data-ans="Gantry"><p class="stem"><span class="num">3</span>A robot lifts large, flat composite panels and moves them across a big work area from above.</p><div class="opts" role="group" aria-label="Choose an answer for item 3"><button type="button" class="opt" data-v="Articulated arm">Articulated arm</button><button type="button" class="opt" data-v="SCARA">SCARA</button><button type="button" class="opt" data-v="Gantry">Gantry</button><button type="button" class="opt" data-v="Cobot">Cobot</button></div><p class="fb" aria-live="polite" data-hint="Which robot rides on straight rails overhead?" data-explanation="A gantry robot fits. It moves along straight rails and can cover a large area from above."></p></div>
+<div class="act-item" data-ans="Cobot"><p class="stem"><span class="num">4</span>A robot hands parts to a worker at a shared bench. It slows down when the worker comes close.</p><div class="opts" role="group" aria-label="Choose an answer for item 4"><button type="button" class="opt" data-v="Articulated arm">Articulated arm</button><button type="button" class="opt" data-v="SCARA">SCARA</button><button type="button" class="opt" data-v="Gantry">Gantry</button><button type="button" class="opt" data-v="Cobot">Cobot</button></div><p class="fb" aria-live="polite" data-hint="Which robot is designed to work next to people?" data-explanation="A cobot fits. It is designed to share space with people. Depending on its safety setup, it may limit speed and force."></p></div>
+<div class="act-item" data-ans="Articulated arm"><p class="stem"><span class="num">5</span>A robot sprays paint on a curved part. It must tilt and turn the spray gun.</p><div class="opts" role="group" aria-label="Choose an answer for item 5"><button type="button" class="opt" data-v="Articulated arm">Articulated arm</button><button type="button" class="opt" data-v="SCARA">SCARA</button><button type="button" class="opt" data-v="Gantry">Gantry</button><button type="button" class="opt" data-v="Cobot">Cobot</button></div><p class="fb" aria-live="polite" data-hint="Turning and tilting a tool takes many joints." data-explanation="An articulated arm fits. Its joints can tilt and turn the spray gun around curves."></p></div>
+<div class="act-item" data-ans="SCARA"><p class="stem"><span class="num">6</span>A robot sorts small parts on a flat table at high speed.</p><div class="opts" role="group" aria-label="Choose an answer for item 6"><button type="button" class="opt" data-v="Articulated arm">Articulated arm</button><button type="button" class="opt" data-v="SCARA">SCARA</button><button type="button" class="opt" data-v="Gantry">Gantry</button><button type="button" class="opt" data-v="Cobot">Cobot</button></div><p class="fb" aria-live="polite" data-hint="The work is flat, small, and quick." data-explanation="A SCARA robot fits. It is fast and works best on a flat level."></p></div>
+</section>
+<section id="sec3" class="sec"><div class="eyebrow">SECTION 3  ·  SAFETY</div><h2>Staying safe around robots</h2>
+<div class="body"><p>Industrial robots are strong and fast. Most robot safety means keeping people out of the robot's space while it runs.<a class="cite" href="#src-1" aria-label="Source 1"><sup>1</sup></a></p>
+<figure class="viz"><svg viewBox="0 0 640 360" class="chart" role="img" aria-labelledby="cellT cellD"><title id="cellT">A safeguarded robot cell</title><desc id="cellD">A robot inside a fenced cell. The gate has an interlock, and a light curtain covers the opening.</desc>
+<g font-family="Montserrat,Arial,sans-serif"><rect x="120" y="40" width="400" height="280" fill="#F5F8FA" stroke="#123A5C" stroke-width="4" stroke-dasharray="2 0"/>
+<circle cx="320" cy="180" r="34" fill="#123A5C"/><rect x="320" y="170" width="110" height="20" rx="8" fill="#5F6672"/><circle cx="432" cy="180" r="10" fill="#F5C518"/>
+<text x="320" y="240" text-anchor="middle" font-size="14" font-weight="700" fill="#123A5C">Robot</text>
+<rect x="116" y="120" width="10" height="70" fill="#F5C518"/><text x="20" y="150" font-size="13" font-weight="700" fill="#123A5C">Interlocked</text><text x="20" y="168" font-size="13" font-weight="700" fill="#123A5C">gate</text>
+<line x1="520" y1="210" x2="520" y2="300" stroke="#fff" stroke-width="8"/><line x1="520" y1="210" x2="520" y2="300" stroke="#2A7F7C" stroke-width="3" stroke-dasharray="6 5"/>
+<text x="530" y="250" font-size="13" font-weight="700" fill="#2A7F7C">Light curtain</text><text x="530" y="268" font-size="13" font-weight="700" fill="#2A7F7C">at the opening</text>
+<text x="320" y="30" text-anchor="middle" font-size="13" font-weight="700" fill="#123A5C">Fence around the robot's space</text></g></svg><figcaption>A safeguarded robot cell.</figcaption></figure>
+<ul><li>Fences and guards block the way.</li><li>Interlocked gates stop the robot when they open.</li><li>Light curtains and other presence-sensing devices stop the robot when someone walks in.<a class="cite" href="#src-1" aria-label="Source 1"><sup>1</sup></a></li></ul>
+<p>Many injuries happen during setup, programming, and repairs, not during normal running.<a class="cite" href="#src-1" aria-label="Source 1"><sup>1</sup></a> The U.S. safety standard for industrial robots, ANSI/A3 R15.06, was updated in 2025.<a class="cite" href="#src-3" aria-label="Source 3"><sup>3</sup></a></p>
+<div class="callout warn"><strong>Safety note:</strong> This module is awareness training only. Never step into a robot's work area unless you are trained and allowed. Setting up, programming, and repairing robots need hands-on training and permission at your site. Before servicing, authorized people lock out the robot's energy so it cannot start up unexpectedly.<a class="cite" href="#src-10" aria-label="Source 10"><sup>10</sup></a></div></div></section>
+<section id="sec4" class="sec"><div class="eyebrow">SECTION 4  ·  COBOTS</div><h2>Cobots</h2>
+<div class="body"><p>Cobots are designed to work near people.<a class="cite" href="#src-1" aria-label="Source 1"><sup>1</sup></a> Depending on the task and its safety setup, a cobot may:</p>
+<ul><li>Stop when a person enters a shared space</li><li>Let a person guide it by hand</li><li>Slow down as a person gets closer</li><li>Limit how hard it pushes if it touches someone<a class="cite" href="#src-1" aria-label="Source 1"><sup>1</sup></a></li></ul>
+<div class="tablewrap"><table class="cmp"><caption>Traditional robot vs. cobot</caption><thead><tr><th scope="col"></th><th scope="col">Traditional robot</th><th scope="col">Cobot</th></tr></thead><tbody>
+<tr><th scope="row">Where people are</th><td>Kept out by guards while it runs</td><td>May share space, depending on the safety setup</td></tr>
+<tr><th scope="row">Safety features</th><td>Fences, interlocks, light curtains</td><td>May use stopping, hand guiding, speed monitoring, or force limits</td></tr>
+<tr><th scope="row">Safety check</th><td>Whole cell is checked</td><td>Whole task is still checked</td></tr></tbody></table></div>
+<div class="callout key"><strong>Key idea:</strong> A cobot is not safe on its own. If it holds a sharp tool or a heavy part, the whole task still needs a safety check.<a class="cite" href="#src-1" aria-label="Source 1"><sup>1</sup></a><sup>,</sup><a class="cite" href="#src-3" aria-label="Source 3"><sup>3</sup></a></div></div></section>
+<section class="sec quiz" id="quiz"><div class="eyebrow">LEARNING CHECK</div><h2>Learning Check: 5 questions</h2>
+<p class="lead">Passing score 75%: you need at least 4 out of 5 correct. If you miss a question, you will get a hint and one more try. A question counts as correct if you get it right on either try. If you miss it twice, we will show you the right answer and explain why, and that question counts as incorrect.</p>
+<div class="quiz-card" data-ans="2"><p class="stem"><span class="num">1</span>Which robot moves along straight rails in X, Y, and Z, often from a frame overhead?</p><div class="opts" role="group" aria-label="Question 1 options"><button type="button" class="opt" data-v="0">A. Articulated arm</button><button type="button" class="opt" data-v="1">B. SCARA robot</button><button type="button" class="opt" data-v="2">C. Gantry robot</button><button type="button" class="opt" data-v="3">D. Cobot</button></div><div class="quiz-feedback" aria-live="polite" data-hint="Think about straight rails, not rotating joints." data-explanation="A gantry (Cartesian) robot moves along straight rails in X, Y, and Z."></div></div>
+<div class="quiz-card" data-ans="1"><p class="stem"><span class="num">2</span>A line needs a robot to place small parts on circuit boards very quickly. Which type fits best?</p><div class="opts" role="group" aria-label="Question 2 options"><button type="button" class="opt" data-v="0">A. Gantry robot</button><button type="button" class="opt" data-v="1">B. SCARA robot</button><button type="button" class="opt" data-v="2">C. Cobot</button><button type="button" class="opt" data-v="3">D. A forklift</button></div><div class="quiz-feedback" aria-live="polite" data-hint="Which robot is known for fast, flat pick-and-place work?" data-explanation="A SCARA robot fits. It is built for fast pick-and-place and assembly, such as placing parts on circuit boards."></div></div>
+<div class="quiz-card" data-ans="1"><p class="stem"><span class="num">3</span>What does an interlocked gate on a robot fence do?</p><div class="opts" role="group" aria-label="Question 3 options"><button type="button" class="opt" data-v="0">A. It makes the robot move faster</button><button type="button" class="opt" data-v="1">B. It stops the robot when the gate is opened</button><button type="button" class="opt" data-v="2">C. It counts finished parts</button><button type="button" class="opt" data-v="3">D. It turns on the lights</button></div><div class="quiz-feedback" aria-live="polite" data-hint="Interlocks connect the gate to the robot&#x27;s controls." data-explanation="An interlock stops the robot when someone opens the gate."></div></div>
+<div class="quiz-card" data-ans="0"><p class="stem"><span class="num">4</span>When do many robot injuries happen?</p><div class="opts" role="group" aria-label="Question 4 options"><button type="button" class="opt" data-v="0">A. During setup, programming, and repairs</button><button type="button" class="opt" data-v="1">B. Only when the plant is closed</button><button type="button" class="opt" data-v="2">C. Only during normal automatic running</button><button type="button" class="opt" data-v="3">D. Never, because robots are always safe</button></div><div class="quiz-feedback" aria-live="polite" data-hint="Think about times when people are close to the robot." data-explanation="Many injuries happen during setup, programming, and repairs, when people are near the robot. Only trained, authorized people do this work."></div></div>
+<div class="quiz-card" data-ans="1"><p class="stem"><span class="num">5</span>How is a cobot different from a traditional industrial robot?</p><div class="opts" role="group" aria-label="Question 5 options"><button type="button" class="opt" data-v="0">A. A cobot never needs a safety check</button><button type="button" class="opt" data-v="1">B. A cobot is designed to work near people and may use features like force limits, but the whole task still needs a safety check</button><button type="button" class="opt" data-v="2">C. A cobot always works behind a fence</button><button type="button" class="opt" data-v="3">D. A cobot cannot move</button></div><div class="quiz-feedback" aria-live="polite" data-hint="Cobots share space with people. Does that make every task safe?" data-explanation="Cobots are designed to work near people. Depending on the setup, they may use features like force limits, but the whole task, including any tool the cobot holds, still needs a safety check."></div></div>
+<div class="result" id="result" aria-live="polite"></div><button type="button" id="retake" class="btn" hidden>Retake the learning check</button></section>
+<section class="sec wrap" id="wrap"><div class="eyebrow">WRAP-UP</div><div class="body"><p>Nice work. You can now name four robot types, match each to a job, and explain how people stay safe around them.</p><p>Next in Part 6: the industry module Robotics in High-Tech Manufacturing (Coursera). Then Module 2, PLC Fundamentals.</p></div></section>
+<section class="sec refs"><details open><summary><h2>Key terms</h2></summary><dl class="terms"><dt>Articulated Arm</dt><dd>A robot arm with rotating joints, a lot like a human arm. It can reach around and over parts.</dd><dt>SCARA Robot</dt><dd>A fast robot arm that moves mostly side to side on a flat level. It is used for quick pick-and-place and assembly.</dd><dt>Gantry Robot (Cartesian)</dt><dd>A robot that moves along straight rails in X, Y, and Z, often from a frame overhead.</dd><dt>Cobot (Collaborative Robot)</dt><dd>A robot designed to work near people. Depending on the task and its safety setup, it may use features like force limits or slowing down when people are close.</dd><dt>Safeguarding</dt><dd>Ways to keep people away from robot hazards, such as fences, guards, and sensors.</dd><dt>Interlock</dt><dd>A switch on a gate or door that stops the robot when the gate or door is opened.</dd><dt>Presence-Sensing Device</dt><dd>A sensor, such as a light curtain, that stops the robot when a person enters the area.</dd><dt>Power and Force Limiting</dt><dd>A safety method some cobot tasks use. It limits how hard the robot can push if it touches a person.</dd></dl></details>
+<details><summary><h2>Sources</h2></summary><p class="small">APA 7th edition. Numbers match the superscripts in this module and the Part {PN} section of the course Sources document.</p><ol class="sources"><li id="src-1" value="1">Occupational Safety and Health Administration. (n.d.). OSHA technical manual (OTM), Section IV: Chapter 4. Industrial robot systems and industrial robot system safety. U.S. Department of Labor. <a href="https://www.osha.gov/otm/section-4-safety-hazards/chapter-4">https://www.osha.gov/otm/section-4-safety-hazards/chapter-4</a></li><li id="src-2" value="2">Association for Advancing Automation. (n.d.). What are SCARA robots? A3 automation glossary. <a href="https://www.automate.org/glossary/scara-robots">https://www.automate.org/glossary/scara-robots</a></li><li id="src-3" value="3">Association for Advancing Automation. (2025, September 9). New ANSI/A3 R15.06-2025 American national standard for industrial robot safety now available for purchase. <a href="https://www.automate.org/robotics/news/new-ansi-a3-r15-06-2025-american-national-standard-for-industrial-robot-safety-now-available-for-purchase">https://www.automate.org/robotics/news/new-ansi-a3-r15-06-2025-american-national-standard-for-industrial-robot-safety-now-available-for-purchase</a></li><li id="src-10" value="10">Control of Hazardous Energy (Lockout/Tagout), 29 C.F.R. § 1910.147 (2026). <a href="https://www.ecfr.gov/current/title-29/section-1910.147">https://www.ecfr.gov/current/title-29/section-1910.147</a></li></ol></details></section>
+</main>
+<footer class="foot">Universal Tech Movement  |  Part 6, Module 1: Industrial Robot Types &amp; Safety  |  Advanced Manufacturing Foundations Course</footer>
+<script>
+(function(){
+  function fbOf(item){return item.querySelector('.quiz-feedback, .fb');}
+  function twoAttempt(item,isRight,onDone){
+    const fb=fbOf(item);const hint=fb.dataset.hint, explanation=fb.dataset.explanation;
+    item._tries=(item._tries||0)+1;
+    if(isRight){fb.className=fb.classList[0]+' ok';fb.innerHTML='<strong>Correct.</strong> '+explanation;finish(item,true);onDone&&onDone(true);return;}
+    if(item._tries === 1){fb.className=fb.classList[0]+' hint';fb.innerHTML='<strong>Not quite. Try again.</strong> Hint: '+hint;return;}
+    fb.className=fb.classList[0]+' reveal';fb.innerHTML='<strong>The correct answer is now highlighted.</strong> '+explanation;finish(item,false);onDone&&onDone(false);
+  }
+  function finish(item,ok){
+    item.querySelectorAll('.opts .opt').forEach(b=>{b.disabled=true;if(b.dataset.v===item.dataset.ans)b.classList.add('right');});
+    item.dataset.done=ok?'right':'wrong';
+    const slot=item.dataset.slot&&document.getElementById(item.dataset.slot);
+    if(slot){slot.classList.add('filled');slot.querySelector('.st').textContent=item.dataset.label||item.dataset.ans;}
+  }
+  function bindChoice(item,onDone){
+    item.querySelectorAll('.opts .opt').forEach(b=>b.addEventListener('click',()=>{
+      if(item.dataset.done)return;
+      item.querySelectorAll('.opt.wrong').forEach(x=>x.classList.remove('wrong'));
+      const right=b.dataset.v===item.dataset.ans;
+      if(!right)b.classList.add('wrong');
+      twoAttempt(item,right,onDone);
+    }));
+  }
+  document.querySelectorAll('.activity .act-item').forEach(item=>bindChoice(item));
+  // machine tour
+  const panel=document.getElementById('tourpanel');
+  document.querySelectorAll('.tour .opt').forEach(b=>b.addEventListener('click',()=>{
+    document.querySelectorAll('.tour .opt').forEach(x=>x.setAttribute('aria-pressed','false'));
+    b.setAttribute('aria-pressed','true');b.dataset.seen='1';
+    panel.innerHTML='<strong>'+b.textContent+':</strong> '+b.dataset.info;
+    const seen=document.querySelectorAll('.tour .opt[data-seen="1"]').length,total=document.querySelectorAll('.tour .opt').length;
+    document.getElementById('tourcount').textContent='You have explored '+seen+' of '+total+' parts.';
+  }));
+  // learning check: a question counts as correct if answered right on try 1 or 2
+  const qs=[...document.querySelectorAll('.quiz-card')];let answered=0,score=0;
+  const res=document.getElementById('result'),retake=document.getElementById('retake');
+  qs.forEach(item=>bindChoice(item,ok=>{answered++;if(ok)score++;if(answered===qs.length){
+    const pct=Math.round(score/qs.length*100),pass=pct >= 75;
+    res.innerHTML=(pass?'You passed: ':'You scored ')+score+' of '+qs.length+'. '+(pass?'Nice work. You can move on.':'You need at least 4 of 5 correct to pass. Review the sections, then try again.');
+    res.style.color=pass?'#2D7D46':'#B03A2E';if(!pass)retake.hidden=false;}}));
+  retake&&retake.addEventListener('click',()=>{answered=0;score=0;res.textContent='';retake.hidden=true;
+    qs.forEach(it=>{delete it.dataset.done;it._tries=0;it.querySelectorAll('.opt').forEach(b=>{b.disabled=false;b.classList.remove('right','wrong');});const f=fbOf(it);f.className='quiz-feedback';f.textContent='';});
+    document.getElementById('quiz').scrollIntoView();});
+})();
+</script></body></html>

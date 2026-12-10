@@ -1,0 +1,232 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Part 6 | Module 3: Predictive &amp; Preventive Maintenance</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Montserrat:ital,wght@0,400;0,600;0,700;0,800;1,400&display=swap" rel="stylesheet">
+<style>:root{--navy:#123A5C;--deep:#0B2C47;--teal:#7FCDCB;--tealtext:#2A7F7C;--yellow:#F5C518;--grey:#5F6672;--card:#F5F8FA;--strip:#E8ECEF;--border:#DDE4EA;--muted:#A9B6C2;--green:#2D7D46;--red:#B03A2E;--amber:#8A6500}
+*{box-sizing:border-box}
+body{margin:0;font-family:'Montserrat',Arial,sans-serif;color:var(--navy);background:#fff;line-height:1.6;font-size:16px}
+a{color:var(--navy)}
+.skip{position:absolute;left:-999px}.skip:focus{left:12px;top:12px;background:var(--yellow);padding:8px 12px;z-index:10}
+.top{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;padding:14px 32px;border-bottom:1px solid var(--border)}
+.brand{display:flex;align-items:center;gap:10px;font-weight:800;font-size:12px;letter-spacing:.08em}
+.course{font-size:11px;font-weight:700;letter-spacing:.08em;color:var(--grey)}
+.progress{display:flex;align-items:center;gap:14px;padding:10px 32px;background:var(--card);border-bottom:1px solid var(--border);flex-wrap:wrap}
+.plabel{font-size:11px;font-weight:800;letter-spacing:.12em}
+.track{flex:1;min-width:140px;height:10px;background:var(--border);border-radius:5px;overflow:hidden}
+.fill{height:100%;background:var(--yellow)}
+.ptext{font-size:13px;font-weight:700}
+.hero{background:var(--deep);color:#fff;display:flex;justify-content:space-between;align-items:center;padding:48px 32px;gap:24px}
+.heroin{max-width:720px}
+.eyebrow{font-size:12px;font-weight:800;letter-spacing:.16em;color:var(--tealtext);margin-bottom:6px}
+.eyebrow.light{color:var(--teal)}
+.pill{display:inline-block;background:var(--yellow);color:var(--deep);font-weight:800;font-size:12px;letter-spacing:.08em;border-radius:20px;padding:5px 16px;margin:6px 0 10px}
+h1{font-size:44px;line-height:1.15;margin:8px 0;color:#fff}
+.sub{font-size:18px;color:#fff;margin:0 0 18px}
+.meta{list-style:none;padding:0;margin:0;display:flex;flex-wrap:wrap;gap:10px}
+.meta li{border:1px solid #27435C;border-radius:20px;padding:5px 14px;font-size:13px;color:#DDE4EA}
+.chev{width:220px;flex-shrink:0}
+.tracker{position:sticky;top:0;z-index:5;display:flex;gap:6px;padding:10px 32px;background:#fff;border-bottom:1px solid var(--border);overflow-x:auto}
+.tracker a{font-size:11px;font-weight:700;letter-spacing:.1em;text-decoration:none;color:var(--grey);padding:6px 10px;border-bottom:4px solid var(--border);white-space:nowrap}
+.tracker a:hover,.tracker a:focus{color:var(--navy);border-bottom-color:var(--yellow)}
+main{max-width:1040px;margin:0 auto;padding:12px 24px 40px}
+.sec{padding:34px 0;border-bottom:1px solid var(--border)}
+h2{font-size:28px;line-height:1.25;margin:0 0 16px}
+h3{font-size:18px;margin:0 0 10px}
+h4{font-size:16px;margin:0 0 6px}
+.body p{max-width:760px}
+.q{margin-bottom:2px}
+.card{background:var(--card);border:1px solid var(--border);border-radius:10px;padding:20px 22px}
+.card.hi{background:var(--navy);color:#fff;border-color:var(--navy)}
+.card.hi h4{color:var(--yellow)}
+.cq{font-weight:600}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:20px}
+.three,.cards3{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin:18px 0}
+.checks{padding-left:0;list-style:none}.checks li{padding-left:28px;position:relative;margin:6px 0}.checks li:before{content:"✓";position:absolute;left:4px;color:var(--green);font-weight:800}
+.roadmap{list-style:none;padding:0;margin:0}.roadmap li{display:grid;grid-template-columns:26px 74px 1fr auto;gap:8px;align-items:center;padding:7px 0;border-bottom:1px solid var(--border);font-size:14px}
+.rk{font-weight:800;font-size:11px;letter-spacing:.08em;color:var(--tealtext)}.rmin{color:var(--grey);font-size:13px}
+.callout{border-radius:10px;padding:14px 18px;margin:16px 0;max-width:800px}
+.callout.key{background:var(--strip)}.callout.warn{background:#FFF6D6}.callout.ex{background:var(--card);border:1px solid var(--border)}
+ol.steps{padding-left:22px}ol.steps li{margin:8px 0}
+.flow{list-style:none;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:12px;margin:20px 0}
+.flow li{background:var(--card);border:1px solid var(--border);border-radius:10px;padding:14px;display:flex;flex-direction:column;gap:4px}
+.flow small{color:var(--grey)}
+.num{display:inline-flex;align-items:center;justify-content:center;width:30px;height:30px;border-radius:50%;background:var(--navy);color:var(--yellow);font-weight:800;font-size:14px;margin-right:10px;flex-shrink:0}
+.viz{margin:20px 0}.viz figcaption{font-size:13px;color:var(--grey);margin-top:6px}
+.chart{width:100%;height:auto;background:#fff;border:1px solid var(--border);border-radius:10px}
+.chart .ax{font-size:11px;fill:var(--grey);font-family:inherit}.chart .lim{font-size:11px;font-weight:700;font-family:inherit}
+svg .lab{font-size:13px;font-weight:700;fill:var(--navy);font-family:inherit}svg .ax{font-size:11px;fill:var(--grey);font-family:inherit}svg .lim{font-size:12px;font-weight:800;font-family:inherit}
+.datatable{font-size:13px;margin-top:6px}.datatable table{border-collapse:collapse;margin-top:6px;overflow-x:auto;display:block}.datatable th,.datatable td{border:1px solid var(--border);padding:4px 7px;text-align:center}
+.chart circle[data-hl="1"].show{fill:var(--red);r:7}
+.chip{display:inline-block;border-radius:16px;padding:4px 14px;font-size:12px;font-weight:800;letter-spacing:.06em;margin-bottom:10px;color:#fff}
+.z-acc{background:var(--green)}.z-rew{background:var(--yellow);color:var(--deep)}.z-rej{background:var(--red)}
+.note{background:var(--strip);border-radius:10px;padding:12px 16px}
+.ncr{border:2px solid var(--navy);border-radius:10px;padding:14px 18px;max-width:520px}.ncrhead{font-weight:800;font-size:13px;letter-spacing:.06em;margin-bottom:8px}
+.ncrrow{display:flex;gap:10px;align-items:flex-end;margin:8px 0;font-size:14px}.ncrrow span:first-child{width:130px}.ncrrow .line{flex:1;border-bottom:1px solid var(--muted);height:18px}
+.video{background:var(--card);border:1px solid var(--border);border-radius:10px;padding:18px 20px;margin-bottom:18px}
+.vbadge{font-size:11px;font-weight:800;letter-spacing:.1em;color:var(--tealtext)}
+.vplaceholder{background:var(--deep);color:#fff;border-radius:8px;padding:28px 20px;margin:10px 0;font-size:14px}
+details summary{cursor:pointer;font-weight:700}
+details summary h2{display:inline;font-size:22px}
+.lead{font-size:17px}.small{font-size:13px;color:var(--grey)}
+.act-item,.q-item{background:var(--card);border:1px solid var(--border);border-radius:10px;padding:18px 20px;margin:16px 0}
+.stem{display:flex;align-items:flex-start;font-weight:600;margin:0 0 12px}
+.opts{display:flex;flex-wrap:wrap;gap:10px}.q-item .opts{flex-direction:column}
+.opt,.btn,.chk-lim{font:inherit;font-size:15px;text-align:left;background:#fff;color:var(--navy);border:2px solid var(--border);border-radius:8px;padding:10px 14px;cursor:pointer}
+.opt:hover,.opt:focus,.btn:focus,.chk-lim:focus{border-color:var(--navy);outline:3px solid var(--yellow);outline-offset:1px}
+.opt.right{border-color:var(--green);background:#E3F2E7}.opt.wrong{border-color:var(--red);background:#F9E3E0}
+.opt:disabled{cursor:default}
+.btn,.chk-lim{background:var(--navy);color:#fff;border-color:var(--navy);font-weight:700}
+.fb{margin:10px 0 0;font-size:15px}.fb.hint{color:var(--amber)}.fb.ok{color:var(--green)}.fb.reveal{color:var(--red)}
+.limits{display:flex;flex-wrap:wrap;gap:14px;align-items:flex-end;margin-bottom:6px}.limits label{display:flex;flex-direction:column;font-size:13px;font-weight:700}
+.limits input{font:inherit;padding:8px;border:2px solid var(--border);border-radius:8px;width:150px;margin-top:4px}
+.result{margin-top:20px;font-size:18px;font-weight:700}
+.complete{background:var(--deep);color:#fff;border-radius:14px;padding:34px 32px;margin:34px 0}.complete h2{color:#fff}.upnext{color:var(--yellow);font-weight:800;font-size:18px}
+.terms dt{font-weight:800;margin-top:12px}.terms dd{margin:2px 0 0}
+.sources li{margin:8px 0;font-size:14px;word-break:break-word}
+sup a{text-decoration:none;font-weight:700;color:var(--tealtext)}
+.foot{border-top:1px solid var(--border);padding:16px 32px;font-size:12px;color:var(--grey)}
+@media(max-width:760px){.two,.three,.cards3{grid-template-columns:1fr}.hero{flex-direction:column;align-items:flex-start;padding:32px 16px}h1{font-size:32px}.chev{width:140px}.top,.progress,.tracker{padding-left:16px;padding-right:16px}main{padding:8px 16px 32px}.roadmap li{grid-template-columns:26px 1fr auto}.rk{display:none}}
+@media print{.tracker,.skip{display:none}}
+[hidden]{display:none!important}
+
+.cards4{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin:18px 0}.cards2{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin:18px 0}
+.cards4 .card,.cards3 .card,.cards2 .card{margin:0}
+.tablewrap{overflow-x:auto;margin:16px 0}
+table.cmp{border-collapse:collapse;width:100%;font-size:14px;min-width:520px}
+table.cmp th,table.cmp td{border:1px solid var(--border);padding:9px 11px;text-align:left;vertical-align:top}
+table.cmp thead th{background:var(--navy);color:#fff;font-weight:700}
+table.cmp tbody th{background:var(--card);color:var(--navy);font-weight:700;white-space:nowrap}
+table.cmp tbody tr:nth-child(even) td{background:#FAFBFC}
+@media(max-width:900px){.cards4{grid-template-columns:1fr 1fr}}
+@media(max-width:560px){.cards4,.cards2{grid-template-columns:1fr}}
+
+.quiz-card{background:var(--card);border:1px solid var(--border);border-radius:10px;padding:18px 20px;margin:16px 0}
+.quiz-card .opts{flex-direction:column}
+.quiz-feedback{margin:10px 0 0;font-size:15px}.quiz-feedback.hint{color:var(--amber)}.quiz-feedback.ok{color:var(--green)}.quiz-feedback.reveal{color:var(--red)}
+a.cite{text-decoration:none;font-weight:700;color:var(--tealtext)}
+table.code code{font-family:Consolas,'Courier New',monospace;font-size:15px}
+table.cmp caption{caption-side:top;text-align:left;margin-bottom:6px;font-weight:700}
+.tour{display:flex;flex-wrap:wrap;gap:10px;margin:14px 0}
+.tourpanel{background:var(--strip);border-radius:10px;padding:12px 16px;min-height:52px;max-width:800px}
+.tour .opt[aria-pressed="true"]{border-color:var(--navy);background:#FFF6D6}
+.timeline{list-style:none;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin:14px 0}
+.timeline li{border:2px dashed var(--border);border-radius:10px;padding:10px;min-height:64px;font-size:14px}
+.timeline li.filled{border-style:solid;border-color:var(--green);background:#E3F2E7}
+.timeline .tn{font-weight:800;color:var(--tealtext);font-size:12px;letter-spacing:.08em;display:block}
+.datatable caption{text-align:left}
+.card.hi .small{color:#DDE4EA}.card.hi a.cite{color:#7FCDCB}.card.hi .cq{color:#fff}
+</style></head><body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="top"><div class="brand"><svg width="22" height="17" viewBox="0 0 22 17" aria-hidden="true"><path d="M0 0h11l11 8.5L11 17H0l11-8.5z" fill="#7FCDCB"/></svg><span>UNIVERSAL TECH MOVEMENT</span></div>
+<div class="course">Advanced Manufacturing Foundations Course  |  PART 6  |  MODULE 3 OF 3</div></header>
+<div class="hero"><div class="heroin"><div class="eyebrow light">PART 6  |  ROBOTICS &amp; AUTOMATION SYSTEMS (INCLUDES PLC FUNDAMENTALS)</div><span class="pill">MODULE 3 OF 3</span>
+<h1>Predictive &amp; Preventive Maintenance</h1><p class="sub">Fix it before it breaks</p>
+<ul class="meta"><li>⏱ About 1 hour</li><li>✅ Passing score: 75%</li><li>🎯 5-question learning check</li><li>No prior experience needed</li></ul></div>
+<svg class="chev" viewBox="0 0 220 120" aria-hidden="true"><path d="M0 0h60l50 60-50 60H0l50-60z" fill="#fff"/><path d="M90 0h60l50 60-50 60H90l50-60z" fill="#7FCDCB"/></svg></div>
+<nav class="tracker" aria-label="Module sections"><a href="#sec1">APPROACHES</a><a href="#sec2">WARNING SIGNS</a><a href="#sec3">YOUR ROLE</a><a href="#sec4">WHY IT MATTERS</a><a href="#quiz">LEARNING CHECK</a></nav>
+<main id="main">
+<section class="sec intro"><div class="two"><div class="card"><div class="eyebrow">WHAT YOU WILL LEARN</div><h3>By the end of this module, you will be able to:</h3><ul class="checks"><li>Explain reactive, preventive, and predictive maintenance</li><li>Spot common warning signs on equipment</li><li>Explain how breakdowns affect cost and quality</li><li>Describe an operator check and when to report a problem</li></ul></div>
+<div class="card"><div class="eyebrow">MODULE ROADMAP</div><h3>Here is what you will do</h3><ol class="roadmap"><li><span class="ricon" aria-hidden="true">▶</span><span class="rk">Watch</span><span class="rt">Fix It Before It Breaks</span><span class="rmin">3 min</span></li><li><span class="ricon" aria-hidden="true">📄</span><span class="rk">Read</span><span class="rt">Three Approaches</span><span class="rmin">8 min</span></li><li><span class="ricon" aria-hidden="true">📄</span><span class="rk">Read</span><span class="rt">Warning Signs</span><span class="rmin">6 min</span></li><li><span class="ricon" aria-hidden="true">📄</span><span class="rk">Read</span><span class="rt">Your Role: Watch, Check, Report</span><span class="rmin">6 min</span></li><li><span class="ricon" aria-hidden="true">🖱</span><span class="rk">Activity</span><span class="rt">What Should You Do?</span><span class="rmin">8 min</span></li><li><span class="ricon" aria-hidden="true">📄</span><span class="rk">Read</span><span class="rt">Why It Matters</span><span class="rmin">5 min</span></li><li><span class="ricon" aria-hidden="true">✅</span><span class="rk">Check</span><span class="rt">Learning Check</span><span class="rmin">10 min</span></li></ol></div></div></section>
+<section id="sec1" class="sec"><div class="eyebrow">SECTION 1  ·  APPROACHES</div><h2>Three approaches to maintenance</h2>
+<div class="video"><div class="vbadge">▶ WATCH FIRST · ABOUT 3 MINUTES</div><h4>Fix It Before It Breaks</h4>
+<div class="vplaceholder" role="note">Video coming soon. This video will appear here once it is recorded.</div>
+<details><summary>Read the transcript</summary><p>Welcome to Module 3, the last module in Part 6. Robots, PLCs, and conveyors only help when they are running. In this module, you will learn how plants keep machines healthy, and what your part is.</p><p>There are three main ways to care for machines. Reactive maintenance means fixing a machine after it breaks. Preventive maintenance means caring for it on a set schedule. Predictive maintenance means using data about the machine&#x27;s condition to plan maintenance before an expected failure.</p><p>Machines often give warning signs before they fail. Watch for extra heat, new vibration, strange noises, leaks, and alarms. Predictive tools look for the same signs, using vibration checks, heat cameras, oil tests, and sound checks.</p><p>Operators play a big part. You watch gauges and lights, keep your area clean, and spot problems early. When something seems wrong, you tell maintenance right away. Only trained, authorized people lock out a machine and repair it.</p><p>Why does this matter? A national survey of U.S. manufacturers found that plants relying most on reactive maintenance were associated with about 3.3 times more downtime and 16 times more defects than plants that relied least on it. The survey shows a link, not proof of the cause. A stopped line means lost parts, late orders, and more scrap.</p><p>One safety point. Do not open guards or covers to fix a problem yourself. Report it and follow your site&#x27;s lockout rules. Repairs need hands-on training and permission.</p><p>Now it is your turn. Read through the module, then try the What Should You Do activity. Then take the short learning check to finish Part 6.</p></details></div>
+<div class="body"><p>There are three main ways to care for machines.<a class="cite" href="#src-7" aria-label="Source 7"><sup>7</sup></a></p>
+<div class="cards3"><div class="card"><h4>Reactive</h4><p class="cq">Fix it when it breaks</p></div><div class="card"><h4>Preventive</h4><p class="cq">Fix it on a schedule</p><p>For example, every month or every 500 hours.</p></div><div class="card hi"><h4>Predictive</h4><p class="cq">Plan it using condition data</p><p>Use condition data to plan maintenance before an expected failure.<a class="cite" href="#src-7" aria-label="Source 7"><sup>7</sup></a></p></div></div>
+<div class="tablewrap"><table class="cmp"><thead><tr><th scope="col">Approach</th><th scope="col">When work happens</th><th scope="col">Example</th></tr></thead><tbody>
+<tr><th scope="row">Reactive</th><td>After a breakdown</td><td>Replace a belt after it snaps</td></tr>
+<tr><th scope="row">Preventive</th><td>On a set schedule</td><td>Change a filter every three months</td></tr>
+<tr><th scope="row">Predictive</th><td>When condition data points to a problem</td><td>Plan a bearing change when vibration keeps rising</td></tr></tbody></table></div></div></section>
+<section id="sec2" class="sec"><div class="eyebrow">SECTION 2  ·  WARNING SIGNS</div><h2>Warning signs</h2>
+<div class="body"><p>Machines often warn you before they fail. Watch for:<a class="cite" href="#src-7" aria-label="Source 7"><sup>7</sup></a><sup>,</sup><a class="cite" href="#src-9" aria-label="Source 9"><sup>9</sup></a></p>
+<ul><li>Extra heat</li><li>New vibration</li><li>Strange noises</li><li>Leaks</li><li>Alarms and warning lights</li></ul>
+<div class="tablewrap"><table class="cmp"><caption>Predictive tools look for the same signs</caption><thead><tr><th scope="col">Warning sign</th><th scope="col">Predictive tool</th></tr></thead><tbody>
+<tr><th scope="row">Heat</th><td>Heat cameras (infrared)</td></tr><tr><th scope="row">Vibration</th><td>Vibration checks</td></tr><tr><th scope="row">Noise</th><td>Sound (ultrasonic) checks</td></tr><tr><th scope="row">Wear inside</th><td>Oil tests</td></tr></tbody></table></div>
+<p>Predictive tools include vibration checks, heat cameras, oil tests, and sound checks.<a class="cite" href="#src-7" aria-label="Source 7"><sup>7</sup></a></p></div></section>
+<section id="sec3" class="sec"><div class="eyebrow">SECTION 3  ·  YOUR ROLE</div><h2>Your role: watch, check, report</h2>
+<div class="body"><p>Operators play a big part in keeping machines healthy.<a class="cite" href="#src-9" aria-label="Source 9"><sup>9</sup></a></p>
+<ol class="flow"><li><strong>1. Watch</strong><small>Gauges, lights, and indicators</small></li><li><strong>2. Check</strong><small>Routine checks and a clean area</small></li><li><strong>3. Spot</strong><small>Notice problems early</small></li><li><strong>4. Tell</strong><small>Tell maintenance right away</small></li></ol>
+<div class="callout warn"><strong>Safety note:</strong> This module is awareness training only. Do not open guards or covers to fix a problem yourself. Only trained, authorized people lock out a machine and repair it.<a class="cite" href="#src-10" aria-label="Source 10"><sup>10</sup></a> Follow your site's rules.</div></div></section>
+<section class="sec activity" id="activity"><div class="eyebrow">PRACTICE  ·  NOT GRADED</div><h2>Activity: What Should You Do?</h2>
+<p class="lead">Read each situation. Choose the best answer.</p>
+
+<p class="small">You get one hint if you miss. Miss again and we will show you the answer and explain why.</p>
+<div class="act-item" data-ans="Report it to maintenance right away"><p class="stem"><span class="num">1</span>A motor feels hotter than usual, and a new grinding noise starts. What should you do?</p><div class="opts" role="group" aria-label="Choose an answer for item 1"><button type="button" class="opt" data-v="Keep running and wait for the next scheduled check">Keep running and wait for the next scheduled check</button><button type="button" class="opt" data-v="Report it to maintenance right away">Report it to maintenance right away</button><button type="button" class="opt" data-v="Open the motor cover and fix it yourself">Open the motor cover and fix it yourself</button></div><p class="fb" aria-live="polite" data-hint="Heat and new noise are warning signs. Who should look at it?" data-explanation="Report it right away. Heat and new noise are warning signs. Follow your site&#x27;s rules for stopping the machine, and let trained staff do the repair."></p></div>
+<div class="act-item" data-ans="Preventive"><p class="stem"><span class="num">2</span>A conveyor gets oiled every 500 hours, and it just reached 500 hours. What type of maintenance is this?</p><div class="opts" role="group" aria-label="Choose an answer for item 2"><button type="button" class="opt" data-v="Reactive">Reactive</button><button type="button" class="opt" data-v="Preventive">Preventive</button><button type="button" class="opt" data-v="Predictive">Predictive</button></div><p class="fb" aria-live="polite" data-hint="Is this based on a schedule or on data about the machine&#x27;s condition?" data-explanation="This is preventive maintenance. The work happens on a set schedule."></p></div>
+<div class="act-item" data-ans="Predictive"><p class="stem"><span class="num">3</span>Vibration readings on a pump have been slowly rising for two weeks. The pump still runs. What type of maintenance uses this data to plan a repair?</p><div class="opts" role="group" aria-label="Choose an answer for item 3"><button type="button" class="opt" data-v="Reactive">Reactive</button><button type="button" class="opt" data-v="Preventive">Preventive</button><button type="button" class="opt" data-v="Predictive">Predictive</button></div><p class="fb" aria-live="polite" data-hint="The repair is planned because of data about the pump&#x27;s condition." data-explanation="This is predictive maintenance. The condition data points to a problem, so the repair is planned before an expected failure."></p></div>
+<div class="act-item" data-ans="Reactive"><p class="stem"><span class="num">4</span>A machine runs until it breaks, and only then does anyone fix it. What type of maintenance is this?</p><div class="opts" role="group" aria-label="Choose an answer for item 4"><button type="button" class="opt" data-v="Reactive">Reactive</button><button type="button" class="opt" data-v="Preventive">Preventive</button><button type="button" class="opt" data-v="Predictive">Predictive</button></div><p class="fb" aria-live="polite" data-hint="Was anything done before the breakdown?" data-explanation="This is reactive maintenance. Nothing is done until the machine breaks."></p></div>
+<div class="act-item" data-ans="Report it and follow site rules for the spill"><p class="stem"><span class="num">5</span>At the start of your shift, you see a small oil puddle under a hydraulic press. What should you do?</p><div class="opts" role="group" aria-label="Choose an answer for item 5"><button type="button" class="opt" data-v="Ignore it because the press still works">Ignore it because the press still works</button><button type="button" class="opt" data-v="Report it and follow site rules for the spill">Report it and follow site rules for the spill</button><button type="button" class="opt" data-v="Tighten the hoses yourself">Tighten the hoses yourself</button></div><p class="fb" aria-live="polite" data-hint="A leak is a warning sign, and a spill is also a slip hazard." data-explanation="Report it. A leak is a warning sign. Follow your site&#x27;s rules for marking and cleaning the spill."></p></div>
+<div class="act-item" data-ans="Tell your supervisor or maintenance, and stay out"><p class="stem"><span class="num">6</span>An alarm light flashes on a robot cell you are not trained on. What should you do?</p><div class="opts" role="group" aria-label="Choose an answer for item 6"><button type="button" class="opt" data-v="Open the gate and reset the robot">Open the gate and reset the robot</button><button type="button" class="opt" data-v="Tell your supervisor or maintenance, and stay out">Tell your supervisor or maintenance, and stay out</button><button type="button" class="opt" data-v="Turn off the alarm light">Turn off the alarm light</button></div><p class="fb" aria-live="polite" data-hint="Are you trained and allowed to work on this cell?" data-explanation="Tell your supervisor or maintenance and stay out of the cell. Only trained, authorized people reset or repair it."></p></div>
+</section>
+<section id="sec4" class="sec"><div class="eyebrow">SECTION 4  ·  WHY IT MATTERS</div><h2>Why it matters</h2>
+<div class="body"><p>Breakdowns cost time and quality. In a national survey of U.S. manufacturers, plants that relied most on reactive maintenance were associated with about 3.3 times more downtime and 16 times more defects than plants that relied on it least.<a class="cite" href="#src-8" aria-label="Source 8"><sup>8</sup></a> The survey shows a link, not proof that reactive maintenance caused the problems.</p>
+<figure class="viz"><svg viewBox="0 0 640 340" class="chart" role="img" aria-labelledby="brT brD"><title id="brT">Reactive maintenance and results (survey data)</title><desc id="brD">Compared with plants that relied least on reactive maintenance (set to 1), plants that relied most on it were associated with about 3.3 times more downtime and about 16 times more defects.</desc>
+<g font-family="Montserrat,Arial,sans-serif"><line x1="70" y1="280" x2="610" y2="280" stroke="#A9B6C2"/>
+<rect x="110" y="263" width="70" height="17" fill="#A9B6C2"/><rect x="190" y="224" width="70" height="56" fill="#123A5C"/>
+<rect x="370" y="263" width="70" height="17" fill="#A9B6C2"/><rect x="450" y="8" width="70" height="272" fill="#123A5C"/>
+<text x="145" y="255" text-anchor="middle" font-size="13" font-weight="700" fill="#5F6672">1</text><text x="225" y="216" text-anchor="middle" font-size="13" font-weight="700" fill="#123A5C">3.3x</text>
+<text x="405" y="255" text-anchor="middle" font-size="13" font-weight="700" fill="#5F6672">1</text><text x="485" y="40" text-anchor="middle" font-size="13" font-weight="700" fill="#F5C518">16x</text>
+<text x="185" y="305" text-anchor="middle" font-size="14" font-weight="700" fill="#123A5C">Downtime</text><text x="445" y="305" text-anchor="middle" font-size="14" font-weight="700" fill="#123A5C">Defects</text>
+<rect x="70" y="318" width="14" height="14" fill="#A9B6C2"/><text x="90" y="330" font-size="12" fill="#5F6672">Least reactive (set to 1)</text>
+<rect x="300" y="318" width="14" height="14" fill="#123A5C"/><text x="320" y="330" font-size="12" fill="#5F6672">Most reactive</text></g></svg><figcaption>Heavy reactive use was associated with more downtime and defects (survey data).</figcaption></figure>
+<div class="datatable"><table><caption class="small">Data table for the chart</caption><thead><tr><th scope="col">Measure</th><th scope="col">Plants relying least on reactive maintenance</th><th scope="col">Plants relying most on reactive maintenance</th></tr></thead><tbody><tr><td>Downtime</td><td>1 (baseline)</td><td>About 3.3 times more</td></tr><tr><td>Defects</td><td>1 (baseline)</td><td>About 16 times more</td></tr></tbody></table></div>
+<div class="callout ex"><strong>Scenario:</strong> A line stops at a chip plant in Central Texas or an EV plant in Georgia. Parts stop moving, orders run late, and scrap goes up.</div></div></section>
+<section class="sec quiz" id="quiz"><div class="eyebrow">LEARNING CHECK</div><h2>Learning Check: 5 questions</h2>
+<p class="lead">Passing score 75%: you need at least 4 out of 5 correct. If you miss a question, you will get a hint and one more try. A question counts as correct if you get it right on either try. If you miss it twice, we will show you the right answer and explain why, and that question counts as incorrect.</p>
+<div class="quiz-card" data-ans="0"><p class="stem"><span class="num">1</span>Which is an example of preventive maintenance?</p><div class="opts" role="group" aria-label="Question 1 options"><button type="button" class="opt" data-v="0">A. Changing a filter every three months on a schedule</button><button type="button" class="opt" data-v="1">B. Fixing a pump after it breaks</button><button type="button" class="opt" data-v="2">C. Using vibration data to plan a bearing change</button><button type="button" class="opt" data-v="3">D. Ignoring a strange noise</button></div><div class="quiz-feedback" aria-live="polite" data-hint="Preventive maintenance follows a schedule." data-explanation="Changing a filter on a set schedule is preventive maintenance."></div></div>
+<div class="quiz-card" data-ans="1"><p class="stem"><span class="num">2</span>Which is an example of predictive maintenance?</p><div class="opts" role="group" aria-label="Question 2 options"><button type="button" class="opt" data-v="0">A. Replacing a belt only after it snaps</button><button type="button" class="opt" data-v="1">B. Using vibration data to plan a bearing change before an expected failure</button><button type="button" class="opt" data-v="2">C. Painting the machine every year</button><button type="button" class="opt" data-v="3">D. Cleaning the floor at the end of a shift</button></div><div class="quiz-feedback" aria-live="polite" data-hint="Predictive maintenance uses data about the machine&#x27;s condition." data-explanation="Using condition data, like vibration, to plan maintenance before an expected failure is predictive maintenance."></div></div>
+<div class="quiz-card" data-ans="1"><p class="stem"><span class="num">3</span>Which is a warning sign that a machine needs attention?</p><div class="opts" role="group" aria-label="Question 3 options"><button type="button" class="opt" data-v="0">A. It is running at its normal speed</button><button type="button" class="opt" data-v="1">B. It is hotter than usual and vibrating more</button><button type="button" class="opt" data-v="2">C. It just had its scheduled check</button><button type="button" class="opt" data-v="3">D. Its parts pass inspection</button></div><div class="quiz-feedback" aria-live="polite" data-hint="Think about changes from how the machine normally runs." data-explanation="Extra heat and vibration are common warning signs that a machine needs attention."></div></div>
+<div class="quiz-card" data-ans="1"><p class="stem"><span class="num">4</span>A national survey compared plants that rely mostly on reactive maintenance with plants that rely on it least. What did it find?</p><div class="opts" role="group" aria-label="Question 4 options"><button type="button" class="opt" data-v="0">A. They had the same results</button><button type="button" class="opt" data-v="1">B. Heavy reactive use was associated with much more downtime and many more defects</button><button type="button" class="opt" data-v="2">C. Heavy reactive users had no downtime</button><button type="button" class="opt" data-v="3">D. Reactive maintenance always costs less</button></div><div class="quiz-feedback" aria-live="polite" data-hint="Think about what happens when machines break without warning." data-explanation="Plants that relied most on reactive maintenance were associated with about 3.3 times more downtime and 16 times more defects. The survey shows a link, not proof of the cause."></div></div>
+<div class="quiz-card" data-ans="1"><p class="stem"><span class="num">5</span>Scenario: You are an operator on an EV parts line. You notice a hydraulic hose dripping fluid. What should you do?</p><div class="opts" role="group" aria-label="Question 5 options"><button type="button" class="opt" data-v="0">A. Keep working and mention it next week</button><button type="button" class="opt" data-v="1">B. Report it to maintenance and follow your site&#x27;s rules</button><button type="button" class="opt" data-v="2">C. Take the hose off and replace it yourself</button><button type="button" class="opt" data-v="3">D. Turn up the machine speed to finish faster</button></div><div class="quiz-feedback" aria-live="polite" data-hint="Operators spot problems and tell the right people." data-explanation="Report it to maintenance and follow your site&#x27;s rules. Operators spot and report problems; trained, authorized staff make repairs."></div></div>
+<div class="result" id="result" aria-live="polite"></div><button type="button" id="retake" class="btn" hidden>Retake the learning check</button></section>
+<section class="complete" id="wrap" aria-label="Part 6 complete"><div class="eyebrow light">PART 6 COMPLETE</div><h2>Part 6 complete - 6 of 9 Parts finished in the Advanced Manufacturing Foundations Course.</h2><p class="upnext">Up Next: Part 7 - Digital Manufacturing / Industry 4.0.</p><p>Great work. You can now explain how robots, PLCs, and good maintenance keep automated lines running safely.</p></section>
+<section class="sec refs"><details open><summary><h2>Key terms</h2></summary><dl class="terms"><dt>Reactive Maintenance</dt><dd>Fixing equipment only after it breaks.</dd><dt>Preventive Maintenance</dt><dd>Planned care on a schedule, such as every month or every 500 hours, whether or not anything looks wrong.</dd><dt>Predictive Maintenance</dt><dd>Care planned using data about the machine&#x27;s condition, so maintenance can happen before an expected failure.</dd><dt>Condition Monitoring</dt><dd>Checking signs like vibration, heat, oil, and sound to see how healthy a machine is.</dd><dt>Downtime</dt><dd>Time when a machine or line is stopped and not making parts.</dd><dt>Uptime</dt><dd>Time when a machine or line is running and able to make parts.</dd><dt>Operator Check</dt><dd>A routine look-and-listen check an operator does, such as watching gauges and reporting anything unusual.</dd></dl></details>
+<details><summary><h2>Sources</h2></summary><p class="small">APA 7th edition. Numbers match the superscripts in this module and the Part {PN} section of the course Sources document.</p><ol class="sources"><li id="src-7" value="7">Sullivan, G. P., Pugh, R., Melendez, A. P., &amp; Hunt, W. D. (2010). Operations &amp; maintenance best practices: A guide to achieving operational efficiency (Release 3.0). Pacific Northwest National Laboratory for the Federal Energy Management Program, U.S. Department of Energy. <a href="https://www.energy.gov/sites/prod/files/2020/04/f74/omguide_complete_w-eo-disclaimer.pdf">https://www.energy.gov/sites/prod/files/2020/04/f74/omguide_complete_w-eo-disclaimer.pdf</a></li><li id="src-8" value="8">Thomas, D., &amp; Weiss, B. (2020). Economics of manufacturing machinery maintenance: A survey and analysis of U.S. costs and benefits (NIST AMS 100-34). National Institute of Standards and Technology. <a href="https://nvlpubs.nist.gov/nistpubs/ams/NIST.AMS.100-34.pdf">https://nvlpubs.nist.gov/nistpubs/ams/NIST.AMS.100-34.pdf</a></li><li id="src-9" value="9">Manufacturing Skill Standards Council. (n.d.). Certified Production Technician (CPT) 4.0 maintenance awareness key activities. MSSC. <a href="https://www.msscusa.org/certified-production-technician-cpt-4-0-maintenance-awareness-key-activities/">https://www.msscusa.org/certified-production-technician-cpt-4-0-maintenance-awareness-key-activities/</a></li><li id="src-10" value="10">Control of Hazardous Energy (Lockout/Tagout), 29 C.F.R. § 1910.147 (2026). <a href="https://www.ecfr.gov/current/title-29/section-1910.147">https://www.ecfr.gov/current/title-29/section-1910.147</a></li></ol></details></section>
+</main>
+<footer class="foot">Universal Tech Movement  |  Part 6, Module 3: Predictive &amp; Preventive Maintenance  |  Advanced Manufacturing Foundations Course</footer>
+<script>
+(function(){
+  function fbOf(item){return item.querySelector('.quiz-feedback, .fb');}
+  function twoAttempt(item,isRight,onDone){
+    const fb=fbOf(item);const hint=fb.dataset.hint, explanation=fb.dataset.explanation;
+    item._tries=(item._tries||0)+1;
+    if(isRight){fb.className=fb.classList[0]+' ok';fb.innerHTML='<strong>Correct.</strong> '+explanation;finish(item,true);onDone&&onDone(true);return;}
+    if(item._tries === 1){fb.className=fb.classList[0]+' hint';fb.innerHTML='<strong>Not quite. Try again.</strong> Hint: '+hint;return;}
+    fb.className=fb.classList[0]+' reveal';fb.innerHTML='<strong>The correct answer is now highlighted.</strong> '+explanation;finish(item,false);onDone&&onDone(false);
+  }
+  function finish(item,ok){
+    item.querySelectorAll('.opts .opt').forEach(b=>{b.disabled=true;if(b.dataset.v===item.dataset.ans)b.classList.add('right');});
+    item.dataset.done=ok?'right':'wrong';
+    const slot=item.dataset.slot&&document.getElementById(item.dataset.slot);
+    if(slot){slot.classList.add('filled');slot.querySelector('.st').textContent=item.dataset.label||item.dataset.ans;}
+  }
+  function bindChoice(item,onDone){
+    item.querySelectorAll('.opts .opt').forEach(b=>b.addEventListener('click',()=>{
+      if(item.dataset.done)return;
+      item.querySelectorAll('.opt.wrong').forEach(x=>x.classList.remove('wrong'));
+      const right=b.dataset.v===item.dataset.ans;
+      if(!right)b.classList.add('wrong');
+      twoAttempt(item,right,onDone);
+    }));
+  }
+  document.querySelectorAll('.activity .act-item').forEach(item=>bindChoice(item));
+  // machine tour
+  const panel=document.getElementById('tourpanel');
+  document.querySelectorAll('.tour .opt').forEach(b=>b.addEventListener('click',()=>{
+    document.querySelectorAll('.tour .opt').forEach(x=>x.setAttribute('aria-pressed','false'));
+    b.setAttribute('aria-pressed','true');b.dataset.seen='1';
+    panel.innerHTML='<strong>'+b.textContent+':</strong> '+b.dataset.info;
+    const seen=document.querySelectorAll('.tour .opt[data-seen="1"]').length,total=document.querySelectorAll('.tour .opt').length;
+    document.getElementById('tourcount').textContent='You have explored '+seen+' of '+total+' parts.';
+  }));
+  // learning check: a question counts as correct if answered right on try 1 or 2
+  const qs=[...document.querySelectorAll('.quiz-card')];let answered=0,score=0;
+  const res=document.getElementById('result'),retake=document.getElementById('retake');
+  qs.forEach(item=>bindChoice(item,ok=>{answered++;if(ok)score++;if(answered===qs.length){
+    const pct=Math.round(score/qs.length*100),pass=pct >= 75;
+    res.innerHTML=(pass?'You passed: ':'You scored ')+score+' of '+qs.length+'. '+(pass?'Nice work. You can move on.':'You need at least 4 of 5 correct to pass. Review the sections, then try again.');
+    res.style.color=pass?'#2D7D46':'#B03A2E';if(!pass)retake.hidden=false;}}));
+  retake&&retake.addEventListener('click',()=>{answered=0;score=0;res.textContent='';retake.hidden=true;
+    qs.forEach(it=>{delete it.dataset.done;it._tries=0;it.querySelectorAll('.opt').forEach(b=>{b.disabled=false;b.classList.remove('right','wrong');});const f=fbOf(it);f.className='quiz-feedback';f.textContent='';});
+    document.getElementById('quiz').scrollIntoView();});
+})();
+</script></body></html>

@@ -1,0 +1,224 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Part 7 | Module 2: Digital Twins</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Montserrat:ital,wght@0,400;0,600;0,700;0,800;1,400&display=swap" rel="stylesheet">
+<style>:root{--navy:#123A5C;--deep:#0B2C47;--teal:#7FCDCB;--tealtext:#2A7F7C;--yellow:#F5C518;--grey:#5F6672;--card:#F5F8FA;--strip:#E8ECEF;--border:#DDE4EA;--muted:#A9B6C2;--green:#2D7D46;--red:#B03A2E;--amber:#8A6500}
+*{box-sizing:border-box}
+body{margin:0;font-family:'Montserrat',Arial,sans-serif;color:var(--navy);background:#fff;line-height:1.6;font-size:16px}
+a{color:var(--navy)}
+.skip{position:absolute;left:-999px}.skip:focus{left:12px;top:12px;background:var(--yellow);padding:8px 12px;z-index:10}
+.top{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;padding:14px 32px;border-bottom:1px solid var(--border)}
+.brand{display:flex;align-items:center;gap:10px;font-weight:800;font-size:12px;letter-spacing:.08em}
+.course{font-size:11px;font-weight:700;letter-spacing:.08em;color:var(--grey)}
+.progress{display:flex;align-items:center;gap:14px;padding:10px 32px;background:var(--card);border-bottom:1px solid var(--border);flex-wrap:wrap}
+.plabel{font-size:11px;font-weight:800;letter-spacing:.12em}
+.track{flex:1;min-width:140px;height:10px;background:var(--border);border-radius:5px;overflow:hidden}
+.fill{height:100%;background:var(--yellow)}
+.ptext{font-size:13px;font-weight:700}
+.hero{background:var(--deep);color:#fff;display:flex;justify-content:space-between;align-items:center;padding:48px 32px;gap:24px}
+.heroin{max-width:720px}
+.eyebrow{font-size:12px;font-weight:800;letter-spacing:.16em;color:var(--tealtext);margin-bottom:6px}
+.eyebrow.light{color:var(--teal)}
+.pill{display:inline-block;background:var(--yellow);color:var(--deep);font-weight:800;font-size:12px;letter-spacing:.08em;border-radius:20px;padding:5px 16px;margin:6px 0 10px}
+h1{font-size:44px;line-height:1.15;margin:8px 0;color:#fff}
+.sub{font-size:18px;color:#fff;margin:0 0 18px}
+.meta{list-style:none;padding:0;margin:0;display:flex;flex-wrap:wrap;gap:10px}
+.meta li{border:1px solid #27435C;border-radius:20px;padding:5px 14px;font-size:13px;color:#DDE4EA}
+.chev{width:220px;flex-shrink:0}
+.tracker{position:sticky;top:0;z-index:5;display:flex;gap:6px;padding:10px 32px;background:#fff;border-bottom:1px solid var(--border);overflow-x:auto}
+.tracker a{font-size:11px;font-weight:700;letter-spacing:.1em;text-decoration:none;color:var(--grey);padding:6px 10px;border-bottom:4px solid var(--border);white-space:nowrap}
+.tracker a:hover,.tracker a:focus{color:var(--navy);border-bottom-color:var(--yellow)}
+main{max-width:1040px;margin:0 auto;padding:12px 24px 40px}
+.sec{padding:34px 0;border-bottom:1px solid var(--border)}
+h2{font-size:28px;line-height:1.25;margin:0 0 16px}
+h3{font-size:18px;margin:0 0 10px}
+h4{font-size:16px;margin:0 0 6px}
+.body p{max-width:760px}
+.q{margin-bottom:2px}
+.card{background:var(--card);border:1px solid var(--border);border-radius:10px;padding:20px 22px}
+.card.hi{background:var(--navy);color:#fff;border-color:var(--navy)}
+.card.hi h4{color:var(--yellow)}
+.cq{font-weight:600}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:20px}
+.three,.cards3{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin:18px 0}
+.checks{padding-left:0;list-style:none}.checks li{padding-left:28px;position:relative;margin:6px 0}.checks li:before{content:"✓";position:absolute;left:4px;color:var(--green);font-weight:800}
+.roadmap{list-style:none;padding:0;margin:0}.roadmap li{display:grid;grid-template-columns:26px 74px 1fr auto;gap:8px;align-items:center;padding:7px 0;border-bottom:1px solid var(--border);font-size:14px}
+.rk{font-weight:800;font-size:11px;letter-spacing:.08em;color:var(--tealtext)}.rmin{color:var(--grey);font-size:13px}
+.callout{border-radius:10px;padding:14px 18px;margin:16px 0;max-width:800px}
+.callout.key{background:var(--strip)}.callout.warn{background:#FFF6D6}.callout.ex{background:var(--card);border:1px solid var(--border)}
+ol.steps{padding-left:22px}ol.steps li{margin:8px 0}
+.flow{list-style:none;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:12px;margin:20px 0}
+.flow li{background:var(--card);border:1px solid var(--border);border-radius:10px;padding:14px;display:flex;flex-direction:column;gap:4px}
+.flow small{color:var(--grey)}
+.num{display:inline-flex;align-items:center;justify-content:center;width:30px;height:30px;border-radius:50%;background:var(--navy);color:var(--yellow);font-weight:800;font-size:14px;margin-right:10px;flex-shrink:0}
+.viz{margin:20px 0}.viz figcaption{font-size:13px;color:var(--grey);margin-top:6px}
+.chart{width:100%;height:auto;background:#fff;border:1px solid var(--border);border-radius:10px}
+.chart .ax{font-size:11px;fill:var(--grey);font-family:inherit}.chart .lim{font-size:11px;font-weight:700;font-family:inherit}
+svg .lab{font-size:13px;font-weight:700;fill:var(--navy);font-family:inherit}svg .ax{font-size:11px;fill:var(--grey);font-family:inherit}svg .lim{font-size:12px;font-weight:800;font-family:inherit}
+.datatable{font-size:13px;margin-top:6px}.datatable table{border-collapse:collapse;margin-top:6px;overflow-x:auto;display:block}.datatable th,.datatable td{border:1px solid var(--border);padding:4px 7px;text-align:center}
+.chart circle[data-hl="1"].show{fill:var(--red);r:7}
+.chip{display:inline-block;border-radius:16px;padding:4px 14px;font-size:12px;font-weight:800;letter-spacing:.06em;margin-bottom:10px;color:#fff}
+.z-acc{background:var(--green)}.z-rew{background:var(--yellow);color:var(--deep)}.z-rej{background:var(--red)}
+.note{background:var(--strip);border-radius:10px;padding:12px 16px}
+.ncr{border:2px solid var(--navy);border-radius:10px;padding:14px 18px;max-width:520px}.ncrhead{font-weight:800;font-size:13px;letter-spacing:.06em;margin-bottom:8px}
+.ncrrow{display:flex;gap:10px;align-items:flex-end;margin:8px 0;font-size:14px}.ncrrow span:first-child{width:130px}.ncrrow .line{flex:1;border-bottom:1px solid var(--muted);height:18px}
+.video{background:var(--card);border:1px solid var(--border);border-radius:10px;padding:18px 20px;margin-bottom:18px}
+.vbadge{font-size:11px;font-weight:800;letter-spacing:.1em;color:var(--tealtext)}
+.vplaceholder{background:var(--deep);color:#fff;border-radius:8px;padding:28px 20px;margin:10px 0;font-size:14px}
+details summary{cursor:pointer;font-weight:700}
+details summary h2{display:inline;font-size:22px}
+.lead{font-size:17px}.small{font-size:13px;color:var(--grey)}
+.act-item,.q-item{background:var(--card);border:1px solid var(--border);border-radius:10px;padding:18px 20px;margin:16px 0}
+.stem{display:flex;align-items:flex-start;font-weight:600;margin:0 0 12px}
+.opts{display:flex;flex-wrap:wrap;gap:10px}.q-item .opts{flex-direction:column}
+.opt,.btn,.chk-lim{font:inherit;font-size:15px;text-align:left;background:#fff;color:var(--navy);border:2px solid var(--border);border-radius:8px;padding:10px 14px;cursor:pointer}
+.opt:hover,.opt:focus,.btn:focus,.chk-lim:focus{border-color:var(--navy);outline:3px solid var(--yellow);outline-offset:1px}
+.opt.right{border-color:var(--green);background:#E3F2E7}.opt.wrong{border-color:var(--red);background:#F9E3E0}
+.opt:disabled{cursor:default}
+.btn,.chk-lim{background:var(--navy);color:#fff;border-color:var(--navy);font-weight:700}
+.fb{margin:10px 0 0;font-size:15px}.fb.hint{color:var(--amber)}.fb.ok{color:var(--green)}.fb.reveal{color:var(--red)}
+.limits{display:flex;flex-wrap:wrap;gap:14px;align-items:flex-end;margin-bottom:6px}.limits label{display:flex;flex-direction:column;font-size:13px;font-weight:700}
+.limits input{font:inherit;padding:8px;border:2px solid var(--border);border-radius:8px;width:150px;margin-top:4px}
+.result{margin-top:20px;font-size:18px;font-weight:700}
+.complete{background:var(--deep);color:#fff;border-radius:14px;padding:34px 32px;margin:34px 0}.complete h2{color:#fff}.upnext{color:var(--yellow);font-weight:800;font-size:18px}
+.terms dt{font-weight:800;margin-top:12px}.terms dd{margin:2px 0 0}
+.sources li{margin:8px 0;font-size:14px;word-break:break-word}
+sup a{text-decoration:none;font-weight:700;color:var(--tealtext)}
+.foot{border-top:1px solid var(--border);padding:16px 32px;font-size:12px;color:var(--grey)}
+@media(max-width:760px){.two,.three,.cards3{grid-template-columns:1fr}.hero{flex-direction:column;align-items:flex-start;padding:32px 16px}h1{font-size:32px}.chev{width:140px}.top,.progress,.tracker{padding-left:16px;padding-right:16px}main{padding:8px 16px 32px}.roadmap li{grid-template-columns:26px 1fr auto}.rk{display:none}}
+@media print{.tracker,.skip{display:none}}
+[hidden]{display:none!important}
+
+.cards4{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin:18px 0}.cards2{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin:18px 0}
+.cards4 .card,.cards3 .card,.cards2 .card{margin:0}
+.tablewrap{overflow-x:auto;margin:16px 0}
+table.cmp{border-collapse:collapse;width:100%;font-size:14px;min-width:520px}
+table.cmp th,table.cmp td{border:1px solid var(--border);padding:9px 11px;text-align:left;vertical-align:top}
+table.cmp thead th{background:var(--navy);color:#fff;font-weight:700}
+table.cmp tbody th{background:var(--card);color:var(--navy);font-weight:700;white-space:nowrap}
+table.cmp tbody tr:nth-child(even) td{background:#FAFBFC}
+@media(max-width:900px){.cards4{grid-template-columns:1fr 1fr}}
+@media(max-width:560px){.cards4,.cards2{grid-template-columns:1fr}}
+
+.quiz-card{background:var(--card);border:1px solid var(--border);border-radius:10px;padding:18px 20px;margin:16px 0}
+.quiz-card .opts{flex-direction:column}
+.quiz-feedback{margin:10px 0 0;font-size:15px}.quiz-feedback.hint{color:var(--amber)}.quiz-feedback.ok{color:var(--green)}.quiz-feedback.reveal{color:var(--red)}
+a.cite{text-decoration:none;font-weight:700;color:var(--tealtext)}
+table.code code{font-family:Consolas,'Courier New',monospace;font-size:15px}
+table.cmp caption{caption-side:top;text-align:left;margin-bottom:6px;font-weight:700}
+.tour{display:flex;flex-wrap:wrap;gap:10px;margin:14px 0}
+.tourpanel{background:var(--strip);border-radius:10px;padding:12px 16px;min-height:52px;max-width:800px}
+.tour .opt[aria-pressed="true"]{border-color:var(--navy);background:#FFF6D6}
+.timeline{list-style:none;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin:14px 0}
+.timeline li{border:2px dashed var(--border);border-radius:10px;padding:10px;min-height:64px;font-size:14px}
+.timeline li.filled{border-style:solid;border-color:var(--green);background:#E3F2E7}
+.timeline .tn{font-weight:800;color:var(--tealtext);font-size:12px;letter-spacing:.08em;display:block}
+.datatable caption{text-align:left}
+.card.hi .small{color:#DDE4EA}.card.hi a.cite{color:#7FCDCB}.card.hi .cq{color:#fff}
+.flipbtn{margin-top:8px}.flipans{margin-top:8px;font-weight:600}
+</style></head><body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="top"><div class="brand"><svg width="22" height="17" viewBox="0 0 22 17" aria-hidden="true"><path d="M0 0h11l11 8.5L11 17H0l11-8.5z" fill="#7FCDCB"/></svg><span>UNIVERSAL TECH MOVEMENT</span></div>
+<div class="course">Advanced Manufacturing Foundations Course  |  PART 7  |  MODULE 2 OF 3</div></header>
+<div class="progress-wrap"><div class="progress" aria-label="Part 7 progress"><div class="plabel">PART 7 PROGRESS</div><div class="track"><div class="fill progress-fill" style="width:66%"></div></div><div class="ptext">Module 2 of 3 - 66%</div></div></div>
+<div class="hero"><div class="heroin"><div class="eyebrow light">PART 7  |  DIGITAL MANUFACTURING / INDUSTRY 4.0</div><span class="pill">MODULE 2 OF 3</span>
+<h1>Digital Twins</h1><p class="sub">A live computer copy of something real</p>
+<ul class="meta"><li>⏱ About 1 hour</li><li>✅ Passing score: 75%</li><li>🎯 5-question learning check</li><li>No prior experience needed</li></ul></div>
+<svg class="chev" viewBox="0 0 220 120" aria-hidden="true"><path d="M0 0h60l50 60-50 60H0l50-60z" fill="#fff"/><path d="M90 0h60l50 60-50 60H90l50-60z" fill="#7FCDCB"/></svg></div>
+<nav class="tracker" aria-label="Module sections"><a href="#sec1">WHAT IT IS</a><a href="#sec2">MIRRORING</a><a href="#sec3">THE DATA</a><a href="#sec4">USES</a><a href="#quiz">LEARNING CHECK</a></nav>
+<main id="main">
+<section class="sec intro"><div class="two"><div class="card"><div class="eyebrow">WHAT YOU WILL LEARN</div><h3>By the end of this module, you will be able to:</h3><ul class="checks"><li>Explain what a digital twin is</li><li>Explain how a twin stays in step with the real thing</li><li>Name the kinds of data that feed a twin</li><li>Describe how plants use twins to monitor, predict, and test</li></ul></div>
+<div class="card"><div class="eyebrow">MODULE ROADMAP</div><h3>Here is what you will do</h3><ol class="roadmap"><li><span class="ricon" aria-hidden="true">▶</span><span class="rk">Watch</span><span class="rt">Meet the Digital Twin</span><span class="rmin">3 min</span></li><li><span class="ricon" aria-hidden="true">📄</span><span class="rk">Read</span><span class="rt">What a Digital Twin Is</span><span class="rmin">6 min</span></li><li><span class="ricon" aria-hidden="true">📄</span><span class="rk">Read</span><span class="rt">How the Twin Mirrors the Real Thing</span><span class="rmin">8 min</span></li><li><span class="ricon" aria-hidden="true">📄</span><span class="rk">Read</span><span class="rt">What Data Feeds a Twin</span><span class="rmin">6 min</span></li><li><span class="ricon" aria-hidden="true">📄</span><span class="rk">Read</span><span class="rt">How Plants Use Twins</span><span class="rmin">8 min</span></li><li><span class="ricon" aria-hidden="true">🖱</span><span class="rk">Activity</span><span class="rt">What&#x27;s the Twin Doing?</span><span class="rmin">8 min</span></li><li><span class="ricon" aria-hidden="true">✅</span><span class="rk">Check</span><span class="rt">Learning Check</span><span class="rmin">10 min</span></li></ol></div></div></section>
+<section id="sec1" class="sec"><div class="eyebrow">SECTION 1  ·  WHAT IT IS</div><h2>What a digital twin is</h2>
+<div class="video"><div class="vbadge">▶ WATCH FIRST · ABOUT 3 MINUTES</div><h4>Meet the Digital Twin</h4>
+<div class="vplaceholder" role="note">Video coming soon. This video will appear here once it is recorded.</div>
+<details><summary>Read the transcript</summary><p>Welcome to Module 2. What if you could test a change to a machine without touching the real one? That is one thing a digital twin can do. Let&#x27;s find out what a digital twin is and how plants use it.</p><p>A digital twin is a computer model of a real machine, product, or process. Data from the real thing keeps the model up to date, often in near real time. So the twin can show what is happening on the floor right now.</p><p>Here is how it works. Sensors on the real machine send data to the twin. The twin updates and looks for patterns. Then it sends insights back to people, like an alert or an idea to improve. Picture a CNC machine in an aerospace parts shop, shown side by side with its twin.</p><p>Three kinds of data often feed a digital twin. Sensor data includes vibration, temperature, and spindle load. Production data includes part counts and cycle times. Quality data includes inspection results. The better the data, the more useful the twin.</p><p>Plants use digital twins in three common ways. Monitor means watching what is happening now. Predict means spotting signs of a problem before an expected failure, so maintenance can be planned. Test means trying a change on the computer before trying it on the real line. These uses can help improve quality and cut downtime.</p><p>You may never build a digital twin, but your work helps it. When you record data correctly and report a broken sensor or an odd reading, the twin stays accurate. A twin is only as good as the data it gets.</p><p>Now it is your turn. Read through the module, then try the What&#x27;s the Twin Doing activity. Then take the short learning check.</p></details></div>
+<div class="body"><p>A digital twin is a computer model of a real machine, product, or process.<a class="cite" href="#src-4" aria-label="Source 4"><sup>4</sup></a></p>
+<p>Think of it as a live copy that lives on a computer. Data from the real thing keeps the twin up to date, often in near real time.<a class="cite" href="#src-4" aria-label="Source 4"><sup>4</sup></a></p>
+<div class="cards2"><div class="card"><h4>Physical asset</h4><p class="cq">The real machine, product, or process</p></div><div class="card hi"><h4>Virtual model</h4><p class="cq">Its computer copy, kept up to date with data</p></div></div></div></section>
+<section id="sec2" class="sec"><div class="eyebrow">SECTION 2  ·  MIRRORING</div><h2>How the twin mirrors the real thing</h2>
+<div class="body"><p>Data flows from the real machine to the twin. The twin updates, looks for patterns, and sends insights back to people, such as alerts or ideas to improve.<a class="cite" href="#src-5" aria-label="Source 5"><sup>5</sup></a></p>
+<figure class="viz"><svg viewBox="0 0 760 240" class="chart" role="img" aria-labelledby="lpT lpD"><title id="lpT">How a digital twin mirrors the real thing</title><desc id="lpD">Data flows from the physical asset to the virtual model. The model sends insights, such as alerts and ideas to improve, back to people.</desc>
+<g font-family="Montserrat,Arial,sans-serif" text-anchor="middle"><rect x="20" y="60" width="200" height="120" rx="12" fill="#F5F8FA" stroke="#123A5C" stroke-width="2"/><text x="120" y="112" font-size="16" font-weight="800" fill="#123A5C">Physical asset</text><text x="120" y="136" font-size="13" fill="#123A5C">the real machine</text>
+<rect x="280" y="60" width="200" height="120" rx="12" fill="#123A5C"/><text x="380" y="112" font-size="16" font-weight="800" fill="#F5C518">Virtual model</text><text x="380" y="136" font-size="13" fill="#FFFFFF">the digital twin</text>
+<rect x="540" y="60" width="200" height="120" rx="12" fill="#F5F8FA" stroke="#123A5C" stroke-width="2"/><text x="640" y="112" font-size="16" font-weight="800" fill="#123A5C">People</text><text x="640" y="136" font-size="13" fill="#123A5C">alerts and ideas</text>
+<path d="M225 120 l48 0 m-9 -9 l9 9 l-9 9" stroke="#5F6672" stroke-width="3" fill="none"/><text x="250" y="105" font-size="13" font-weight="700" fill="#2A7F7C">data</text>
+<path d="M485 120 l48 0 m-9 -9 l9 9 l-9 9" stroke="#5F6672" stroke-width="3" fill="none"/><text x="510" y="105" font-size="13" font-weight="700" fill="#2A7F7C">insights</text>
+<path d="M640 185 L640 220 L120 220 L120 185" stroke="#5F6672" stroke-width="2" fill="none" stroke-dasharray="6 5"/><text x="380" y="212" font-size="13" fill="#5F6672">People act on the real machine</text></g></svg><figcaption>Data flows in, and insights flow back.</figcaption></figure>
+<p>Depending on how it is set up, a twin may update every few seconds or less often.</p>
+<div class="callout ex"><strong>Scenario:</strong> In an aerospace parts shop in Western North Carolina, a CNC machine runs on the floor while its twin runs on a screen in the office. When the real spindle heats up, the twin shows it too.</div></div></section>
+<section id="sec3" class="sec"><div class="eyebrow">SECTION 3  ·  THE DATA</div><h2>What data feeds a twin</h2>
+<div class="body"><p>Three kinds of data often feed a digital twin:<a class="cite" href="#src-6" aria-label="Source 6"><sup>6</sup></a></p>
+<figure class="viz"><svg viewBox="0 0 760 260" class="chart" role="img" aria-labelledby="dtT dtD"><title id="dtT">What feeds a digital twin, and what comes out</title><desc id="dtD">Three inputs feed the virtual model: sensor data (vibration, temperature, spindle load), production data (part counts, cycle times), and quality data (inspection results). Three outputs come out: alerts, predictions, and improvements.</desc>
+<g font-family="Montserrat,Arial,sans-serif"><rect x="10" y="20" width="270" height="62" rx="10" fill="#123A5C" stroke="#DDE4EA"/><text x="25" y="46" font-size="15" font-weight="800" fill="#F5C518">Sensor data</text><text x="25" y="68" font-size="13" fill="#FFFFFF">vibration, temperature, spindle load</text><path d="M285 51 L330 130" stroke="#5F6672" stroke-width="2" fill="none"/><rect x="10" y="100" width="270" height="62" rx="10" fill="#F5F8FA" stroke="#DDE4EA"/><text x="25" y="126" font-size="15" font-weight="800" fill="#123A5C">Production data</text><text x="25" y="148" font-size="13" fill="#5F6672">part counts, cycle times</text><path d="M285 131 L330 130" stroke="#5F6672" stroke-width="2" fill="none"/><rect x="10" y="180" width="270" height="62" rx="10" fill="#F5F8FA" stroke="#DDE4EA"/><text x="25" y="206" font-size="15" font-weight="800" fill="#123A5C">Quality data</text><text x="25" y="228" font-size="13" fill="#5F6672">inspection results</text><path d="M285 211 L330 130" stroke="#5F6672" stroke-width="2" fill="none"/>
+<rect x="335" y="90" width="150" height="80" rx="12" fill="#123A5C"/><text x="410" y="136" text-anchor="middle" font-size="15" font-weight="800" fill="#F5C518">Virtual model</text><path d="M490 130 L545 51" stroke="#5F6672" stroke-width="2" fill="none"/><rect x="550" y="20" width="200" height="62" rx="10" fill="#F5F8FA" stroke="#DDE4EA"/><text x="650" y="57" text-anchor="middle" font-size="15" font-weight="800" fill="#123A5C">Alerts</text><path d="M490 130 L545 131" stroke="#5F6672" stroke-width="2" fill="none"/><rect x="550" y="100" width="200" height="62" rx="10" fill="#F5F8FA" stroke="#DDE4EA"/><text x="650" y="137" text-anchor="middle" font-size="15" font-weight="800" fill="#123A5C">Predictions</text><path d="M490 130 L545 211" stroke="#5F6672" stroke-width="2" fill="none"/><rect x="550" y="180" width="200" height="62" rx="10" fill="#F5F8FA" stroke="#DDE4EA"/><text x="650" y="217" text-anchor="middle" font-size="15" font-weight="800" fill="#123A5C">Improvements</text></g></svg><figcaption>Inputs and outputs of a digital twin.</figcaption></figure>
+<ul><li><strong>Sensor data:</strong> vibration, temperature, spindle load</li><li><strong>Production data:</strong> part counts, cycle times</li><li><strong>Quality data:</strong> inspection results</li></ul>
+<div class="callout key"><strong>Your part:</strong> A twin is only as good as the data it gets. When you record data correctly and report a broken sensor, you help the twin stay accurate.</div></div></section>
+<section id="sec4" class="sec"><div class="eyebrow">SECTION 4  ·  USES</div><h2>How plants use twins</h2>
+<div class="body"><p>Plants use digital twins in three common ways:<a class="cite" href="#src-4" aria-label="Source 4"><sup>4</sup></a></p>
+<div class="cards3"><div class="card"><h4>Monitor</h4><p>See what is happening now.</p></div><div class="card hi"><h4>Predict</h4><p>Spot signs of a problem before an expected failure, so maintenance can be planned.</p></div><div class="card"><h4>Test a change</h4><p>Try it on the computer before trying it on the real line.</p></div></div>
+<p>These uses can help improve quality and reduce downtime.<a class="cite" href="#src-5" aria-label="Source 5"><sup>5</sup></a></p>
+<div class="callout ex"><strong>Scenario:</strong> A Georgia EV battery line uses its twin to plan a pump repair. A Central Texas electronics line tests a new robot position on its twin first.</div></div></section>
+<section class="sec activity" id="activity"><div class="eyebrow">PRACTICE  ·  NOT GRADED</div><h2>Activity: What&#x27;s the Twin Doing?</h2>
+<p class="lead">Read each situation. Choose what the digital twin is doing: Monitor, Predict, or Test a change.</p>
+
+<p class="small">You get one hint if you miss. Miss again and we will show you the answer and explain why.</p>
+<div class="act-item" data-ans="Monitor"><p class="stem"><span class="num">1</span>A screen shows the spindle temperature of a CNC machine as it runs right now.</p><div class="opts" role="group" aria-label="Choose an answer for item 1"><button type="button" class="opt" data-v="Monitor">Monitor</button><button type="button" class="opt" data-v="Predict">Predict</button><button type="button" class="opt" data-v="Test a change">Test a change</button></div><p class="fb" aria-live="polite" data-hint="Is the twin showing now, looking ahead, or trying something new?" data-explanation="The twin is monitoring. It shows what the machine is doing right now."></p></div>
+<div class="act-item" data-ans="Predict"><p class="stem"><span class="num">2</span>Vibration on a battery line pump has been rising. The twin shows the pump may fail in about two weeks, so a repair is planned.</p><div class="opts" role="group" aria-label="Choose an answer for item 2"><button type="button" class="opt" data-v="Monitor">Monitor</button><button type="button" class="opt" data-v="Predict">Predict</button><button type="button" class="opt" data-v="Test a change">Test a change</button></div><p class="fb" aria-live="polite" data-hint="The twin is looking ahead to a possible failure." data-explanation="The twin is predicting. It uses condition data to flag a likely failure so maintenance can be planned first."></p></div>
+<div class="act-item" data-ans="Test a change"><p class="stem"><span class="num">3</span>Engineers try a faster conveyor speed on the twin before changing the real line.</p><div class="opts" role="group" aria-label="Choose an answer for item 3"><button type="button" class="opt" data-v="Monitor">Monitor</button><button type="button" class="opt" data-v="Predict">Predict</button><button type="button" class="opt" data-v="Test a change">Test a change</button></div><p class="fb" aria-live="polite" data-hint="Is the change happening on the real line or on the computer?" data-explanation="The twin is testing a change. Trying it on the computer first lets the team see the likely effect and reduce the risk to the real line."></p></div>
+<div class="act-item" data-ans="Monitor"><p class="stem"><span class="num">4</span>The twin shows that Line 2 has stopped and lists the alarm that stopped it.</p><div class="opts" role="group" aria-label="Choose an answer for item 4"><button type="button" class="opt" data-v="Monitor">Monitor</button><button type="button" class="opt" data-v="Predict">Predict</button><button type="button" class="opt" data-v="Test a change">Test a change</button></div><p class="fb" aria-live="polite" data-hint="This is about what is happening right now." data-explanation="The twin is monitoring. It shows the current state of the line."></p></div>
+<div class="act-item" data-ans="Test a change"><p class="stem"><span class="num">5</span>Before moving a robot on an electronics line, the team checks on the twin whether parts will still flow smoothly.</p><div class="opts" role="group" aria-label="Choose an answer for item 5"><button type="button" class="opt" data-v="Monitor">Monitor</button><button type="button" class="opt" data-v="Predict">Predict</button><button type="button" class="opt" data-v="Test a change">Test a change</button></div><p class="fb" aria-live="polite" data-hint="The team tries the move on the model first." data-explanation="The twin is testing a change. The team sees the effect before moving the real robot."></p></div>
+<div class="act-item" data-ans="Predict"><p class="stem"><span class="num">6</span>Tool wear data shows a cutting tool will likely need changing before the next shift ends.</p><div class="opts" role="group" aria-label="Choose an answer for item 6"><button type="button" class="opt" data-v="Monitor">Monitor</button><button type="button" class="opt" data-v="Predict">Predict</button><button type="button" class="opt" data-v="Test a change">Test a change</button></div><p class="fb" aria-live="polite" data-hint="Is the twin looking ahead?" data-explanation="The twin is predicting. It uses wear data to flag the tool change before an expected problem."></p></div>
+</section>
+<section class="sec quiz" id="quiz"><div class="eyebrow">LEARNING CHECK</div><h2>Learning Check: 5 questions</h2>
+<p class="lead">Passing score 75%: you need at least 4 out of 5 correct. If you miss a question, you will get a hint and one more try. A question counts as correct if you get it right on either try. If you miss it twice, we will show you the right answer and explain why, and that question counts as incorrect.</p>
+<div class="quiz-card" data-ans="1"><p class="stem"><span class="num">1</span>What is a digital twin?</p><div class="opts" role="group" aria-label="Question 1 options"><button type="button" class="opt" data-v="0">A. A second machine that sits next to the first one</button><button type="button" class="opt" data-v="1">B. A computer model of a real machine, product, or process that is kept up to date with data</button><button type="button" class="opt" data-v="2">C. A paper drawing of a part</button><button type="button" class="opt" data-v="3">D. A backup worker</button></div><div class="quiz-feedback" aria-live="polite" data-hint="Twin means a copy. Where does this copy live?" data-explanation="A digital twin is a computer model of a real machine, product, or process, kept up to date with data from the real thing."></div></div>
+<div class="quiz-card" data-ans="1"><p class="stem"><span class="num">2</span>How does a digital twin stay in step with the real machine?</p><div class="opts" role="group" aria-label="Question 2 options"><button type="button" class="opt" data-v="0">A. A worker redraws it each week</button><button type="button" class="opt" data-v="1">B. Data from sensors and other systems updates the model</button><button type="button" class="opt" data-v="2">C. It is printed on paper</button><button type="button" class="opt" data-v="3">D. It never changes</button></div><div class="quiz-feedback" aria-live="polite" data-hint="Think about what flows from the real machine to the twin." data-explanation="Sensor and other data from the real machine update the model, often in near real time."></div></div>
+<div class="quiz-card" data-ans="1"><p class="stem"><span class="num">3</span>Which is sensor data that could feed a CNC machine&#x27;s digital twin?</p><div class="opts" role="group" aria-label="Question 3 options"><button type="button" class="opt" data-v="0">A. The shop&#x27;s street address</button><button type="button" class="opt" data-v="1">B. Spindle vibration and temperature</button><button type="button" class="opt" data-v="2">C. The color of the machine</button><button type="button" class="opt" data-v="3">D. The name of the shift supervisor</button></div><div class="quiz-feedback" aria-live="polite" data-hint="Sensors measure what the machine is doing." data-explanation="Spindle vibration and temperature are sensor data that can feed a machine tool twin."></div></div>
+<div class="quiz-card" data-ans="1"><p class="stem"><span class="num">4</span>A twin shows rising vibration on a pump and a likely failure in two weeks. What is the twin doing?</p><div class="opts" role="group" aria-label="Question 4 options"><button type="button" class="opt" data-v="0">A. Testing a change</button><button type="button" class="opt" data-v="1">B. Predicting a problem</button><button type="button" class="opt" data-v="2">C. Printing new parts</button><button type="button" class="opt" data-v="3">D. Turning the pump off by itself</button></div><div class="quiz-feedback" aria-live="polite" data-hint="Is the twin looking at now, or looking ahead?" data-explanation="The twin is predicting. It spots signs of a problem before an expected failure so a repair can be planned."></div></div>
+<div class="quiz-card" data-ans="0"><p class="stem"><span class="num">5</span>Engineers try a new line speed on the twin before changing the real line. Why?</p><div class="opts" role="group" aria-label="Question 5 options"><button type="button" class="opt" data-v="0">A. To see the likely effect and reduce the risk to the real line</button><button type="button" class="opt" data-v="1">B. Because the real line has no data</button><button type="button" class="opt" data-v="2">C. To make the twin run faster</button><button type="button" class="opt" data-v="3">D. Twins cannot be used this way</button></div><div class="quiz-feedback" aria-live="polite" data-hint="What is the benefit of trying it on the computer first?" data-explanation="Testing on the twin lets engineers see the likely effect and reduce the risk of scrap or downtime on the real line."></div></div>
+<div class="result" id="result" aria-live="polite"></div><button type="button" id="retake" class="btn" hidden>Retake the learning check</button></section>
+<section class="sec wrap" id="wrap"><div class="eyebrow">WRAP-UP</div><div class="body"><p>Nice work. You can now explain what a digital twin is, what data feeds it, and how plants use it to monitor, predict, and test.</p><p>Next in Part 7: the industry module Cyber Security in Manufacturing (University at Buffalo). Then Module 3, Manufacturing Cybersecurity Basics.</p></div></section>
+<section class="sec refs"><details open><summary><h2>Key terms</h2></summary><dl class="terms"><dt>Digital Twin</dt><dd>A computer model of a real machine, product, or process that is kept up to date with data from the real thing.</dd><dt>Physical Asset</dt><dd>The real machine, product, or process on the floor.</dd><dt>Virtual Model</dt><dd>The computer version of the physical asset.</dd><dt>Near Real-Time Data</dt><dd>Data that reaches the twin soon after it happens, so the twin shows what is going on now.</dd><dt>Sensor Data</dt><dd>Readings from sensors, such as vibration, temperature, or spindle load.</dd><dt>Predictive Maintenance</dt><dd>Using condition data to plan maintenance before an expected failure.</dd><dt>Simulation</dt><dd>Trying something out on a computer model instead of on the real thing.</dd><dt>Downtime</dt><dd>Time when a machine or line is stopped and not making parts.</dd></dl></details>
+<details><summary><h2>Sources</h2></summary><p class="small">APA 7th edition. Numbers match the superscripts in this module and the Part 7 section of the course Sources document.</p><ol class="sources"><li id="src-4" value="4">National Institute of Standards and Technology. (2025, August 25). Digital twins. <a href="https://www.nist.gov/digital-twins">https://www.nist.gov/digital-twins</a></li><li id="src-5" value="5">National Institute of Standards and Technology. (2026, July 20). Digital twins for advanced manufacturing. <a href="https://www.nist.gov/programs-projects/digital-twins-advanced-manufacturing">https://www.nist.gov/programs-projects/digital-twins-advanced-manufacturing</a></li><li id="src-6" value="6">Kibira, D., &amp; Shao, G. (2025). Data requirements for a digital twin of a CNC machine tool. In Proceedings of the 2025 Winter Simulation Conference. National Institute of Standards and Technology. <a href="https://www.nist.gov/publications/data-requirements-digital-twin-cnc-machine-tool">https://www.nist.gov/publications/data-requirements-digital-twin-cnc-machine-tool</a></li></ol></details></section>
+</main>
+<footer class="foot">Universal Tech Movement  |  Part 7, Module 2: Digital Twins  |  Advanced Manufacturing Foundations Course</footer>
+<script>
+(function(){
+  function fbOf(item){return item.querySelector('.quiz-feedback, .fb');}
+  function twoAttempt(item,isRight,onDone){
+    const fb=fbOf(item);const hint=fb.dataset.hint, explanation=fb.dataset.explanation;
+    item._tries=(item._tries||0)+1;
+    if(isRight){fb.className=fb.classList[0]+' ok';fb.innerHTML='<strong>Correct.</strong> '+explanation;finish(item,true);onDone&&onDone(true);return;}
+    if(item._tries === 1){fb.className=fb.classList[0]+' hint';fb.innerHTML='<strong>Not quite. Try again.</strong> Hint: '+hint;return;}
+    fb.className=fb.classList[0]+' reveal';fb.innerHTML='<strong>The correct answer is now highlighted.</strong> '+explanation;finish(item,false);onDone&&onDone(false);
+  }
+  function finish(item,ok){
+    item.querySelectorAll('.opts .opt').forEach(b=>{b.disabled=true;if(b.dataset.v===item.dataset.ans)b.classList.add('right');});
+    item.dataset.done=ok?'right':'wrong';
+    const slot=item.dataset.slot&&document.getElementById(item.dataset.slot);
+    if(slot){slot.classList.add('filled');slot.querySelector('.st').textContent=item.dataset.label||item.dataset.ans;}
+  }
+  function bindChoice(item,onDone){
+    item.querySelectorAll('.opts .opt').forEach(b=>b.addEventListener('click',()=>{
+      if(item.dataset.done)return;
+      item.querySelectorAll('.opt.wrong').forEach(x=>x.classList.remove('wrong'));
+      const right=b.dataset.v===item.dataset.ans;
+      if(!right)b.classList.add('wrong');
+      twoAttempt(item,right,onDone);
+    }));
+  }
+  document.querySelectorAll('.activity .act-item').forEach(item=>bindChoice(item));
+  document.querySelectorAll('.flipbtn').forEach(b=>b.addEventListener('click',()=>{
+    const a=document.getElementById(b.getAttribute('aria-controls'));const open=a.hidden;a.hidden=!open;
+    b.setAttribute('aria-expanded',String(open));b.textContent=open?'Hide what to do':'Show what to do';}));
+  const qs=[...document.querySelectorAll('.quiz-card')];let answered=0,score=0;
+  const res=document.getElementById('result'),retake=document.getElementById('retake');
+  qs.forEach(item=>bindChoice(item,ok=>{answered++;if(ok)score++;if(answered===qs.length){
+    const pct=Math.round(score/qs.length*100),pass=pct >= 75;
+    res.innerHTML=(pass?'You passed: ':'You scored ')+score+' of '+qs.length+'. '+(pass?'Nice work. You can move on.':'You need at least 4 of 5 correct to pass. Review the sections, then try again.');
+    res.style.color=pass?'#2D7D46':'#B03A2E';if(!pass)retake.hidden=false;}}));
+  retake&&retake.addEventListener('click',()=>{answered=0;score=0;res.textContent='';retake.hidden=true;
+    qs.forEach(it=>{delete it.dataset.done;it._tries=0;it.querySelectorAll('.opt').forEach(b=>{b.disabled=false;b.classList.remove('right','wrong');});const f=fbOf(it);f.className='quiz-feedback';f.textContent='';});
+    document.getElementById('quiz').scrollIntoView();});
+})();
+</script></body></html>

@@ -1,0 +1,234 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Part 7 | Module 1: Industry 4.0 Core Technologies</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Montserrat:ital,wght@0,400;0,600;0,700;0,800;1,400&display=swap" rel="stylesheet">
+<style>:root{--navy:#123A5C;--deep:#0B2C47;--teal:#7FCDCB;--tealtext:#2A7F7C;--yellow:#F5C518;--grey:#5F6672;--card:#F5F8FA;--strip:#E8ECEF;--border:#DDE4EA;--muted:#A9B6C2;--green:#2D7D46;--red:#B03A2E;--amber:#8A6500}
+*{box-sizing:border-box}
+body{margin:0;font-family:'Montserrat',Arial,sans-serif;color:var(--navy);background:#fff;line-height:1.6;font-size:16px}
+a{color:var(--navy)}
+.skip{position:absolute;left:-999px}.skip:focus{left:12px;top:12px;background:var(--yellow);padding:8px 12px;z-index:10}
+.top{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;padding:14px 32px;border-bottom:1px solid var(--border)}
+.brand{display:flex;align-items:center;gap:10px;font-weight:800;font-size:12px;letter-spacing:.08em}
+.course{font-size:11px;font-weight:700;letter-spacing:.08em;color:var(--grey)}
+.progress{display:flex;align-items:center;gap:14px;padding:10px 32px;background:var(--card);border-bottom:1px solid var(--border);flex-wrap:wrap}
+.plabel{font-size:11px;font-weight:800;letter-spacing:.12em}
+.track{flex:1;min-width:140px;height:10px;background:var(--border);border-radius:5px;overflow:hidden}
+.fill{height:100%;background:var(--yellow)}
+.ptext{font-size:13px;font-weight:700}
+.hero{background:var(--deep);color:#fff;display:flex;justify-content:space-between;align-items:center;padding:48px 32px;gap:24px}
+.heroin{max-width:720px}
+.eyebrow{font-size:12px;font-weight:800;letter-spacing:.16em;color:var(--tealtext);margin-bottom:6px}
+.eyebrow.light{color:var(--teal)}
+.pill{display:inline-block;background:var(--yellow);color:var(--deep);font-weight:800;font-size:12px;letter-spacing:.08em;border-radius:20px;padding:5px 16px;margin:6px 0 10px}
+h1{font-size:44px;line-height:1.15;margin:8px 0;color:#fff}
+.sub{font-size:18px;color:#fff;margin:0 0 18px}
+.meta{list-style:none;padding:0;margin:0;display:flex;flex-wrap:wrap;gap:10px}
+.meta li{border:1px solid #27435C;border-radius:20px;padding:5px 14px;font-size:13px;color:#DDE4EA}
+.chev{width:220px;flex-shrink:0}
+.tracker{position:sticky;top:0;z-index:5;display:flex;gap:6px;padding:10px 32px;background:#fff;border-bottom:1px solid var(--border);overflow-x:auto}
+.tracker a{font-size:11px;font-weight:700;letter-spacing:.1em;text-decoration:none;color:var(--grey);padding:6px 10px;border-bottom:4px solid var(--border);white-space:nowrap}
+.tracker a:hover,.tracker a:focus{color:var(--navy);border-bottom-color:var(--yellow)}
+main{max-width:1040px;margin:0 auto;padding:12px 24px 40px}
+.sec{padding:34px 0;border-bottom:1px solid var(--border)}
+h2{font-size:28px;line-height:1.25;margin:0 0 16px}
+h3{font-size:18px;margin:0 0 10px}
+h4{font-size:16px;margin:0 0 6px}
+.body p{max-width:760px}
+.q{margin-bottom:2px}
+.card{background:var(--card);border:1px solid var(--border);border-radius:10px;padding:20px 22px}
+.card.hi{background:var(--navy);color:#fff;border-color:var(--navy)}
+.card.hi h4{color:var(--yellow)}
+.cq{font-weight:600}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:20px}
+.three,.cards3{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin:18px 0}
+.checks{padding-left:0;list-style:none}.checks li{padding-left:28px;position:relative;margin:6px 0}.checks li:before{content:"✓";position:absolute;left:4px;color:var(--green);font-weight:800}
+.roadmap{list-style:none;padding:0;margin:0}.roadmap li{display:grid;grid-template-columns:26px 74px 1fr auto;gap:8px;align-items:center;padding:7px 0;border-bottom:1px solid var(--border);font-size:14px}
+.rk{font-weight:800;font-size:11px;letter-spacing:.08em;color:var(--tealtext)}.rmin{color:var(--grey);font-size:13px}
+.callout{border-radius:10px;padding:14px 18px;margin:16px 0;max-width:800px}
+.callout.key{background:var(--strip)}.callout.warn{background:#FFF6D6}.callout.ex{background:var(--card);border:1px solid var(--border)}
+ol.steps{padding-left:22px}ol.steps li{margin:8px 0}
+.flow{list-style:none;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:12px;margin:20px 0}
+.flow li{background:var(--card);border:1px solid var(--border);border-radius:10px;padding:14px;display:flex;flex-direction:column;gap:4px}
+.flow small{color:var(--grey)}
+.num{display:inline-flex;align-items:center;justify-content:center;width:30px;height:30px;border-radius:50%;background:var(--navy);color:var(--yellow);font-weight:800;font-size:14px;margin-right:10px;flex-shrink:0}
+.viz{margin:20px 0}.viz figcaption{font-size:13px;color:var(--grey);margin-top:6px}
+.chart{width:100%;height:auto;background:#fff;border:1px solid var(--border);border-radius:10px}
+.chart .ax{font-size:11px;fill:var(--grey);font-family:inherit}.chart .lim{font-size:11px;font-weight:700;font-family:inherit}
+svg .lab{font-size:13px;font-weight:700;fill:var(--navy);font-family:inherit}svg .ax{font-size:11px;fill:var(--grey);font-family:inherit}svg .lim{font-size:12px;font-weight:800;font-family:inherit}
+.datatable{font-size:13px;margin-top:6px}.datatable table{border-collapse:collapse;margin-top:6px;overflow-x:auto;display:block}.datatable th,.datatable td{border:1px solid var(--border);padding:4px 7px;text-align:center}
+.chart circle[data-hl="1"].show{fill:var(--red);r:7}
+.chip{display:inline-block;border-radius:16px;padding:4px 14px;font-size:12px;font-weight:800;letter-spacing:.06em;margin-bottom:10px;color:#fff}
+.z-acc{background:var(--green)}.z-rew{background:var(--yellow);color:var(--deep)}.z-rej{background:var(--red)}
+.note{background:var(--strip);border-radius:10px;padding:12px 16px}
+.ncr{border:2px solid var(--navy);border-radius:10px;padding:14px 18px;max-width:520px}.ncrhead{font-weight:800;font-size:13px;letter-spacing:.06em;margin-bottom:8px}
+.ncrrow{display:flex;gap:10px;align-items:flex-end;margin:8px 0;font-size:14px}.ncrrow span:first-child{width:130px}.ncrrow .line{flex:1;border-bottom:1px solid var(--muted);height:18px}
+.video{background:var(--card);border:1px solid var(--border);border-radius:10px;padding:18px 20px;margin-bottom:18px}
+.vbadge{font-size:11px;font-weight:800;letter-spacing:.1em;color:var(--tealtext)}
+.vplaceholder{background:var(--deep);color:#fff;border-radius:8px;padding:28px 20px;margin:10px 0;font-size:14px}
+details summary{cursor:pointer;font-weight:700}
+details summary h2{display:inline;font-size:22px}
+.lead{font-size:17px}.small{font-size:13px;color:var(--grey)}
+.act-item,.q-item{background:var(--card);border:1px solid var(--border);border-radius:10px;padding:18px 20px;margin:16px 0}
+.stem{display:flex;align-items:flex-start;font-weight:600;margin:0 0 12px}
+.opts{display:flex;flex-wrap:wrap;gap:10px}.q-item .opts{flex-direction:column}
+.opt,.btn,.chk-lim{font:inherit;font-size:15px;text-align:left;background:#fff;color:var(--navy);border:2px solid var(--border);border-radius:8px;padding:10px 14px;cursor:pointer}
+.opt:hover,.opt:focus,.btn:focus,.chk-lim:focus{border-color:var(--navy);outline:3px solid var(--yellow);outline-offset:1px}
+.opt.right{border-color:var(--green);background:#E3F2E7}.opt.wrong{border-color:var(--red);background:#F9E3E0}
+.opt:disabled{cursor:default}
+.btn,.chk-lim{background:var(--navy);color:#fff;border-color:var(--navy);font-weight:700}
+.fb{margin:10px 0 0;font-size:15px}.fb.hint{color:var(--amber)}.fb.ok{color:var(--green)}.fb.reveal{color:var(--red)}
+.limits{display:flex;flex-wrap:wrap;gap:14px;align-items:flex-end;margin-bottom:6px}.limits label{display:flex;flex-direction:column;font-size:13px;font-weight:700}
+.limits input{font:inherit;padding:8px;border:2px solid var(--border);border-radius:8px;width:150px;margin-top:4px}
+.result{margin-top:20px;font-size:18px;font-weight:700}
+.complete{background:var(--deep);color:#fff;border-radius:14px;padding:34px 32px;margin:34px 0}.complete h2{color:#fff}.upnext{color:var(--yellow);font-weight:800;font-size:18px}
+.terms dt{font-weight:800;margin-top:12px}.terms dd{margin:2px 0 0}
+.sources li{margin:8px 0;font-size:14px;word-break:break-word}
+sup a{text-decoration:none;font-weight:700;color:var(--tealtext)}
+.foot{border-top:1px solid var(--border);padding:16px 32px;font-size:12px;color:var(--grey)}
+@media(max-width:760px){.two,.three,.cards3{grid-template-columns:1fr}.hero{flex-direction:column;align-items:flex-start;padding:32px 16px}h1{font-size:32px}.chev{width:140px}.top,.progress,.tracker{padding-left:16px;padding-right:16px}main{padding:8px 16px 32px}.roadmap li{grid-template-columns:26px 1fr auto}.rk{display:none}}
+@media print{.tracker,.skip{display:none}}
+[hidden]{display:none!important}
+
+.cards4{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin:18px 0}.cards2{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin:18px 0}
+.cards4 .card,.cards3 .card,.cards2 .card{margin:0}
+.tablewrap{overflow-x:auto;margin:16px 0}
+table.cmp{border-collapse:collapse;width:100%;font-size:14px;min-width:520px}
+table.cmp th,table.cmp td{border:1px solid var(--border);padding:9px 11px;text-align:left;vertical-align:top}
+table.cmp thead th{background:var(--navy);color:#fff;font-weight:700}
+table.cmp tbody th{background:var(--card);color:var(--navy);font-weight:700;white-space:nowrap}
+table.cmp tbody tr:nth-child(even) td{background:#FAFBFC}
+@media(max-width:900px){.cards4{grid-template-columns:1fr 1fr}}
+@media(max-width:560px){.cards4,.cards2{grid-template-columns:1fr}}
+
+.quiz-card{background:var(--card);border:1px solid var(--border);border-radius:10px;padding:18px 20px;margin:16px 0}
+.quiz-card .opts{flex-direction:column}
+.quiz-feedback{margin:10px 0 0;font-size:15px}.quiz-feedback.hint{color:var(--amber)}.quiz-feedback.ok{color:var(--green)}.quiz-feedback.reveal{color:var(--red)}
+a.cite{text-decoration:none;font-weight:700;color:var(--tealtext)}
+table.code code{font-family:Consolas,'Courier New',monospace;font-size:15px}
+table.cmp caption{caption-side:top;text-align:left;margin-bottom:6px;font-weight:700}
+.tour{display:flex;flex-wrap:wrap;gap:10px;margin:14px 0}
+.tourpanel{background:var(--strip);border-radius:10px;padding:12px 16px;min-height:52px;max-width:800px}
+.tour .opt[aria-pressed="true"]{border-color:var(--navy);background:#FFF6D6}
+.timeline{list-style:none;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin:14px 0}
+.timeline li{border:2px dashed var(--border);border-radius:10px;padding:10px;min-height:64px;font-size:14px}
+.timeline li.filled{border-style:solid;border-color:var(--green);background:#E3F2E7}
+.timeline .tn{font-weight:800;color:var(--tealtext);font-size:12px;letter-spacing:.08em;display:block}
+.datatable caption{text-align:left}
+.card.hi .small{color:#DDE4EA}.card.hi a.cite{color:#7FCDCB}.card.hi .cq{color:#fff}
+.flipbtn{margin-top:8px}.flipans{margin-top:8px;font-weight:600}
+</style></head><body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="top"><div class="brand"><svg width="22" height="17" viewBox="0 0 22 17" aria-hidden="true"><path d="M0 0h11l11 8.5L11 17H0l11-8.5z" fill="#7FCDCB"/></svg><span>UNIVERSAL TECH MOVEMENT</span></div>
+<div class="course">Advanced Manufacturing Foundations Course  |  PART 7  |  MODULE 1 OF 3</div></header>
+<div class="progress-wrap"><div class="progress" aria-label="Part 7 progress"><div class="plabel">PART 7 PROGRESS</div><div class="track"><div class="fill progress-fill" style="width:33%"></div></div><div class="ptext">Module 1 of 3 - 33%</div></div></div>
+<div class="hero"><div class="heroin"><div class="eyebrow light">PART 7  |  DIGITAL MANUFACTURING / INDUSTRY 4.0</div><span class="pill">MODULE 1 OF 3</span>
+<h1>Industry 4.0 Core Technologies</h1><p class="sub">How connected tools help a smart factory see and act</p>
+<ul class="meta"><li>⏱ About 1 hour</li><li>✅ Passing score: 75%</li><li>🎯 5-question learning check</li><li>No prior experience needed</li></ul></div>
+<svg class="chev" viewBox="0 0 220 120" aria-hidden="true"><path d="M0 0h60l50 60-50 60H0l50-60z" fill="#fff"/><path d="M90 0h60l50 60-50 60H90l50-60z" fill="#7FCDCB"/></svg></div>
+<nav class="tracker" aria-label="Module sections"><a href="#sec1">WAVES</a><a href="#sec2">IOT</a><a href="#sec3">BIG DATA</a><a href="#sec4">AI + CLOUD</a><a href="#quiz">LEARNING CHECK</a></nav>
+<main id="main">
+<section class="sec intro"><div class="two"><div class="card"><div class="eyebrow">WHAT YOU WILL LEARN</div><h3>By the end of this module, you will be able to:</h3><ul class="checks"><li>Explain what Industry 4.0 is and how it differs from earlier eras</li><li>Give an example of the Internet of Things (IoT)</li><li>Explain why plants collect big data</li><li>Describe how AI and cloud computing are used on the shop floor</li></ul></div>
+<div class="card"><div class="eyebrow">MODULE ROADMAP</div><h3>Here is what you will do</h3><ol class="roadmap"><li><span class="ricon" aria-hidden="true">▶</span><span class="rk">Watch</span><span class="rt">Factories Get Smart</span><span class="rmin">3 min</span></li><li><span class="ricon" aria-hidden="true">📄</span><span class="rk">Read</span><span class="rt">Four Waves and the Tech Map</span><span class="rmin">8 min</span></li><li><span class="ricon" aria-hidden="true">📄</span><span class="rk">Read</span><span class="rt">The Internet of Things</span><span class="rmin">6 min</span></li><li><span class="ricon" aria-hidden="true">📄</span><span class="rk">Read</span><span class="rt">Big Data</span><span class="rmin">6 min</span></li><li><span class="ricon" aria-hidden="true">📄</span><span class="rk">Read</span><span class="rt">AI and the Cloud</span><span class="rmin">8 min</span></li><li><span class="ricon" aria-hidden="true">🖱</span><span class="rk">Activity</span><span class="rt">Tech Match</span><span class="rmin">8 min</span></li><li><span class="ricon" aria-hidden="true">✅</span><span class="rk">Check</span><span class="rt">Learning Check</span><span class="rmin">10 min</span></li></ol></div></div></section>
+<section id="sec1" class="sec"><div class="eyebrow">SECTION 1  ·  WAVES</div><h2>Four waves and the Tech Map</h2>
+<div class="video"><div class="vbadge">▶ WATCH FIRST · ABOUT 3 MINUTES</div><h4>Factories Get Smart</h4>
+<div class="vplaceholder" role="note">Video coming soon. This video will appear here once it is recorded.</div>
+<details><summary>Read the transcript</summary><p>Welcome to Part 7, Digital Manufacturing and Industry 4.0. In this first module, you will see how factories got smarter over time. Then you will meet four core technologies that help connected plants run: the Internet of Things, big data, artificial intelligence, and cloud computing.</p><p>One common way to describe manufacturing history is in four big waves. First came steam and water power. Next came electricity and mass production. Then came computers and automation. Today we are in the fourth wave, called Industry 4.0. Machines, data, and people are connected, so the plant can see what is happening and act faster.</p><p>The Internet of Things, or IoT, means sensors and machines connected to a network. Sensors measure things like temperature, vibration, and how many parts were made. Then they share that data. For example, a sensor on a chip-making tool can flag when its temperature starts to drift.</p><p>All those sensors create big data. That means more data than a person could look through by hand. A food plant might record the temperature and fill weight of every package. Looking at that data helps teams spot trends, find problems early, and improve the process.</p><p>Artificial intelligence, or AI, helps computers find patterns in data. Machine learning is a kind of AI that learns from examples. A camera system might learn what a good part looks like and flag parts that look different. Cloud computing means using shared computers, storage, and software over a network when you need them. A cloud dashboard can let every shift see the same line data.</p><p>These four technologies work together. IoT sensors collect the data. The cloud stores and shares it. Big data tools and AI find what it means. Then people use that information to decide what to do. Industry 4.0 includes other tools too, like robots and 3D printing. This module focuses on these four.</p><p>Now it is your turn. Read through the module, then try the Tech Match activity. Then take the short learning check. You have got this.</p></details></div>
+<div class="body"><p>One common way to describe manufacturing history is in four big waves.<a class="cite" href="#src-1" aria-label="Source 1"><sup>1</sup></a></p>
+<figure class="viz"><svg viewBox="0 0 760 190" class="chart" role="img" aria-labelledby="wvT wvD"><title id="wvT">One common model: four waves of manufacturing</title><desc id="wvD">Four steps in order: 1, steam and water power. 2, electricity and mass production. 3, computers and automation. 4, connected, smart factories, called Industry 4.0.</desc>
+<g font-family="Montserrat,Arial,sans-serif" text-anchor="middle"><line x1="40" y1="60" x2="720" y2="60" stroke="#DDE4EA" stroke-width="6"/><circle cx="95" cy="60" r="30" fill="#F5F8FA" stroke="#123A5C" stroke-width="3"/><text x="95" y="68" font-size="22" font-weight="800" fill="#123A5C">1</text><text x="95" y="122" font-size="15" font-weight="700" fill="#123A5C">Steam and</text><text x="95" y="142" font-size="15" font-weight="700" fill="#123A5C">water power</text><circle cx="285" cy="60" r="30" fill="#F5F8FA" stroke="#123A5C" stroke-width="3"/><text x="285" y="68" font-size="22" font-weight="800" fill="#123A5C">2</text><text x="285" y="122" font-size="15" font-weight="700" fill="#123A5C">Electricity and</text><text x="285" y="142" font-size="15" font-weight="700" fill="#123A5C">mass production</text><circle cx="475" cy="60" r="30" fill="#F5F8FA" stroke="#123A5C" stroke-width="3"/><text x="475" y="68" font-size="22" font-weight="800" fill="#123A5C">3</text><text x="475" y="122" font-size="15" font-weight="700" fill="#123A5C">Computers and</text><text x="475" y="142" font-size="15" font-weight="700" fill="#123A5C">automation</text><circle cx="665" cy="60" r="30" fill="#123A5C" stroke="#123A5C" stroke-width="3"/><text x="665" y="68" font-size="22" font-weight="800" fill="#F5C518">4</text><text x="665" y="122" font-size="15" font-weight="700" fill="#123A5C">Connected, smart</text><text x="665" y="142" font-size="15" font-weight="700" fill="#123A5C">factories</text><text x="665" y="172" font-size="13" font-weight="700" fill="#2A7F7C">Industry 4.0</text></g></svg><figcaption>One common model of manufacturing change.</figcaption></figure>
+<ol class="steps"><li>Steam and water power</li><li>Electricity and mass production</li><li>Computers and automation</li><li>Connected, smart factories (Industry 4.0)<a class="cite" href="#src-1" aria-label="Source 1"><sup>1</sup></a></li></ol>
+<p>In Industry 4.0, machines, data, and people are connected, so the plant can see what is happening and act faster.<a class="cite" href="#src-1" aria-label="Source 1"><sup>1</sup></a><sup>,</sup><a class="cite" href="#src-2" aria-label="Source 2"><sup>2</sup></a></p>
+<figure class="viz"><svg viewBox="0 0 760 200" class="chart" role="img" aria-labelledby="tmT tmD"><title id="tmT">Tech Map: how four core technologies work together</title><desc id="tmD">Four boxes in a row with arrows. IoT collects the data. The cloud stores and shares it. Big data and AI find what it means. People decide and act.</desc>
+<g font-family="Montserrat,Arial,sans-serif" text-anchor="middle"><rect x="10" y="40" width="160" height="120" rx="12" fill="#F5F8FA" stroke="#DDE4EA"/><text x="90" y="90" font-size="16" font-weight="800" fill="#2A7F7C">IoT</text><text x="90" y="118" font-size="14" fill="#123A5C">collects the data</text><path d="M173 100 l22 0 m-8 -8 l8 8 l-8 8" stroke="#5F6672" stroke-width="3" fill="none"/><rect x="200" y="40" width="160" height="120" rx="12" fill="#F5F8FA" stroke="#DDE4EA"/><text x="280" y="90" font-size="16" font-weight="800" fill="#2A7F7C">Cloud</text><text x="280" y="118" font-size="14" fill="#123A5C">stores and shares it</text><path d="M363 100 l22 0 m-8 -8 l8 8 l-8 8" stroke="#5F6672" stroke-width="3" fill="none"/><rect x="390" y="40" width="160" height="120" rx="12" fill="#F5F8FA" stroke="#DDE4EA"/><text x="470" y="90" font-size="16" font-weight="800" fill="#2A7F7C">Big data and AI</text><text x="470" y="118" font-size="14" fill="#123A5C">find what it means</text><path d="M553 100 l22 0 m-8 -8 l8 8 l-8 8" stroke="#5F6672" stroke-width="3" fill="none"/><rect x="580" y="40" width="160" height="120" rx="12" fill="#123A5C" stroke="#DDE4EA"/><text x="660" y="90" font-size="16" font-weight="800" fill="#F5C518">People</text><text x="660" y="118" font-size="14" fill="#FFFFFF">decide and act</text></g></svg><figcaption>Tech Map: four core technologies working together.</figcaption></figure>
+<div class="callout key"><strong>Key idea:</strong> This module focuses on four core technologies: IoT, big data, AI, and cloud computing. Industry 4.0 includes other tools too, like robots and 3D printing.<a class="cite" href="#src-2" aria-label="Source 2"><sup>2</sup></a></div></div></section>
+<section id="sec2" class="sec"><div class="eyebrow">SECTION 2  ·  IOT</div><h2>The Internet of Things</h2>
+<div class="body"><p>The Internet of Things, or IoT, means sensors and machines connected to a network.</p>
+<p>Sensors measure things like temperature, vibration, and part counts. Then they share that data with people and other systems.<a class="cite" href="#src-2" aria-label="Source 2"><sup>2</sup></a></p>
+<figure class="viz"><svg viewBox="0 0 760 220" class="chart" role="img" aria-labelledby="ioT ioD"><title id="ioT">Connected sensors share machine data</title><desc id="ioD">Sensors on a machine send temperature, vibration, and count data over a network to a supervisor screen.</desc>
+<g font-family="Montserrat,Arial,sans-serif"><rect x="20" y="40" width="210" height="150" rx="12" fill="#F5F8FA" stroke="#123A5C" stroke-width="2"/><text x="125" y="70" text-anchor="middle" font-size="15" font-weight="800" fill="#123A5C">Machine</text>
+<text x="40" y="105" font-size="14" fill="#123A5C">● Temperature sensor</text><text x="40" y="135" font-size="14" fill="#123A5C">● Vibration sensor</text><text x="40" y="165" font-size="14" fill="#123A5C">● Part counter</text>
+<path d="M240 115 l120 0 m-10 -10 l10 10 l-10 10" stroke="#5F6672" stroke-width="3" fill="none"/><text x="300" y="100" text-anchor="middle" font-size="13" font-weight="700" fill="#2A7F7C">data</text>
+<rect x="370" y="70" width="150" height="90" rx="45" fill="#123A5C"/><text x="445" y="122" text-anchor="middle" font-size="15" font-weight="800" fill="#F5C518">Network</text>
+<path d="M530 115 l70 0 m-10 -10 l10 10 l-10 10" stroke="#5F6672" stroke-width="3" fill="none"/>
+<rect x="610" y="60" width="130" height="110" rx="10" fill="#F5F8FA" stroke="#123A5C" stroke-width="2"/><text x="675" y="105" text-anchor="middle" font-size="14" font-weight="800" fill="#123A5C">Supervisor</text><text x="675" y="125" text-anchor="middle" font-size="14" font-weight="800" fill="#123A5C">screen</text></g></svg><figcaption>Connected sensors share machine data.</figcaption></figure>
+<div class="callout ex"><strong>Scenario:</strong> At a chip plant in Central Texas, a sensor on a production tool sees its temperature start to drift. It sends an alert so the team can check the tool before bad parts are made.</div></div></section>
+<section id="sec3" class="sec"><div class="eyebrow">SECTION 3  ·  BIG DATA</div><h2>Big data</h2>
+<div class="body"><p>All those sensors create big data: more data than a person could look through by hand.<a class="cite" href="#src-2" aria-label="Source 2"><sup>2</sup></a></p>
+<div class="cards4"><div class="card"><h4>Fill weights</h4><p>and package counts</p></div><div class="card"><h4>Line speeds</h4><p>how fast parts move</p></div><div class="card"><h4>Temperatures</h4><p>ovens and rooms</p></div><div class="card hi"><h4>Defect counts</h4><p>parts that fail checks</p></div></div>
+<p>Why collect it? To spot trends, find problems early, and improve the process.<a class="cite" href="#src-2" aria-label="Source 2"><sup>2</sup></a></p>
+<figure class="viz"><svg viewBox="0 0 680 290" class="chart" role="img" aria-labelledby="fwT fwD"><title id="fwT">Fill weight over one shift (sample data)</title><desc id="fwD">Sample data. Twelve hourly fill weight readings stay between 9.98 and 10.04 ounces, inside the lower limit of 9.95 and the upper limit of 10.05 ounces.</desc>
+<g font-family="Montserrat,Arial,sans-serif"><line x1="60" y1="30" x2="60" y2="230" stroke="#A9B6C2"/><line x1="60" y1="230" x2="640" y2="230" stroke="#A9B6C2"/>
+<line x1="60" y1="80.0" x2="640" y2="80.0" stroke="#B03A2E" stroke-width="2" stroke-dasharray="8 6"/><text x="645" y="84.0" font-size="12" fill="#B03A2E" font-weight="700">Upper 10.05</text>
+<line x1="60" y1="180.0" x2="640" y2="180.0" stroke="#B03A2E" stroke-width="2" stroke-dasharray="8 6"/><text x="645" y="184.0" font-size="12" fill="#B03A2E" font-weight="700">Lower 9.95</text>
+<polyline points="70,110.0 120,120.0 170,100.0 220,140.0 270,130.0 320,110.0 370,90.0 420,120.0 470,150.0 520,130.0 570,100.0 620,110.0" fill="none" stroke="#123A5C" stroke-width="3"/><circle cx="70" cy="110.0" r="4" fill="#123A5C"/><circle cx="120" cy="120.0" r="4" fill="#123A5C"/><circle cx="170" cy="100.0" r="4" fill="#123A5C"/><circle cx="220" cy="140.0" r="4" fill="#123A5C"/><circle cx="270" cy="130.0" r="4" fill="#123A5C"/><circle cx="320" cy="110.0" r="4" fill="#123A5C"/><circle cx="370" cy="90.0" r="4" fill="#123A5C"/><circle cx="420" cy="120.0" r="4" fill="#123A5C"/><circle cx="470" cy="150.0" r="4" fill="#123A5C"/><circle cx="520" cy="130.0" r="4" fill="#123A5C"/><circle cx="570" cy="100.0" r="4" fill="#123A5C"/><circle cx="620" cy="110.0" r="4" fill="#123A5C"/>
+<text x="350" y="262" text-anchor="middle" font-size="13" fill="#5F6672">Hour of the shift (1 to 12)</text><text x="20" y="130" font-size="13" fill="#5F6672" transform="rotate(-90 20 130)" text-anchor="middle">Ounces</text></g></svg><figcaption>Sample data: fill weight stays inside its limits all shift.</figcaption></figure>
+<div class="datatable"><table><caption class="small">Data table for the chart (sample data, ounces)</caption><thead><tr><th scope="col">Hour</th><th scope="col">1</th><th scope="col">2</th><th scope="col">3</th><th scope="col">4</th><th scope="col">5</th><th scope="col">6</th><th scope="col">7</th><th scope="col">8</th><th scope="col">9</th><th scope="col">10</th><th scope="col">11</th><th scope="col">12</th></tr></thead><tbody><tr><th scope="row">Fill weight</th><td>10.02</td><td>10.01</td><td>10.03</td><td>9.99</td><td>10.00</td><td>10.02</td><td>10.04</td><td>10.01</td><td>9.98</td><td>10.00</td><td>10.03</td><td>10.02</td></tr></tbody></table></div>
+<div class="callout ex"><strong>Scenario:</strong> A food processing line in Georgia records the temperature and fill weight of every package.</div></div></section>
+<section id="sec4" class="sec"><div class="eyebrow">SECTION 4  ·  AI + CLOUD</div><h2>AI and the cloud</h2>
+<div class="body"><div class="cards2"><div class="card"><h4>AI and machine learning</h4><p>Artificial intelligence, or AI, helps computers find patterns in data. Machine learning is a kind of AI that learns from examples.<a class="cite" href="#src-2" aria-label="Source 2"><sup>2</sup></a></p></div>
+<div class="card hi"><h4>Cloud computing</h4><p>Using shared computers, storage, and software over a network when you need them.<a class="cite" href="#src-3" aria-label="Source 3"><sup>3</sup></a></p></div></div>
+<div class="callout ex"><strong>Scenario:</strong> At an aerospace composites plant in Western North Carolina, a camera system learns what a good part looks like and flags parts that look different for a person to check. At an EV plant in Georgia, every shift opens the same cloud dashboard to see line data.</div>
+<div class="callout key"><strong>Wrap-up:</strong> IoT collects the data, the cloud stores and shares it, big data tools and AI find what it means, and people decide what to do.</div></div></section>
+<section class="sec activity" id="activity"><div class="eyebrow">PRACTICE  ·  NOT GRADED</div><h2>Activity: Tech Match</h2>
+<p class="lead">Read each example from a plant. Choose the technology it shows: IoT, Big data, AI / machine learning, or Cloud computing.</p>
+
+<p class="small">You get one hint if you miss. Miss again and we will show you the answer and explain why.</p>
+<div class="act-item" data-ans="IoT"><p class="stem"><span class="num">1</span>A vibration sensor on a pump sends readings over the plant network.</p><div class="opts" role="group" aria-label="Choose an answer for item 1"><button type="button" class="opt" data-v="IoT">IoT</button><button type="button" class="opt" data-v="Big data">Big data</button><button type="button" class="opt" data-v="AI / machine learning">AI / machine learning</button><button type="button" class="opt" data-v="Cloud computing">Cloud computing</button></div><p class="fb" aria-live="polite" data-hint="Which technology is about sensors that share data?" data-explanation="This is IoT. A connected sensor collects data and shares it over a network."></p></div>
+<div class="act-item" data-ans="Big data"><p class="stem"><span class="num">2</span>A team looks at a full year of oven temperatures and defect counts to find a pattern.</p><div class="opts" role="group" aria-label="Choose an answer for item 2"><button type="button" class="opt" data-v="IoT">IoT</button><button type="button" class="opt" data-v="Big data">Big data</button><button type="button" class="opt" data-v="AI / machine learning">AI / machine learning</button><button type="button" class="opt" data-v="Cloud computing">Cloud computing</button></div><p class="fb" aria-live="polite" data-hint="Think about the amount of data and why it was collected." data-explanation="This is big data. The team studies a large amount of plant data to find trends and problems."></p></div>
+<div class="act-item" data-ans="AI / machine learning"><p class="stem"><span class="num">3</span>A camera system learns what a good weld looks like and flags welds that look different.</p><div class="opts" role="group" aria-label="Choose an answer for item 3"><button type="button" class="opt" data-v="IoT">IoT</button><button type="button" class="opt" data-v="Big data">Big data</button><button type="button" class="opt" data-v="AI / machine learning">AI / machine learning</button><button type="button" class="opt" data-v="Cloud computing">Cloud computing</button></div><p class="fb" aria-live="polite" data-hint="Which technology learns from examples?" data-explanation="This is AI, using machine learning. The system learned from examples and now flags parts that look different."></p></div>
+<div class="act-item" data-ans="Cloud computing"><p class="stem"><span class="num">4</span>Supervisors on every shift open the same line dashboard from a shared online system.</p><div class="opts" role="group" aria-label="Choose an answer for item 4"><button type="button" class="opt" data-v="IoT">IoT</button><button type="button" class="opt" data-v="Big data">Big data</button><button type="button" class="opt" data-v="AI / machine learning">AI / machine learning</button><button type="button" class="opt" data-v="Cloud computing">Cloud computing</button></div><p class="fb" aria-live="polite" data-hint="Where is the data stored so everyone can reach it?" data-explanation="This is cloud computing. Data is stored and shared over a network so every shift sees the same view."></p></div>
+<div class="act-item" data-ans="IoT"><p class="stem"><span class="num">5</span>A counter on a stamping press sends how many parts were made each hour.</p><div class="opts" role="group" aria-label="Choose an answer for item 5"><button type="button" class="opt" data-v="IoT">IoT</button><button type="button" class="opt" data-v="Big data">Big data</button><button type="button" class="opt" data-v="AI / machine learning">AI / machine learning</button><button type="button" class="opt" data-v="Cloud computing">Cloud computing</button></div><p class="fb" aria-live="polite" data-hint="The counter is a connected sensor." data-explanation="This is IoT. The press counter is a sensor that shares its count over the network."></p></div>
+<div class="act-item" data-ans="AI / machine learning"><p class="stem"><span class="num">6</span>A system studies past production data and learns which machine settings tend to lead to defects.</p><div class="opts" role="group" aria-label="Choose an answer for item 6"><button type="button" class="opt" data-v="IoT">IoT</button><button type="button" class="opt" data-v="Big data">Big data</button><button type="button" class="opt" data-v="AI / machine learning">AI / machine learning</button><button type="button" class="opt" data-v="Cloud computing">Cloud computing</button></div><p class="fb" aria-live="polite" data-hint="The system is learning patterns from past data." data-explanation="This is AI, using machine learning. It learns patterns from past data to point out risky settings."></p></div>
+</section>
+<section class="sec quiz" id="quiz"><div class="eyebrow">LEARNING CHECK</div><h2>Learning Check: 5 questions</h2>
+<p class="lead">Passing score 75%: you need at least 4 out of 5 correct. If you miss a question, you will get a hint and one more try. A question counts as correct if you get it right on either try. If you miss it twice, we will show you the right answer and explain why, and that question counts as incorrect.</p>
+<div class="quiz-card" data-ans="0"><p class="stem"><span class="num">1</span>What is Industry 4.0?</p><div class="opts" role="group" aria-label="Question 1 options"><button type="button" class="opt" data-v="0">A. Connected, smart factories that use data to see what is happening and act faster</button><button type="button" class="opt" data-v="1">B. The first factories that used steam power</button><button type="button" class="opt" data-v="2">C. Making parts only by hand</button><button type="button" class="opt" data-v="3">D. A new safety rule for forklifts</button></div><div class="quiz-feedback" aria-live="polite" data-hint="Think about the newest of the four waves in this model." data-explanation="Industry 4.0 is the fourth wave: connected machines, data, and people working together."></div></div>
+<div class="quiz-card" data-ans="1"><p class="stem"><span class="num">2</span>Which is an example of the Internet of Things (IoT)?</p><div class="opts" role="group" aria-label="Question 2 options"><button type="button" class="opt" data-v="0">A. A paper checklist on a clipboard</button><button type="button" class="opt" data-v="1">B. A sensor on a machine that sends temperature readings over a network</button><button type="button" class="opt" data-v="2">C. A wrench in a toolbox</button><button type="button" class="opt" data-v="3">D. A safety poster</button></div><div class="quiz-feedback" aria-live="polite" data-hint="IoT is about devices that are connected and share data." data-explanation="A connected sensor that shares readings over a network is IoT."></div></div>
+<div class="quiz-card" data-ans="0"><p class="stem"><span class="num">3</span>A food plant records the fill weight of every package. Why collect this much data?</p><div class="opts" role="group" aria-label="Question 3 options"><button type="button" class="opt" data-v="0">A. To spot trends and find problems early</button><button type="button" class="opt" data-v="1">B. Because data is required to run a forklift</button><button type="button" class="opt" data-v="2">C. To make the packages heavier</button><button type="button" class="opt" data-v="3">D. There is no reason</button></div><div class="quiz-feedback" aria-live="polite" data-hint="What can a team learn from a large amount of data?" data-explanation="Big data helps teams spot trends, find problems early, and improve the process."></div></div>
+<div class="quiz-card" data-ans="1"><p class="stem"><span class="num">4</span>A camera system learns what a good part looks like and flags parts that look different. Which technology is this?</p><div class="opts" role="group" aria-label="Question 4 options"><button type="button" class="opt" data-v="0">A. Cloud computing</button><button type="button" class="opt" data-v="1">B. Machine learning, a kind of AI</button><button type="button" class="opt" data-v="2">C. Steam power</button><button type="button" class="opt" data-v="3">D. A paper checklist</button></div><div class="quiz-feedback" aria-live="polite" data-hint="Which technology learns from examples?" data-explanation="This is machine learning, a kind of AI. It learned from examples and flags parts that look different."></div></div>
+<div class="quiz-card" data-ans="1"><p class="stem"><span class="num">5</span>What is cloud computing?</p><div class="opts" role="group" aria-label="Question 5 options"><button type="button" class="opt" data-v="0">A. A weather report for the plant</button><button type="button" class="opt" data-v="1">B. Using shared computers, storage, and software over a network when you need them</button><button type="button" class="opt" data-v="2">C. A type of robot arm</button><button type="button" class="opt" data-v="3">D. Cooling a machine with fans</button></div><div class="quiz-feedback" aria-live="polite" data-hint="Think about where data is stored and shared." data-explanation="Cloud computing means using shared computing resources, like storage and software, over a network when you need them."></div></div>
+<div class="result" id="result" aria-live="polite"></div><button type="button" id="retake" class="btn" hidden>Retake the learning check</button></section>
+<section class="sec wrap" id="wrap"><div class="eyebrow">WRAP-UP</div><div class="body"><p>Nice work. You can now explain Industry 4.0 and name four core technologies that help a smart factory see and act.</p><p>Next in Part 7: the industry modules Foundations of IoT Systems and Industrial Automation (LearnQuest) and Digital Twins (University of Michigan). Then Module 2, Digital Twins.</p></div></section>
+<section class="sec refs"><details open><summary><h2>Key terms</h2></summary><dl class="terms"><dt>Industry 4.0</dt><dd>The fourth big wave of change in manufacturing. Machines, data, and people are connected so the plant can see what is happening and act faster.</dd><dt>Smart Factory</dt><dd>A plant where connected machines and systems share data to help people run production.</dd><dt>Internet of Things (IoT)</dt><dd>Sensors and machines connected to a network so they can share data.</dd><dt>Sensor</dt><dd>A device that measures something, such as temperature, vibration, or a part count.</dd><dt>Big Data</dt><dd>More data than a person could look through by hand, collected to find trends and problems.</dd><dt>Artificial Intelligence (AI)</dt><dd>Computer systems that find patterns in data and help make decisions.</dd><dt>Machine Learning</dt><dd>A kind of AI that learns from examples, such as pictures of good and bad parts.</dd><dt>Cloud Computing</dt><dd>Using shared computers, storage, and software over a network when you need them.</dd></dl></details>
+<details><summary><h2>Sources</h2></summary><p class="small">APA 7th edition. Numbers match the superscripts in this module and the Part 7 section of the course Sources document.</p><ol class="sources"><li id="src-1" value="1">Fox, A. (2019, December 2). Why you know more about Industry 4.0 than you think. Manufacturing Innovation Blog, National Institute of Standards and Technology. <a href="https://www.nist.gov/blogs/manufacturing-innovation-blog/why-you-know-more-about-industry-40-you-think">https://www.nist.gov/blogs/manufacturing-innovation-blog/why-you-know-more-about-industry-40-you-think</a></li><li id="src-2" value="2">National Institute of Standards and Technology. (2025, July 14). Advanced manufacturing technology and Industry 4.0 services. NIST Manufacturing Extension Partnership. <a href="https://www.nist.gov/mep/advanced-manufacturing-technology-and-industry-40-services">https://www.nist.gov/mep/advanced-manufacturing-technology-and-industry-40-services</a></li><li id="src-3" value="3">Mell, P., &amp; Grance, T. (2011). The NIST definition of cloud computing (NIST Special Publication 800-145). National Institute of Standards and Technology. <a href="https://csrc.nist.gov/pubs/sp/800/145/final">https://csrc.nist.gov/pubs/sp/800/145/final</a></li></ol></details></section>
+</main>
+<footer class="foot">Universal Tech Movement  |  Part 7, Module 1: Industry 4.0 Core Technologies  |  Advanced Manufacturing Foundations Course</footer>
+<script>
+(function(){
+  function fbOf(item){return item.querySelector('.quiz-feedback, .fb');}
+  function twoAttempt(item,isRight,onDone){
+    const fb=fbOf(item);const hint=fb.dataset.hint, explanation=fb.dataset.explanation;
+    item._tries=(item._tries||0)+1;
+    if(isRight){fb.className=fb.classList[0]+' ok';fb.innerHTML='<strong>Correct.</strong> '+explanation;finish(item,true);onDone&&onDone(true);return;}
+    if(item._tries === 1){fb.className=fb.classList[0]+' hint';fb.innerHTML='<strong>Not quite. Try again.</strong> Hint: '+hint;return;}
+    fb.className=fb.classList[0]+' reveal';fb.innerHTML='<strong>The correct answer is now highlighted.</strong> '+explanation;finish(item,false);onDone&&onDone(false);
+  }
+  function finish(item,ok){
+    item.querySelectorAll('.opts .opt').forEach(b=>{b.disabled=true;if(b.dataset.v===item.dataset.ans)b.classList.add('right');});
+    item.dataset.done=ok?'right':'wrong';
+    const slot=item.dataset.slot&&document.getElementById(item.dataset.slot);
+    if(slot){slot.classList.add('filled');slot.querySelector('.st').textContent=item.dataset.label||item.dataset.ans;}
+  }
+  function bindChoice(item,onDone){
+    item.querySelectorAll('.opts .opt').forEach(b=>b.addEventListener('click',()=>{
+      if(item.dataset.done)return;
+      item.querySelectorAll('.opt.wrong').forEach(x=>x.classList.remove('wrong'));
+      const right=b.dataset.v===item.dataset.ans;
+      if(!right)b.classList.add('wrong');
+      twoAttempt(item,right,onDone);
+    }));
+  }
+  document.querySelectorAll('.activity .act-item').forEach(item=>bindChoice(item));
+  document.querySelectorAll('.flipbtn').forEach(b=>b.addEventListener('click',()=>{
+    const a=document.getElementById(b.getAttribute('aria-controls'));const open=a.hidden;a.hidden=!open;
+    b.setAttribute('aria-expanded',String(open));b.textContent=open?'Hide what to do':'Show what to do';}));
+  const qs=[...document.querySelectorAll('.quiz-card')];let answered=0,score=0;
+  const res=document.getElementById('result'),retake=document.getElementById('retake');
+  qs.forEach(item=>bindChoice(item,ok=>{answered++;if(ok)score++;if(answered===qs.length){
+    const pct=Math.round(score/qs.length*100),pass=pct >= 75;
+    res.innerHTML=(pass?'You passed: ':'You scored ')+score+' of '+qs.length+'. '+(pass?'Nice work. You can move on.':'You need at least 4 of 5 correct to pass. Review the sections, then try again.');
+    res.style.color=pass?'#2D7D46':'#B03A2E';if(!pass)retake.hidden=false;}}));
+  retake&&retake.addEventListener('click',()=>{answered=0;score=0;res.textContent='';retake.hidden=true;
+    qs.forEach(it=>{delete it.dataset.done;it._tries=0;it.querySelectorAll('.opt').forEach(b=>{b.disabled=false;b.classList.remove('right','wrong');});const f=fbOf(it);f.className='quiz-feedback';f.textContent='';});
+    document.getElementById('quiz').scrollIntoView();});
+})();
+</script></body></html>

@@ -1,0 +1,249 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Part 9 | Module 4: Advanced Topics Preview</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Montserrat:ital,wght@0,400;0,600;0,700;0,800;1,400&display=swap" rel="stylesheet">
+<style>:root{--navy:#123A5C;--deep:#0B2C47;--teal:#7FCDCB;--tealtext:#2A7F7C;--yellow:#F5C518;--grey:#5F6672;--card:#F5F8FA;--strip:#E8ECEF;--border:#DDE4EA;--muted:#A9B6C2;--green:#2D7D46;--red:#B03A2E;--amber:#8A6500}
+*{box-sizing:border-box}
+body{margin:0;font-family:'Montserrat',Arial,sans-serif;color:var(--navy);background:#fff;line-height:1.6;font-size:16px}
+a{color:var(--navy)}
+.skip{position:absolute;left:-999px}.skip:focus{left:12px;top:12px;background:var(--yellow);padding:8px 12px;z-index:10}
+.top{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;padding:14px 32px;border-bottom:1px solid var(--border)}
+.brand{display:flex;align-items:center;gap:10px;font-weight:800;font-size:12px;letter-spacing:.08em}
+.course{font-size:11px;font-weight:700;letter-spacing:.08em;color:var(--grey)}
+.progress{display:flex;align-items:center;gap:14px;padding:10px 32px;background:var(--card);border-bottom:1px solid var(--border);flex-wrap:wrap}
+.plabel{font-size:11px;font-weight:800;letter-spacing:.12em}
+.track{flex:1;min-width:140px;height:10px;background:var(--border);border-radius:5px;overflow:hidden}
+.fill{height:100%;background:var(--yellow)}
+.ptext{font-size:13px;font-weight:700}
+.hero{background:var(--deep);color:#fff;display:flex;justify-content:space-between;align-items:center;padding:48px 32px;gap:24px}
+.heroin{max-width:720px}
+.eyebrow{font-size:12px;font-weight:800;letter-spacing:.16em;color:var(--tealtext);margin-bottom:6px}
+.eyebrow.light{color:var(--teal)}
+.pill{display:inline-block;background:var(--yellow);color:var(--deep);font-weight:800;font-size:12px;letter-spacing:.08em;border-radius:20px;padding:5px 16px;margin:6px 0 10px}
+h1{font-size:44px;line-height:1.15;margin:8px 0;color:#fff}
+.sub{font-size:18px;color:#fff;margin:0 0 18px}
+.meta{list-style:none;padding:0;margin:0;display:flex;flex-wrap:wrap;gap:10px}
+.meta li{border:1px solid #27435C;border-radius:20px;padding:5px 14px;font-size:13px;color:#DDE4EA}
+.chev{width:220px;flex-shrink:0}
+.tracker{position:sticky;top:0;z-index:5;display:flex;gap:6px;padding:10px 32px;background:#fff;border-bottom:1px solid var(--border);overflow-x:auto}
+.tracker a{font-size:11px;font-weight:700;letter-spacing:.1em;text-decoration:none;color:var(--grey);padding:6px 10px;border-bottom:4px solid var(--border);white-space:nowrap}
+.tracker a:hover,.tracker a:focus{color:var(--navy);border-bottom-color:var(--yellow)}
+main{max-width:1040px;margin:0 auto;padding:12px 24px 40px}
+.sec{padding:34px 0;border-bottom:1px solid var(--border)}
+h2{font-size:28px;line-height:1.25;margin:0 0 16px}
+h3{font-size:18px;margin:0 0 10px}
+h4{font-size:16px;margin:0 0 6px}
+.body p{max-width:760px}
+.q{margin-bottom:2px}
+.card{background:var(--card);border:1px solid var(--border);border-radius:10px;padding:20px 22px}
+.card.hi{background:var(--navy);color:#fff;border-color:var(--navy)}
+.card.hi h4{color:var(--yellow)}
+.cq{font-weight:600}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:20px}
+.three,.cards3{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin:18px 0}
+.checks{padding-left:0;list-style:none}.checks li{padding-left:28px;position:relative;margin:6px 0}.checks li:before{content:"✓";position:absolute;left:4px;color:var(--green);font-weight:800}
+.roadmap{list-style:none;padding:0;margin:0}.roadmap li{display:grid;grid-template-columns:26px 74px 1fr auto;gap:8px;align-items:center;padding:7px 0;border-bottom:1px solid var(--border);font-size:14px}
+.rk{font-weight:800;font-size:11px;letter-spacing:.08em;color:var(--tealtext)}.rmin{color:var(--grey);font-size:13px}
+.callout{border-radius:10px;padding:14px 18px;margin:16px 0;max-width:800px}
+.callout.key{background:var(--strip)}.callout.warn{background:#FFF6D6}.callout.ex{background:var(--card);border:1px solid var(--border)}
+ol.steps{padding-left:22px}ol.steps li{margin:8px 0}
+.flow{list-style:none;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:12px;margin:20px 0}
+.flow li{background:var(--card);border:1px solid var(--border);border-radius:10px;padding:14px;display:flex;flex-direction:column;gap:4px}
+.flow small{color:var(--grey)}
+.num{display:inline-flex;align-items:center;justify-content:center;width:30px;height:30px;border-radius:50%;background:var(--navy);color:var(--yellow);font-weight:800;font-size:14px;margin-right:10px;flex-shrink:0}
+.viz{margin:20px 0}.viz figcaption{font-size:13px;color:var(--grey);margin-top:6px}
+.chart{width:100%;height:auto;background:#fff;border:1px solid var(--border);border-radius:10px}
+.chart .ax{font-size:11px;fill:var(--grey);font-family:inherit}.chart .lim{font-size:11px;font-weight:700;font-family:inherit}
+svg .lab{font-size:13px;font-weight:700;fill:var(--navy);font-family:inherit}svg .ax{font-size:11px;fill:var(--grey);font-family:inherit}svg .lim{font-size:12px;font-weight:800;font-family:inherit}
+.datatable{font-size:13px;margin-top:6px}.datatable table{border-collapse:collapse;margin-top:6px;overflow-x:auto;display:block}.datatable th,.datatable td{border:1px solid var(--border);padding:4px 7px;text-align:center}
+.chart circle[data-hl="1"].show{fill:var(--red);r:7}
+.chip{display:inline-block;border-radius:16px;padding:4px 14px;font-size:12px;font-weight:800;letter-spacing:.06em;margin-bottom:10px;color:#fff}
+.z-acc{background:var(--green)}.z-rew{background:var(--yellow);color:var(--deep)}.z-rej{background:var(--red)}
+.note{background:var(--strip);border-radius:10px;padding:12px 16px}
+.ncr{border:2px solid var(--navy);border-radius:10px;padding:14px 18px;max-width:520px}.ncrhead{font-weight:800;font-size:13px;letter-spacing:.06em;margin-bottom:8px}
+.ncrrow{display:flex;gap:10px;align-items:flex-end;margin:8px 0;font-size:14px}.ncrrow span:first-child{width:130px}.ncrrow .line{flex:1;border-bottom:1px solid var(--muted);height:18px}
+.video{background:var(--card);border:1px solid var(--border);border-radius:10px;padding:18px 20px;margin-bottom:18px}
+.vbadge{font-size:11px;font-weight:800;letter-spacing:.1em;color:var(--tealtext)}
+.vplaceholder{background:var(--deep);color:#fff;border-radius:8px;padding:28px 20px;margin:10px 0;font-size:14px}
+details summary{cursor:pointer;font-weight:700}
+details summary h2{display:inline;font-size:22px}
+.lead{font-size:17px}.small{font-size:13px;color:var(--grey)}
+.act-item,.q-item{background:var(--card);border:1px solid var(--border);border-radius:10px;padding:18px 20px;margin:16px 0}
+.stem{display:flex;align-items:flex-start;font-weight:600;margin:0 0 12px}
+.opts{display:flex;flex-wrap:wrap;gap:10px}.q-item .opts{flex-direction:column}
+.opt,.btn,.chk-lim{font:inherit;font-size:15px;text-align:left;background:#fff;color:var(--navy);border:2px solid var(--border);border-radius:8px;padding:10px 14px;cursor:pointer}
+.opt:hover,.opt:focus,.btn:focus,.chk-lim:focus{border-color:var(--navy);outline:3px solid var(--yellow);outline-offset:1px}
+.opt.right{border-color:var(--green);background:#E3F2E7}.opt.wrong{border-color:var(--red);background:#F9E3E0}
+.opt:disabled{cursor:default}
+.btn,.chk-lim{background:var(--navy);color:#fff;border-color:var(--navy);font-weight:700}
+.fb{margin:10px 0 0;font-size:15px}.fb.hint{color:var(--amber)}.fb.ok{color:var(--green)}.fb.reveal{color:var(--red)}
+.limits{display:flex;flex-wrap:wrap;gap:14px;align-items:flex-end;margin-bottom:6px}.limits label{display:flex;flex-direction:column;font-size:13px;font-weight:700}
+.limits input{font:inherit;padding:8px;border:2px solid var(--border);border-radius:8px;width:150px;margin-top:4px}
+.result{margin-top:20px;font-size:18px;font-weight:700}
+.complete{background:var(--deep);color:#fff;border-radius:14px;padding:34px 32px;margin:34px 0}.complete h2{color:#fff}.upnext{color:var(--yellow);font-weight:800;font-size:18px}
+.terms dt{font-weight:800;margin-top:12px}.terms dd{margin:2px 0 0}
+.sources li{margin:8px 0;font-size:14px;word-break:break-word}
+sup a{text-decoration:none;font-weight:700;color:var(--tealtext)}
+.foot{border-top:1px solid var(--border);padding:16px 32px;font-size:12px;color:var(--grey)}
+@media(max-width:760px){.two,.three,.cards3{grid-template-columns:1fr}.hero{flex-direction:column;align-items:flex-start;padding:32px 16px}h1{font-size:32px}.chev{width:140px}.top,.progress,.tracker{padding-left:16px;padding-right:16px}main{padding:8px 16px 32px}.roadmap li{grid-template-columns:26px 1fr auto}.rk{display:none}}
+@media print{.tracker,.skip{display:none}}
+[hidden]{display:none!important}
+
+.cards4{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin:18px 0}.cards2{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin:18px 0}
+.cards4 .card,.cards3 .card,.cards2 .card{margin:0}
+.tablewrap{overflow-x:auto;margin:16px 0}
+table.cmp{border-collapse:collapse;width:100%;font-size:14px;min-width:520px}
+table.cmp th,table.cmp td{border:1px solid var(--border);padding:9px 11px;text-align:left;vertical-align:top}
+table.cmp thead th{background:var(--navy);color:#fff;font-weight:700}
+table.cmp tbody th{background:var(--card);color:var(--navy);font-weight:700;white-space:nowrap}
+table.cmp tbody tr:nth-child(even) td{background:#FAFBFC}
+@media(max-width:900px){.cards4{grid-template-columns:1fr 1fr}}
+@media(max-width:560px){.cards4,.cards2{grid-template-columns:1fr}}
+
+.quiz-card{background:var(--card);border:1px solid var(--border);border-radius:10px;padding:18px 20px;margin:16px 0}
+.quiz-card .opts{flex-direction:column}
+.quiz-feedback{margin:10px 0 0;font-size:15px}.quiz-feedback.hint{color:var(--amber)}.quiz-feedback.ok{color:var(--green)}.quiz-feedback.reveal{color:var(--red)}
+a.cite{text-decoration:none;font-weight:700;color:var(--tealtext)}
+table.code code{font-family:Consolas,'Courier New',monospace;font-size:15px}
+table.cmp caption{caption-side:top;text-align:left;margin-bottom:6px;font-weight:700}
+.tour{display:flex;flex-wrap:wrap;gap:10px;margin:14px 0}
+.tourpanel{background:var(--strip);border-radius:10px;padding:12px 16px;min-height:52px;max-width:800px}
+.tour .opt[aria-pressed="true"]{border-color:var(--navy);background:#FFF6D6}
+.timeline{list-style:none;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin:14px 0}
+.timeline li{border:2px dashed var(--border);border-radius:10px;padding:10px;min-height:64px;font-size:14px}
+.timeline li.filled{border-style:solid;border-color:var(--green);background:#E3F2E7}
+.timeline .tn{font-weight:800;color:var(--tealtext);font-size:12px;letter-spacing:.08em;display:block}
+.datatable caption{text-align:left}
+.card.hi .small{color:#DDE4EA}.card.hi a.cite{color:#7FCDCB}.card.hi .cq{color:#fff}
+.act-item .stem{white-space:pre-line}.mathbox{font-size:17px;font-weight:600}
+.flipbtn{margin-top:8px}.flipans{margin-top:8px;font-weight:600}
+
+.pmap{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin:14px 0}.pcol{background:var(--card);border:1px solid var(--border);border-radius:10px;padding:12px;display:flex;flex-direction:column;gap:8px}
+.pcol h4{margin:0 0 4px;color:var(--tealtext);letter-spacing:.08em;text-transform:uppercase;font-size:13px}.pmap .role[aria-pressed="true"]{border-color:var(--navy);background:#FFF6D6}
+.rlabel{display:block;padding:10px 14px;border:1px dashed var(--border);border-radius:8px;color:var(--grey,#5F6672);font-size:15px}
+.skillcheck{list-style:none;padding-left:0}.skillcheck li{margin:6px 0}.skillcheck input{width:auto;margin-right:8px}
+.planner{background:var(--card);border:1px solid var(--border);border-radius:12px;padding:18px 20px;margin:22px 0}
+.pgrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.pf{display:flex;flex-direction:column}.plab{font-size:14px;letter-spacing:0;font-weight:700;margin-bottom:4px}
+.pf input,.pf textarea{width:100%;box-sizing:border-box;font:inherit;padding:8px;border:2px solid var(--border);border-radius:8px}
+.pbtns{display:flex;flex-wrap:wrap;gap:10px;margin-top:14px}.nextstep{color:var(--yellow);font-weight:800;font-size:18px}
+.finishnote{background:var(--strip);border-radius:10px;padding:14px 18px;font-weight:700}
+@media (max-width:700px){.pmap,.pgrid{grid-template-columns:1fr}}
+@media print{.planner{border:none}.pbtns{display:none}}
+</style></head><body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="top"><div class="brand"><svg width="22" height="17" viewBox="0 0 22 17" aria-hidden="true"><path d="M0 0h11l11 8.5L11 17H0l11-8.5z" fill="#7FCDCB"/></svg><span>UNIVERSAL TECH MOVEMENT</span></div>
+<div class="course">Advanced Manufacturing Foundations Course  |  PART 9  |  MODULE 4 OF 4</div></header>
+<div class="hero"><div class="heroin"><div class="eyebrow light">PART 9  |  MANUFACTURING CAREERS &amp; SKILLS READINESS</div><span class="pill">MODULE 4 OF 4</span>
+<h1>Advanced Topics Preview</h1><p class="sub">Three topics you can explore next</p>
+<ul class="meta"><li>⏱ About 1 hour</li><li>✅ Passing score: 75%</li><li>🎯 5-question learning check</li><li>No prior experience needed</li></ul></div>
+<svg class="chev" viewBox="0 0 220 120" aria-hidden="true"><path d="M0 0h60l50 60-50 60H0l50-60z" fill="#fff"/><path d="M90 0h60l50 60-50 60H90l50-60z" fill="#7FCDCB"/></svg></div>
+<nav class="tracker" aria-label="Module sections"><a href="#sec1">DATA</a><a href="#sec2">LEAN</a><a href="#sec3">ADDITIVE</a><a href="#sec4">WHAT'S NEXT</a><a href="#quiz">LEARNING CHECK</a></nav>
+<main id="main">
+<section class="sec intro"><div class="two"><div class="card"><div class="eyebrow">WHAT YOU WILL LEARN</div><h3>By the end of this module, you will be able to:</h3><ul class="checks"><li>Explain how this course fits the Advanced Manufacturing Pathway</li><li>Describe data-driven process analysis</li><li>Describe lean production and continuous improvement</li><li>Describe additive manufacturing</li></ul></div>
+<div class="card"><div class="eyebrow">MODULE ROADMAP</div><h3>Here is what you will do</h3><ol class="roadmap"><li><span class="ricon" aria-hidden="true">▶</span><span class="rk">Watch</span><span class="rt">What Comes Next</span><span class="rmin">3 min</span></li><li><span class="ricon" aria-hidden="true">📄</span><span class="rk">Read</span><span class="rt">Data-Driven Process Analysis</span><span class="rmin">8 min</span></li><li><span class="ricon" aria-hidden="true">📄</span><span class="rk">Read</span><span class="rt">Lean and Continuous Improvement</span><span class="rmin">8 min</span></li><li><span class="ricon" aria-hidden="true">📄</span><span class="rk">Read</span><span class="rt">Additive Manufacturing</span><span class="rmin">8 min</span></li><li><span class="ricon" aria-hidden="true">📄</span><span class="rk">Read</span><span class="rt">What&#x27;s Next</span><span class="rmin">5 min</span></li><li><span class="ricon" aria-hidden="true">🖱</span><span class="rk">Activity</span><span class="rt">Preview the Path</span><span class="rmin">10 min</span></li><li><span class="ricon" aria-hidden="true">✅</span><span class="rk">Check</span><span class="rt">Learning Check</span><span class="rmin">10 min</span></li></ol></div></div></section>
+<section id="sec1" class="sec"><div class="eyebrow">SECTION 1  ·  DATA</div><h2>Data-driven process analysis</h2>
+<div class="video"><div class="vbadge">▶ WATCH FIRST · ABOUT 3 MINUTES</div><h4>What Comes Next</h4>
+<div class="vplaceholder" role="note">Video coming soon. This video will appear here once it is recorded.</div>
+<details><summary>Read the transcript</summary><p>Welcome to Module 4, the last module in the Advanced Manufacturing Foundations Course. This course is a starting point. In this module, you will preview three advanced topics you can explore next.</p><p>Data-driven process analysis means using process data to find problems, improve performance, and predict issues. For example, a chip plant may study process data to find out why yield dropped. You started this in Part 8 when you calculated yield.</p><p>Lean production aims to cut waste and improve flow. Teams use tools like value stream mapping to see every step, 5S to organize the workplace, and kanban to signal when to make more. Continuous improvement means making small changes again and again.</p><p>Additive manufacturing, sometimes called 3D printing, builds parts layer by layer from a digital design. It can use less material than cutting a part from a solid block. Aerospace and medical companies use it for complex parts.</p><p>This course is the foundation of the Advanced Manufacturing Pathway. Universal Tech Movement plans future Specialization Courses where you can go deeper. Think about which topic interests you most, and make it part of your next step.</p><p>Look how far you have come, from safety and blueprints to robots, data, and your career plan. Your next step is the Post-Assessment and Certificate section in your LMS, where you can earn your Certificate of Completion from Universal Tech Movement.</p><p>Now it is your turn. Read through the module, then try the Preview the Path activity. Then take the last learning check of the course.</p></details></div>
+<div class="body"><p>Data-driven process analysis means using process data to find problems, improve performance, and predict issues.<a class="cite" href="#src-11" aria-label="Source 11"><sup>11</sup></a></p>
+<figure class="viz"><svg viewBox="0 0 640 300" class="chart" role="img" aria-labelledby="lpT lpD"><title id="lpT">The data loop</title><desc id="lpD">A loop with four steps: Collect process data, Find problems and trends, Improve the process, and Predict issues before they grow. Then the loop starts again.</desc>
+<g font-family="Montserrat,Arial,sans-serif"><circle cx="320" cy="150" r="95" fill="none" stroke="#DDE4EA" stroke-width="10"/>
+<path d="M395 92 l14 4 l-3 -15 Z" fill="#2A7F7C"/><path d="M380 222 l14 -4 l-12 -10 Z" fill="#2A7F7C"/><path d="M245 208 l-14 -4 l3 15 Z" fill="#2A7F7C"/><path d="M260 78 l-14 4 l12 10 Z" fill="#2A7F7C"/>
+<rect x="245" y="20" width="150" height="50" rx="10" fill="#123A5C"/><text x="320" y="51" text-anchor="middle" font-size="17" font-weight="800" fill="#F5C518">1. Collect</text>
+<rect x="440" y="125" width="170" height="50" rx="10" fill="#F5F8FA" stroke="#123A5C" stroke-width="2"/><text x="525" y="156" text-anchor="middle" font-size="17" font-weight="800" fill="#123A5C">2. Find</text>
+<rect x="245" y="230" width="150" height="50" rx="10" fill="#F5F8FA" stroke="#123A5C" stroke-width="2"/><text x="320" y="261" text-anchor="middle" font-size="17" font-weight="800" fill="#123A5C">3. Improve</text>
+<rect x="30" y="125" width="170" height="50" rx="10" fill="#F5F8FA" stroke="#123A5C" stroke-width="2"/><text x="115" y="156" text-anchor="middle" font-size="17" font-weight="800" fill="#123A5C">4. Predict</text>
+<text x="320" y="146" text-anchor="middle" font-size="14" font-weight="700" fill="#2A7F7C">Process data</text><text x="320" y="166" text-anchor="middle" font-size="12" fill="#5F6672">turns into action</text></g></svg><figcaption>The data loop: collect, find, improve, predict.</figcaption></figure>
+<p>You started this in Part 8 when you calculated yield.</p>
+<div class="callout ex"><strong>Scenario:</strong> A Central Texas chip plant studies process data to find out why yield dropped.</div></div></section>
+<section id="sec2" class="sec"><div class="eyebrow">SECTION 2  ·  LEAN</div><h2>Lean and continuous improvement</h2>
+<div class="body"><p>Lean production aims to cut waste and improve flow. Common tools you may see:<a class="cite" href="#src-12" aria-label="Source 12"><sup>12</sup></a></p>
+<div class="cards3"><div class="card"><h4>Value stream mapping</h4><p>See every step of a process.</p></div><div class="card hi"><h4>5S</h4><p>Organize the workplace.</p></div><div class="card"><h4>Kanban</h4><p>Signal when to make more.</p></div></div>
+<p>Continuous improvement means making small changes again and again.</p>
+<div class="callout ex"><strong>Scenario:</strong> A Georgia EV assembly line uses 5S to keep every workstation organized.</div></div></section>
+<section id="sec3" class="sec"><div class="eyebrow">SECTION 3  ·  ADDITIVE</div><h2>Additive manufacturing</h2>
+<div class="body"><p>Additive manufacturing, sometimes called 3D printing, builds parts layer by layer from a digital design. It can use less material than cutting a part from a solid block. Aerospace and medical companies use it for complex parts.<a class="cite" href="#src-13" aria-label="Source 13"><sup>13</sup></a></p>
+<figure class="viz"><svg viewBox="0 0 700 270" class="chart" role="img" aria-labelledby="saT saD"><title id="saT">Subtractive vs. additive</title><desc id="saD">Left: subtractive manufacturing starts with a solid block and cuts material away, leaving chips behind. Right: additive manufacturing builds a part from thin layers stacked one at a time from a digital design.</desc>
+<g font-family="Montserrat,Arial,sans-serif"><text x="170" y="30" text-anchor="middle" font-size="16" font-weight="800" fill="#123A5C">Subtractive: cut away</text>
+<rect x="70" y="50" width="200" height="140" fill="#DDE4EA" stroke="#123A5C" stroke-width="2"/><path d="M110 190 L110 110 Q170 70 230 110 L230 190 Z" fill="#123A5C"/>
+<text x="170" y="165" text-anchor="middle" font-size="13" font-weight="700" fill="#FFFFFF">Part</text><text x="170" y="80" text-anchor="middle" font-size="12" fill="#123A5C">Removed material</text>
+<g fill="#5F6672"><circle cx="90" cy="215" r="5"/><circle cx="110" cy="222" r="4"/><circle cx="135" cy="214" r="5"/><circle cx="205" cy="220" r="4"/><circle cx="230" cy="214" r="5"/><circle cx="250" cy="222" r="4"/></g>
+<text x="170" y="250" text-anchor="middle" font-size="13" fill="#5F6672">Chips left over</text>
+<line x1="350" y1="30" x2="350" y2="250" stroke="#DDE4EA" stroke-width="2"/>
+<text x="530" y="30" text-anchor="middle" font-size="16" font-weight="800" fill="#123A5C">Additive: layer by layer</text><rect x="440" y="180" width="180" height="18" rx="3" fill="#123A5C"/><rect x="446" y="158" width="168" height="18" rx="3" fill="#2A7F7C"/><rect x="452" y="136" width="156" height="18" rx="3" fill="#123A5C"/><rect x="458" y="114" width="144" height="18" rx="3" fill="#2A7F7C"/><rect x="464" y="92" width="132" height="18" rx="3" fill="#123A5C"/><rect x="470" y="70" width="120" height="18" rx="3" fill="#2A7F7C"/>
+<text x="530" y="225" text-anchor="middle" font-size="13" fill="#5F6672">Thin layers stack up from a</text><text x="530" y="243" text-anchor="middle" font-size="13" fill="#5F6672">digital design</text></g></svg><figcaption>Subtractive (cut away) vs. additive (layer by layer).</figcaption></figure>
+<div class="callout ex"><strong>Scenario:</strong> A Western North Carolina aerospace shop prints a lightweight bracket.</div></div></section>
+<section id="sec4" class="sec"><div class="eyebrow">SECTION 4  ·  WHAT'S NEXT</div><h2>What&#x27;s next</h2>
+<div class="body"><p>This course is the foundation of the Advanced Manufacturing Pathway. Universal Tech Movement plans future Specialization Courses where you can go deeper.</p>
+<figure class="viz"><svg viewBox="0 0 700 260" class="chart" role="img" aria-labelledby="wnT wnD"><title id="wnT">What's Next roadmap</title><desc id="wnD">The Advanced Manufacturing Foundations Course on the left has arrows to three possible future topics: data-driven process analysis, lean production, and additive manufacturing. All three lead to Your next step.</desc>
+<g font-family="Montserrat,Arial,sans-serif"><rect x="10" y="85" width="160" height="90" rx="12" fill="#0B2C47"/><text x="90" y="120" text-anchor="middle" font-size="14" font-weight="800" fill="#F5C518">Foundations</text><text x="90" y="140" text-anchor="middle" font-size="14" font-weight="800" fill="#F5C518">Course</text><text x="90" y="160" text-anchor="middle" font-size="11" fill="#FFFFFF">you are here</text>
+<text x="350" y="18" text-anchor="middle" font-size="12" font-weight="700" fill="#2A7F7C">POSSIBLE FUTURE TOPICS</text><line x1="170" y1="130" x2="245" y2="52" stroke="#2A7F7C" stroke-width="3"/><rect x="245" y="30" width="210" height="44" rx="10" fill="#F5F8FA" stroke="#123A5C" stroke-width="2"/><text x="350" y="58" text-anchor="middle" font-size="14" font-weight="700" fill="#123A5C">Data-driven process analysis</text><line x1="455" y1="52" x2="530" y2="130" stroke="#2A7F7C" stroke-width="3"/><line x1="170" y1="130" x2="245" y2="130" stroke="#2A7F7C" stroke-width="3"/><rect x="245" y="108" width="210" height="44" rx="10" fill="#F5F8FA" stroke="#123A5C" stroke-width="2"/><text x="350" y="136" text-anchor="middle" font-size="14" font-weight="700" fill="#123A5C">Lean production</text><line x1="455" y1="130" x2="530" y2="130" stroke="#2A7F7C" stroke-width="3"/><line x1="170" y1="130" x2="245" y2="208" stroke="#2A7F7C" stroke-width="3"/><rect x="245" y="186" width="210" height="44" rx="10" fill="#F5F8FA" stroke="#123A5C" stroke-width="2"/><text x="350" y="214" text-anchor="middle" font-size="14" font-weight="700" fill="#123A5C">Additive manufacturing</text><line x1="455" y1="208" x2="530" y2="130" stroke="#2A7F7C" stroke-width="3"/>
+<rect x="530" y="95" width="160" height="70" rx="12" fill="#F5C518"/><text x="610" y="136" text-anchor="middle" font-size="16" font-weight="800" fill="#0B2C47">Your next step</text></g></svg><figcaption>Possible future topics on the Advanced Manufacturing Pathway.</figcaption></figure>
+<div class="callout key"><strong>Your turn:</strong> Think about which topic interests you most, and add it to your My Next Step plan from Module 1.</div></div></section>
+<section class="sec activity" id="activity"><div class="eyebrow">PRACTICE  ·  NOT GRADED</div><h2>Activity: Preview the Path</h2>
+<p class="lead">Read each job task. Choose the advanced topic it belongs to: Data-driven process analysis, Lean production, or Additive manufacturing.</p>
+
+<p class="small">You get one hint if you miss. Miss again and we will show you the answer and explain why.</p>
+<div class="act-item" data-ans="Data-driven process analysis"><p class="stem"><span class="num">1</span>A team studies process data to find out why chip yield dropped last week.</p><div class="opts" role="group" aria-label="Choose an answer for item 1"><button type="button" class="opt" data-v="Data-driven process analysis">Data-driven process analysis</button><button type="button" class="opt" data-v="Lean production">Lean production</button><button type="button" class="opt" data-v="Additive manufacturing">Additive manufacturing</button></div><p class="fb" aria-live="polite" data-hint="The team is using data to find a problem." data-explanation="This is data-driven process analysis: using process data to find and fix a problem."></p></div>
+<div class="act-item" data-ans="Lean production"><p class="stem"><span class="num">2</span>A team uses 5S to sort and organize a workstation.</p><div class="opts" role="group" aria-label="Choose an answer for item 2"><button type="button" class="opt" data-v="Data-driven process analysis">Data-driven process analysis</button><button type="button" class="opt" data-v="Lean production">Lean production</button><button type="button" class="opt" data-v="Additive manufacturing">Additive manufacturing</button></div><p class="fb" aria-live="polite" data-hint="5S is a tool for cutting waste." data-explanation="5S is a lean tool for organizing the workplace."></p></div>
+<div class="act-item" data-ans="Additive manufacturing"><p class="stem"><span class="num">3</span>A shop builds a lightweight bracket layer by layer from a digital design.</p><div class="opts" role="group" aria-label="Choose an answer for item 3"><button type="button" class="opt" data-v="Data-driven process analysis">Data-driven process analysis</button><button type="button" class="opt" data-v="Lean production">Lean production</button><button type="button" class="opt" data-v="Additive manufacturing">Additive manufacturing</button></div><p class="fb" aria-live="polite" data-hint="Layer by layer is the clue." data-explanation="This is additive manufacturing: building a part layer by layer from a digital design."></p></div>
+<div class="act-item" data-ans="Lean production"><p class="stem"><span class="num">4</span>A team maps every step of a process to find where time is wasted.</p><div class="opts" role="group" aria-label="Choose an answer for item 4"><button type="button" class="opt" data-v="Data-driven process analysis">Data-driven process analysis</button><button type="button" class="opt" data-v="Lean production">Lean production</button><button type="button" class="opt" data-v="Additive manufacturing">Additive manufacturing</button></div><p class="fb" aria-live="polite" data-hint="Mapping every step is a lean tool." data-explanation="This is value stream mapping, a lean tool for finding waste."></p></div>
+<div class="act-item" data-ans="Data-driven process analysis"><p class="stem"><span class="num">5</span>Engineers use sensor data to predict when a problem may happen.</p><div class="opts" role="group" aria-label="Choose an answer for item 5"><button type="button" class="opt" data-v="Data-driven process analysis">Data-driven process analysis</button><button type="button" class="opt" data-v="Lean production">Lean production</button><button type="button" class="opt" data-v="Additive manufacturing">Additive manufacturing</button></div><p class="fb" aria-live="polite" data-hint="Predicting from data is the clue." data-explanation="This is data-driven process analysis: using data to predict issues."></p></div>
+<div class="act-item" data-ans="Additive manufacturing"><p class="stem"><span class="num">6</span>Scenario: A Western North Carolina aerospace shop wants a complex, lightweight part with less material waste.</p><div class="opts" role="group" aria-label="Choose an answer for item 6"><button type="button" class="opt" data-v="Data-driven process analysis">Data-driven process analysis</button><button type="button" class="opt" data-v="Lean production">Lean production</button><button type="button" class="opt" data-v="Additive manufacturing">Additive manufacturing</button></div><p class="fb" aria-live="polite" data-hint="Which topic can use less material for complex parts?" data-explanation="Additive manufacturing can make complex parts and can use less material."></p></div>
+
+</section>
+<section class="sec quiz" id="quiz"><div class="eyebrow">LEARNING CHECK</div><h2>Learning Check: 5 questions</h2>
+<p class="lead">Passing score 75%: you need at least 4 out of 5 correct. If you miss a question, you will get a hint and one more try. A question counts as correct if you get it right on either try. If you miss it twice, we will show you the right answer and explain why, and that question counts as incorrect.</p>
+<div class="quiz-card" data-ans="0"><p class="stem"><span class="num">1</span>How does the Advanced Manufacturing Foundations Course fit into the Advanced Manufacturing Pathway?</p><div class="opts" role="group" aria-label="Question 1 options"><button type="button" class="opt" data-v="0">A. It is the starting point of the Pathway</button><button type="button" class="opt" data-v="1">B. It is the last training you will ever need</button><button type="button" class="opt" data-v="2">C. It is a Specialization Course</button><button type="button" class="opt" data-v="3">D. It is a college degree</button></div><div class="quiz-feedback" aria-live="polite" data-hint="Think about what comes after this course." data-explanation="This course is the foundation of the Advanced Manufacturing Pathway. Future Specialization Courses are planned."></div></div>
+<div class="quiz-card" data-ans="2"><p class="stem"><span class="num">2</span>What is data-driven process analysis used for?</p><div class="opts" role="group" aria-label="Question 2 options"><button type="button" class="opt" data-v="0">A. Painting finished parts</button><button type="button" class="opt" data-v="1">B. Hiring new workers</button><button type="button" class="opt" data-v="2">C. Using process data to find problems, improve performance, and predict issues</button><button type="button" class="opt" data-v="3">D. Shipping orders</button></div><div class="quiz-feedback" aria-live="polite" data-hint="The name has a clue: data." data-explanation="It uses process data to find problems, improve performance, and make predictions."></div></div>
+<div class="quiz-card" data-ans="1"><p class="stem"><span class="num">3</span>Which is a lean production tool?</p><div class="opts" role="group" aria-label="Question 3 options"><button type="button" class="opt" data-v="0">A. G-code</button><button type="button" class="opt" data-v="1">B. 5S</button><button type="button" class="opt" data-v="2">C. A caliper</button><button type="button" class="opt" data-v="3">D. A digital twin</button></div><div class="quiz-feedback" aria-live="polite" data-hint="Which tool organizes the workplace?" data-explanation="5S is a lean tool for organizing the workplace."></div></div>
+<div class="quiz-card" data-ans="3"><p class="stem"><span class="num">4</span>What is additive manufacturing?</p><div class="opts" role="group" aria-label="Question 4 options"><button type="button" class="opt" data-v="0">A. Cutting metal away from a solid block</button><button type="button" class="opt" data-v="1">B. Painting parts</button><button type="button" class="opt" data-v="2">C. Packing parts for shipping</button><button type="button" class="opt" data-v="3">D. Building parts layer by layer from a digital design</button></div><div class="quiz-feedback" aria-live="polite" data-hint="Additive means adding material." data-explanation="Additive manufacturing builds parts layer by layer from a digital design."></div></div>
+<div class="quiz-card" data-ans="1"><p class="stem"><span class="num">5</span>Scenario: An aerospace shop wants complex, lightweight parts with less material waste. Which topic should it explore?</p><div class="opts" role="group" aria-label="Question 5 options"><button type="button" class="opt" data-v="0">A. Lean production only</button><button type="button" class="opt" data-v="1">B. Additive manufacturing</button><button type="button" class="opt" data-v="2">C. Unit conversion</button><button type="button" class="opt" data-v="3">D. OSHA 10</button></div><div class="quiz-feedback" aria-live="polite" data-hint="Which topic can make complex parts with less material?" data-explanation="Additive manufacturing can build complex parts and can use less material."></div></div>
+<div class="result" id="result" aria-live="polite"></div><button type="button" id="retake" class="btn" hidden>Retake the learning check</button></section>
+<p class="finishnote" id="finishnote">Pass the learning check to finish Part 9.</p>
+<section class="complete" id="wrap" data-gated="1" hidden aria-label="Part 9 complete"><div class="eyebrow light">PART 9 COMPLETE</div><h2>Part 9 complete - 9 of 9 Parts finished in the Advanced Manufacturing Foundations Course.</h2><p class="nextstep">Next: go to Post-Assessment &amp; Certificate in your LMS to earn your Certificate of Completion from Universal Tech Movement.</p><p>Congratulations. You finished all nine Parts, from safety and blueprints to robots, data, and your career plan.</p></section>
+<section class="sec refs"><details open><summary><h2>Key terms</h2></summary><dl class="terms"><dt>Data-Driven Process Analysis</dt><dd>Using process data to find problems, improve performance, and predict issues.</dd><dt>Lean Production</dt><dd>A way of working that aims to cut waste and improve flow.</dd><dt>Continuous Improvement</dt><dd>Making small changes again and again to keep getting better.</dd><dt>Waste</dt><dd>Anything that uses time, material, or effort without adding value for the customer.</dd><dt>Value Stream Mapping</dt><dd>Drawing every step of a process to see where time and waste build up.</dd><dt>5S</dt><dd>A lean tool for organizing a workplace: sort, set in order, shine, standardize, and sustain.</dd><dt>Additive Manufacturing</dt><dd>Building parts layer by layer from a digital design, sometimes called 3D printing.</dd><dt>Specialization Course</dt><dd>A planned future course on the Advanced Manufacturing Pathway that goes deeper into one topic.</dd></dl></details>
+<details><summary><h2>Sources</h2></summary><p class="small">APA 7th edition. Numbers match the superscripts in this module and the Part 9 section of the course Sources document.</p><ol class="sources"><li id="src-11" value="11">National Institute of Standards and Technology. (n.d.). Data analytics for smart manufacturing systems. U.S. Department of Commerce. <a href="https://www.nist.gov/programs-projects/data-analytics-smart-manufacturing-systems">https://www.nist.gov/programs-projects/data-analytics-smart-manufacturing-systems</a></li><li id="src-12" value="12">National Institute of Standards and Technology, Manufacturing Extension Partnership. (n.d.). Lean and process improvement. U.S. Department of Commerce. <a href="https://www.nist.gov/mep/lean-and-process-improvement">https://www.nist.gov/mep/lean-and-process-improvement</a></li><li id="src-13" value="13">National Institute of Standards and Technology. (n.d.). What is additive manufacturing? U.S. Department of Commerce. <a href="https://www.nist.gov/additive-manufacturing/what-additive-manufacturing">https://www.nist.gov/additive-manufacturing/what-additive-manufacturing</a></li></ol></details></section>
+</main>
+<footer class="foot">Universal Tech Movement  |  Part 9, Module 4: Advanced Topics Preview  |  Advanced Manufacturing Foundations Course</footer>
+<script>
+(function(){
+  function fbOf(item){return item.querySelector('.quiz-feedback, .fb');}
+  function twoAttempt(item,isRight,onDone){
+    const fb=fbOf(item);const hint=fb.dataset.hint, explanation=fb.dataset.explanation;
+    item._tries=(item._tries||0)+1;
+    if(isRight){fb.className=fb.classList[0]+' ok';fb.innerHTML='<strong>Correct.</strong> '+explanation;finish(item,true);onDone&&onDone(true);return;}
+    if(item._tries === 1){fb.className=fb.classList[0]+' hint';fb.innerHTML='<strong>Not quite. Try again.</strong> Hint: '+hint;return;}
+    fb.className=fb.classList[0]+' reveal';fb.innerHTML='<strong>The correct answer is now highlighted.</strong> '+explanation;finish(item,false);onDone&&onDone(false);
+  }
+  function finish(item,ok){
+    item.querySelectorAll('.opts .opt').forEach(b=>{b.disabled=true;if(b.dataset.v===item.dataset.ans)b.classList.add('right');});
+    item.dataset.done=ok?'right':'wrong';
+    const slot=item.dataset.slot&&document.getElementById(item.dataset.slot);
+    if(slot){slot.classList.add('filled');slot.querySelector('.st').textContent=item.dataset.label||item.dataset.ans;}
+  }
+  function bindChoice(item,onDone){
+    item.querySelectorAll('.opts .opt').forEach(b=>b.addEventListener('click',()=>{
+      if(item.dataset.done)return;
+      item.querySelectorAll('.opt.wrong').forEach(x=>x.classList.remove('wrong'));
+      const right=b.dataset.v===item.dataset.ans;
+      if(!right)b.classList.add('wrong');
+      twoAttempt(item,right,onDone);
+    }));
+  }
+  document.querySelectorAll('.activity .act-item').forEach(item=>bindChoice(item));
+  document.querySelectorAll('.flipbtn').forEach(b=>b.addEventListener('click',()=>{
+    const a=document.getElementById(b.getAttribute('aria-controls'));const open=a.hidden;a.hidden=!open;
+    b.setAttribute('aria-expanded',String(open));b.textContent=open?'Hide what to do':'Show what to do';}));
+  const qs=[...document.querySelectorAll('.quiz-card')];let answered=0,score=0;
+  const res=document.getElementById('result'),retake=document.getElementById('retake');
+  qs.forEach(item=>bindChoice(item,ok=>{answered++;if(ok)score++;if(answered===qs.length){
+    const pct=Math.round(score/qs.length*100),pass=pct >= 75;
+    res.innerHTML=(pass?'You passed: ':'You scored ')+score+' of '+qs.length+'. '+(pass?'Nice work. You can move on.':'You need at least 4 of 5 correct to pass. Review the sections, then try again.');
+    res.style.color=pass?'#2D7D46':'#B03A2E';if(!pass)retake.hidden=false;
+    const done=document.querySelector('section.complete[data-gated]'),note=document.getElementById('finishnote');
+    if(pass&&done){done.hidden=false;if(note)note.hidden=true;}}}));
+  retake&&retake.addEventListener('click',()=>{answered=0;score=0;res.textContent='';retake.hidden=true;
+    qs.forEach(it=>{delete it.dataset.done;it._tries=0;it.querySelectorAll('.opt').forEach(b=>{b.disabled=false;b.classList.remove('right','wrong');});const f=fbOf(it);f.className='quiz-feedback';f.textContent='';});
+    document.getElementById('quiz').scrollIntoView();});
+})();
+</script></body></html>

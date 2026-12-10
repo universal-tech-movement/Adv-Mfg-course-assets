@@ -1,0 +1,258 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Part 5 | Module 1: CNC Fundamentals</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Montserrat:ital,wght@0,400;0,600;0,700;0,800;1,400&display=swap" rel="stylesheet">
+<style>:root{--navy:#123A5C;--deep:#0B2C47;--teal:#7FCDCB;--tealtext:#2A7F7C;--yellow:#F5C518;--grey:#5F6672;--card:#F5F8FA;--strip:#E8ECEF;--border:#DDE4EA;--muted:#A9B6C2;--green:#2D7D46;--red:#B03A2E;--amber:#8A6500}
+*{box-sizing:border-box}
+body{margin:0;font-family:'Montserrat',Arial,sans-serif;color:var(--navy);background:#fff;line-height:1.6;font-size:16px}
+a{color:var(--navy)}
+.skip{position:absolute;left:-999px}.skip:focus{left:12px;top:12px;background:var(--yellow);padding:8px 12px;z-index:10}
+.top{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;padding:14px 32px;border-bottom:1px solid var(--border)}
+.brand{display:flex;align-items:center;gap:10px;font-weight:800;font-size:12px;letter-spacing:.08em}
+.course{font-size:11px;font-weight:700;letter-spacing:.08em;color:var(--grey)}
+.progress{display:flex;align-items:center;gap:14px;padding:10px 32px;background:var(--card);border-bottom:1px solid var(--border);flex-wrap:wrap}
+.plabel{font-size:11px;font-weight:800;letter-spacing:.12em}
+.track{flex:1;min-width:140px;height:10px;background:var(--border);border-radius:5px;overflow:hidden}
+.fill{height:100%;background:var(--yellow)}
+.ptext{font-size:13px;font-weight:700}
+.hero{background:var(--deep);color:#fff;display:flex;justify-content:space-between;align-items:center;padding:48px 32px;gap:24px}
+.heroin{max-width:720px}
+.eyebrow{font-size:12px;font-weight:800;letter-spacing:.16em;color:var(--tealtext);margin-bottom:6px}
+.eyebrow.light{color:var(--teal)}
+.pill{display:inline-block;background:var(--yellow);color:var(--deep);font-weight:800;font-size:12px;letter-spacing:.08em;border-radius:20px;padding:5px 16px;margin:6px 0 10px}
+h1{font-size:44px;line-height:1.15;margin:8px 0;color:#fff}
+.sub{font-size:18px;color:#fff;margin:0 0 18px}
+.meta{list-style:none;padding:0;margin:0;display:flex;flex-wrap:wrap;gap:10px}
+.meta li{border:1px solid #27435C;border-radius:20px;padding:5px 14px;font-size:13px;color:#DDE4EA}
+.chev{width:220px;flex-shrink:0}
+.tracker{position:sticky;top:0;z-index:5;display:flex;gap:6px;padding:10px 32px;background:#fff;border-bottom:1px solid var(--border);overflow-x:auto}
+.tracker a{font-size:11px;font-weight:700;letter-spacing:.1em;text-decoration:none;color:var(--grey);padding:6px 10px;border-bottom:4px solid var(--border);white-space:nowrap}
+.tracker a:hover,.tracker a:focus{color:var(--navy);border-bottom-color:var(--yellow)}
+main{max-width:1040px;margin:0 auto;padding:12px 24px 40px}
+.sec{padding:34px 0;border-bottom:1px solid var(--border)}
+h2{font-size:28px;line-height:1.25;margin:0 0 16px}
+h3{font-size:18px;margin:0 0 10px}
+h4{font-size:16px;margin:0 0 6px}
+.body p{max-width:760px}
+.q{margin-bottom:2px}
+.card{background:var(--card);border:1px solid var(--border);border-radius:10px;padding:20px 22px}
+.card.hi{background:var(--navy);color:#fff;border-color:var(--navy)}
+.card.hi h4{color:var(--yellow)}
+.cq{font-weight:600}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:20px}
+.three,.cards3{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin:18px 0}
+.checks{padding-left:0;list-style:none}.checks li{padding-left:28px;position:relative;margin:6px 0}.checks li:before{content:"✓";position:absolute;left:4px;color:var(--green);font-weight:800}
+.roadmap{list-style:none;padding:0;margin:0}.roadmap li{display:grid;grid-template-columns:26px 74px 1fr auto;gap:8px;align-items:center;padding:7px 0;border-bottom:1px solid var(--border);font-size:14px}
+.rk{font-weight:800;font-size:11px;letter-spacing:.08em;color:var(--tealtext)}.rmin{color:var(--grey);font-size:13px}
+.callout{border-radius:10px;padding:14px 18px;margin:16px 0;max-width:800px}
+.callout.key{background:var(--strip)}.callout.warn{background:#FFF6D6}.callout.ex{background:var(--card);border:1px solid var(--border)}
+ol.steps{padding-left:22px}ol.steps li{margin:8px 0}
+.flow{list-style:none;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:12px;margin:20px 0}
+.flow li{background:var(--card);border:1px solid var(--border);border-radius:10px;padding:14px;display:flex;flex-direction:column;gap:4px}
+.flow small{color:var(--grey)}
+.num{display:inline-flex;align-items:center;justify-content:center;width:30px;height:30px;border-radius:50%;background:var(--navy);color:var(--yellow);font-weight:800;font-size:14px;margin-right:10px;flex-shrink:0}
+.viz{margin:20px 0}.viz figcaption{font-size:13px;color:var(--grey);margin-top:6px}
+.chart{width:100%;height:auto;background:#fff;border:1px solid var(--border);border-radius:10px}
+.chart .ax{font-size:11px;fill:var(--grey);font-family:inherit}.chart .lim{font-size:11px;font-weight:700;font-family:inherit}
+svg .lab{font-size:13px;font-weight:700;fill:var(--navy);font-family:inherit}svg .ax{font-size:11px;fill:var(--grey);font-family:inherit}svg .lim{font-size:12px;font-weight:800;font-family:inherit}
+.datatable{font-size:13px;margin-top:6px}.datatable table{border-collapse:collapse;margin-top:6px;overflow-x:auto;display:block}.datatable th,.datatable td{border:1px solid var(--border);padding:4px 7px;text-align:center}
+.chart circle[data-hl="1"].show{fill:var(--red);r:7}
+.chip{display:inline-block;border-radius:16px;padding:4px 14px;font-size:12px;font-weight:800;letter-spacing:.06em;margin-bottom:10px;color:#fff}
+.z-acc{background:var(--green)}.z-rew{background:var(--yellow);color:var(--deep)}.z-rej{background:var(--red)}
+.note{background:var(--strip);border-radius:10px;padding:12px 16px}
+.ncr{border:2px solid var(--navy);border-radius:10px;padding:14px 18px;max-width:520px}.ncrhead{font-weight:800;font-size:13px;letter-spacing:.06em;margin-bottom:8px}
+.ncrrow{display:flex;gap:10px;align-items:flex-end;margin:8px 0;font-size:14px}.ncrrow span:first-child{width:130px}.ncrrow .line{flex:1;border-bottom:1px solid var(--muted);height:18px}
+.video{background:var(--card);border:1px solid var(--border);border-radius:10px;padding:18px 20px;margin-bottom:18px}
+.vbadge{font-size:11px;font-weight:800;letter-spacing:.1em;color:var(--tealtext)}
+.vplaceholder{background:var(--deep);color:#fff;border-radius:8px;padding:28px 20px;margin:10px 0;font-size:14px}
+details summary{cursor:pointer;font-weight:700}
+details summary h2{display:inline;font-size:22px}
+.lead{font-size:17px}.small{font-size:13px;color:var(--grey)}
+.act-item,.q-item{background:var(--card);border:1px solid var(--border);border-radius:10px;padding:18px 20px;margin:16px 0}
+.stem{display:flex;align-items:flex-start;font-weight:600;margin:0 0 12px}
+.opts{display:flex;flex-wrap:wrap;gap:10px}.q-item .opts{flex-direction:column}
+.opt,.btn,.chk-lim{font:inherit;font-size:15px;text-align:left;background:#fff;color:var(--navy);border:2px solid var(--border);border-radius:8px;padding:10px 14px;cursor:pointer}
+.opt:hover,.opt:focus,.btn:focus,.chk-lim:focus{border-color:var(--navy);outline:3px solid var(--yellow);outline-offset:1px}
+.opt.right{border-color:var(--green);background:#E3F2E7}.opt.wrong{border-color:var(--red);background:#F9E3E0}
+.opt:disabled{cursor:default}
+.btn,.chk-lim{background:var(--navy);color:#fff;border-color:var(--navy);font-weight:700}
+.fb{margin:10px 0 0;font-size:15px}.fb.hint{color:var(--amber)}.fb.ok{color:var(--green)}.fb.reveal{color:var(--red)}
+.limits{display:flex;flex-wrap:wrap;gap:14px;align-items:flex-end;margin-bottom:6px}.limits label{display:flex;flex-direction:column;font-size:13px;font-weight:700}
+.limits input{font:inherit;padding:8px;border:2px solid var(--border);border-radius:8px;width:150px;margin-top:4px}
+.result{margin-top:20px;font-size:18px;font-weight:700}
+.complete{background:var(--deep);color:#fff;border-radius:14px;padding:34px 32px;margin:34px 0}.complete h2{color:#fff}.upnext{color:var(--yellow);font-weight:800;font-size:18px}
+.terms dt{font-weight:800;margin-top:12px}.terms dd{margin:2px 0 0}
+.sources li{margin:8px 0;font-size:14px;word-break:break-word}
+sup a{text-decoration:none;font-weight:700;color:var(--tealtext)}
+.foot{border-top:1px solid var(--border);padding:16px 32px;font-size:12px;color:var(--grey)}
+@media(max-width:760px){.two,.three,.cards3{grid-template-columns:1fr}.hero{flex-direction:column;align-items:flex-start;padding:32px 16px}h1{font-size:32px}.chev{width:140px}.top,.progress,.tracker{padding-left:16px;padding-right:16px}main{padding:8px 16px 32px}.roadmap li{grid-template-columns:26px 1fr auto}.rk{display:none}}
+@media print{.tracker,.skip{display:none}}
+[hidden]{display:none!important}
+
+.cards4{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin:18px 0}.cards2{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin:18px 0}
+.cards4 .card,.cards3 .card,.cards2 .card{margin:0}
+.tablewrap{overflow-x:auto;margin:16px 0}
+table.cmp{border-collapse:collapse;width:100%;font-size:14px;min-width:520px}
+table.cmp th,table.cmp td{border:1px solid var(--border);padding:9px 11px;text-align:left;vertical-align:top}
+table.cmp thead th{background:var(--navy);color:#fff;font-weight:700}
+table.cmp tbody th{background:var(--card);color:var(--navy);font-weight:700;white-space:nowrap}
+table.cmp tbody tr:nth-child(even) td{background:#FAFBFC}
+@media(max-width:900px){.cards4{grid-template-columns:1fr 1fr}}
+@media(max-width:560px){.cards4,.cards2{grid-template-columns:1fr}}
+
+.quiz-card{background:var(--card);border:1px solid var(--border);border-radius:10px;padding:18px 20px;margin:16px 0}
+.quiz-card .opts{flex-direction:column}
+.quiz-feedback{margin:10px 0 0;font-size:15px}.quiz-feedback.hint{color:var(--amber)}.quiz-feedback.ok{color:var(--green)}.quiz-feedback.reveal{color:var(--red)}
+a.cite{text-decoration:none;font-weight:700;color:var(--tealtext)}
+table.code code{font-family:Consolas,'Courier New',monospace;font-size:15px}
+table.cmp caption{caption-side:top;text-align:left;margin-bottom:6px;font-weight:700}
+.tour{display:flex;flex-wrap:wrap;gap:10px;margin:14px 0}
+.tourpanel{background:var(--strip);border-radius:10px;padding:12px 16px;min-height:52px;max-width:800px}
+.tour .opt[aria-pressed="true"]{border-color:var(--navy);background:#FFF6D6}
+.timeline{list-style:none;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin:14px 0}
+.timeline li{border:2px dashed var(--border);border-radius:10px;padding:10px;min-height:64px;font-size:14px}
+.timeline li.filled{border-style:solid;border-color:var(--green);background:#E3F2E7}
+.timeline .tn{font-weight:800;color:var(--tealtext);font-size:12px;letter-spacing:.08em;display:block}
+.datatable caption{text-align:left}
+.card.hi .small{color:#DDE4EA}.card.hi a.cite{color:#7FCDCB}.card.hi .cq{color:#fff}
+</style></head><body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="top"><div class="brand"><svg width="22" height="17" viewBox="0 0 22 17" aria-hidden="true"><path d="M0 0h11l11 8.5L11 17H0l11-8.5z" fill="#7FCDCB"/></svg><span>UNIVERSAL TECH MOVEMENT</span></div>
+<div class="course">Advanced Manufacturing Foundations Course  |  PART 5  |  MODULE 1 OF 3</div></header>
+<div class="progress-wrap"><div class="progress" aria-label="Part 5 progress"><div class="plabel">PART 5 PROGRESS</div><div class="track"><div class="fill progress-fill" style="width:33%"></div></div><div class="ptext">Module 1 of 3 - 33%</div></div></div>
+<div class="hero"><div class="heroin"><div class="eyebrow light">PART 5  |  COMPUTER INTEGRATED MANUFACTURING</div><span class="pill">MODULE 1 OF 3</span>
+<h1>CNC Fundamentals</h1><p class="sub">How a computer runs a cutting machine</p>
+<ul class="meta"><li>⏱ About 1 hour</li><li>✅ Passing score: 75%</li><li>🎯 5-question learning check</li><li>No prior experience needed</li></ul></div>
+<svg class="chev" viewBox="0 0 220 120" aria-hidden="true"><path d="M0 0h60l50 60-50 60H0l50-60z" fill="#fff"/><path d="M90 0h60l50 60-50 60H90l50-60z" fill="#7FCDCB"/></svg></div>
+<nav class="tracker" aria-label="Module sections"><a href="#sec1">CNC</a><a href="#sec2">PARTS</a><a href="#sec3">PROGRAM</a><a href="#sec4">REGION</a><a href="#quiz">LEARNING CHECK</a></nav>
+<main id="main">
+<section class="sec intro"><div class="two"><div class="card"><div class="eyebrow">WHAT YOU WILL LEARN</div><h3>By the end of this module, you will be able to:</h3><ul class="checks"><li>Name the main parts of a CNC machine</li><li>Explain how CNC is different from manual machining</li><li>Describe what G-code does</li><li>Give real examples of CNC parts made in our region</li></ul></div>
+<div class="card"><div class="eyebrow">MODULE ROADMAP</div><h3>Here is what you will do</h3><ol class="roadmap"><li><span class="ricon" aria-hidden="true">▶</span><span class="rk">Watch</span><span class="rt">Inside a CNC Machine</span><span class="rmin">3 min</span></li><li><span class="ricon" aria-hidden="true">📄</span><span class="rk">Read</span><span class="rt">What CNC Means</span><span class="rmin">6 min</span></li><li><span class="ricon" aria-hidden="true">📄</span><span class="rk">Read</span><span class="rt">The Main Parts</span><span class="rmin">8 min</span></li><li><span class="ricon" aria-hidden="true">📄</span><span class="rk">Read</span><span class="rt">Reading the Program</span><span class="rmin">8 min</span></li><li><span class="ricon" aria-hidden="true">🖱</span><span class="rk">Activity</span><span class="rt">Virtual Machine Tour</span><span class="rmin">10 min</span></li><li><span class="ricon" aria-hidden="true">📄</span><span class="rk">Read</span><span class="rt">CNC in Our Region</span><span class="rmin">5 min</span></li><li><span class="ricon" aria-hidden="true">✅</span><span class="rk">Check</span><span class="rt">Learning Check</span><span class="rmin">10 min</span></li></ol></div></div></section>
+<section id="sec1" class="sec"><div class="eyebrow">SECTION 1  ·  CNC</div><h2>What CNC means</h2>
+<div class="video"><div class="vbadge">▶ WATCH FIRST · ABOUT 3 MINUTES</div><h4>Inside a CNC Machine</h4>
+<div class="vplaceholder" role="note">Video coming soon. This video will appear here once it is recorded.</div>
+<details><summary>Read the transcript</summary><p>Welcome to Part 5, Computer Integrated Manufacturing. In this first module, we step inside a CNC machine. By the end of this short video, you will know the main parts of the machine, how it reads a program, and where CNC parts are made near you.</p><p>CNC stands for Computer Numerical Control. On a manual machine, a machinist turns handles to move the tool. On a CNC machine, a computer follows a stored program. That means it can make the same cut the same way, part after part.</p><p>A CNC mill has five main parts. The controller is the computer that reads the program. The axes are the directions of movement. On the vertical mill in this video, X is left and right, Y is front and back, and Z is up and down. The spindle holds the cutting tool and spins it. The tooling is the cutter that removes metal. And the workholding, like a vise, keeps the part still.</p><p>A CNC program is a list of short lines. The machine reads them from top to bottom. G-codes tell the tool how to move. G0 is a fast move through the air. G1 is a straight cutting move. M-codes run machine functions. M3 turns the spindle on, and M5 turns it off. This sample is only an illustration, not a complete program. You do not need to write programs yet. You just need to know what the lines are doing.</p><p>A CNC machine does the cutting, but a person runs the show. Operators set up the machine, load the tools and the part, enter commands at the controller, and adjust speeds when needed. Then they check the finished part to make sure it matches the print. This video is for awareness only. You need hands-on training and permission before you run a CNC machine.</p><p>You can find CNC work close to home. In Western North Carolina, a plant in Asheville makes turbine airfoils for jet engines. Central Texas is growing its computer chip industry, and those plants need precise parts. And in Georgia, EV and auto plants use many machined parts.</p><p>Now it is your turn. Read through the module, then take the Virtual Machine Tour. You will click each part of the machine to see what it does. Then take the short learning check. You have got this.</p></details></div>
+<div class="body"><p>CNC stands for Computer Numerical Control. It is a way to run a machine tool with a computer program.<a class="cite" href="#src-1" aria-label="Source 1"><sup>1</sup></a></p>
+<p>On a manual machine, a machinist turns handles to move the tool. On a CNC machine, the controller follows a stored program. It can make the same cut the same way, part after part.<a class="cite" href="#src-1" aria-label="Source 1"><sup>1</sup></a><sup>,</sup><a class="cite" href="#src-2" aria-label="Source 2"><sup>2</sup></a></p>
+<div class="cards2"><div class="card"><h4>Manual machining</h4><p class="cq">A person moves the tool</p><p>The machinist turns hand cranks for each cut.</p></div><div class="card hi"><h4>CNC machining</h4><p class="cq">A program moves the tool</p><p>The controller follows stored code, so every part gets the same cuts.</p></div></div>
+<p>People still matter. CNC operators set up the machine, load tools and parts, enter commands, and adjust speeds. Then they check the parts.<a class="cite" href="#src-2" aria-label="Source 2"><sup>2</sup></a></p>
+<div class="callout warn"><strong>Safety note:</strong> This module is awareness training only. Running a CNC machine requires hands-on training and permission at your site. Real setup includes steps not shown here, such as checking the program, setting tool offsets, and following site safety rules.</div>
+<div class="callout key"><strong>Bottom line:</strong> The program moves the tool. The operator sets it up and checks the work.</div></div></section>
+<section id="sec2" class="sec"><div class="eyebrow">SECTION 2  ·  PARTS</div><h2>The main parts of a CNC machine</h2>
+<div class="body"><p>A CNC mill has five main parts.<a class="cite" href="#src-1" aria-label="Source 1"><sup>1</sup></a><sup>,</sup><a class="cite" href="#src-3" aria-label="Source 3"><sup>3</sup></a></p>
+<figure class="viz"><svg viewBox="0 0 640 400" class="chart" role="img" aria-labelledby="millT millD">
+<title id="millT">Parts of a vertical CNC mill</title><desc id="millD">A vertical CNC mill with five labels: 1 controller, 2 axes, 3 spindle, 4 tooling, and 5 workholding. Arrows show X left and right, Y front and back, and Z up and down.</desc>
+<rect x="250" y="40" width="70" height="250" rx="6" fill="#DDE4EA"/>
+<rect x="290" y="60" width="150" height="70" rx="8" fill="#123A5C"/>
+<rect x="345" y="130" width="40" height="40" fill="#5F6672"/>
+<rect x="357" y="170" width="16" height="45" fill="#7FCDCB"/>
+<rect x="200" y="255" width="330" height="22" rx="4" fill="#A9B6C2"/>
+<rect x="320" y="225" width="90" height="30" rx="3" fill="#123A5C"/>
+<rect x="335" y="212" width="60" height="16" fill="#F5C518"/>
+<rect x="180" y="277" width="370" height="60" rx="6" fill="#DDE4EA"/>
+<rect x="40" y="60" width="130" height="120" rx="8" fill="#0B2C47"/><rect x="55" y="75" width="100" height="55" rx="4" fill="#7FCDCB"/>
+<g fill="#F5C518"><circle cx="70" cy="150" r="7"/><circle cx="95" cy="150" r="7"/><circle cx="120" cy="150" r="7"/><circle cx="145" cy="150" r="7"/></g>
+<g font-family="Montserrat,Arial,sans-serif" font-size="14" font-weight="700" fill="#123A5C">
+<circle cx="105" cy="205" r="13" fill="#123A5C"/><text x="100" y="210" fill="#F5C518">1</text><text x="40" y="235">Controller</text>
+<circle cx="470" cy="95" r="13" fill="#123A5C"/><text x="465" y="100" fill="#F5C518">3</text><text x="490" y="100">Spindle</text>
+<circle cx="470" cy="190" r="13" fill="#123A5C"/><text x="465" y="195" fill="#F5C518">4</text><text x="490" y="195">Tooling (cutter)</text>
+<circle cx="470" cy="240" r="13" fill="#123A5C"/><text x="465" y="245" fill="#F5C518">5</text><text x="490" y="245">Workholding (vise)</text>
+<circle cx="80" cy="300" r="13" fill="#123A5C"/><text x="75" y="305" fill="#F5C518">2</text><text x="100" y="305">Axes (X, Y, Z)</text>
+<line x1="575" y1="370" x2="625" y2="370" stroke="#2A7F7C" stroke-width="3"/><text x="628" y="375" font-size="12" fill="#2A7F7C" text-anchor="end" dy="-10">X</text>
+<line x1="575" y1="370" x2="545" y2="345" stroke="#2A7F7C" stroke-width="3"/><text x="535" y="342" font-size="12" fill="#2A7F7C">Y</text>
+<line x1="575" y1="370" x2="575" y2="320" stroke="#2A7F7C" stroke-width="3"/><text x="580" y="322" font-size="12" fill="#2A7F7C">Z</text>
+</g></svg><figcaption>A vertical CNC mill and its five main parts.</figcaption></figure>
+<ol class="steps"><li><strong>Controller:</strong> the computer that reads the program and moves the motors.</li>
+<li><strong>Axes:</strong> the directions of movement. On the vertical CNC mill shown here, X is left and right, Y is front and back, and Z is up and down.<a class="cite" href="#src-3" aria-label="Source 3"><sup>3</sup></a></li>
+<li><strong>Spindle:</strong> holds the cutting tool and spins it fast.</li>
+<li><strong>Tooling:</strong> the cutters and drills that remove metal.</li>
+<li><strong>Workholding:</strong> the vise or fixture that holds the part still.<a class="cite" href="#src-1" aria-label="Source 1"><sup>1</sup></a></li></ol>
+<div class="callout key"><strong>Tip:</strong> Other machines are set up differently. On a lathe, for example, the spindle spins the part instead of the tool.</div></div></section>
+<section id="sec3" class="sec"><div class="eyebrow">SECTION 3  ·  PROGRAM</div><h2>Reading the program: G-code and M-code</h2>
+<div class="body"><p>A CNC program is a list of short lines. The machine reads them from top to bottom.<a class="cite" href="#src-3" aria-label="Source 3"><sup>3</sup></a></p>
+<ul><li><strong>G-codes</strong> tell the tool how to move. G0 is a fast move through the air. G1 is a straight cutting move.<a class="cite" href="#src-3" aria-label="Source 3"><sup>3</sup></a></li>
+<li><strong>M-codes</strong> run machine functions. M3 turns the spindle on. M5 turns it off. M8 turns coolant on.<a class="cite" href="#src-3" aria-label="Source 3"><sup>3</sup></a></li></ul>
+<div class="tablewrap"><table class="cmp code"><caption class="small">Illustration only. Not a complete program. Do not run on equipment. Assumes absolute positioning (G90).</caption>
+<thead><tr><th scope="col">Line of code</th><th scope="col">What it does</th></tr></thead><tbody>
+<tr><th scope="row"><code>G0 X0 Y0 Z1.0</code></th><td>Fast move to the start point</td></tr>
+<tr><th scope="row"><code>M3 S1200</code></th><td>Spindle on at 1,200 RPM</td></tr>
+<tr><th scope="row"><code>G1 X2.0 F5.0</code></th><td>Straight cut to the X 2.0 position</td></tr>
+<tr><th scope="row"><code>M5</code></th><td>Spindle off</td></tr></tbody></table></div>
+<p>In this example, the machine uses absolute positioning (G90). That means X2.0 is a set spot on the part, not a distance to move.<a class="cite" href="#src-3" aria-label="Source 3"><sup>3</sup></a></p>
+<p>You do not need to write programs in this course. You just need to know what the lines are doing.</p></div></section>
+<section class="sec activity" id="activity"><div class="eyebrow">PRACTICE  ·  NOT GRADED</div><h2>Activity: Virtual Machine Tour</h2>
+<h3>Part 1: Explore the machine</h3><p class="lead">Select each part of the vertical CNC mill to see what it does.</p><div class="tour" role="group" aria-label="Machine parts"><button type="button" class="opt" aria-pressed="false" data-info="The computer on the machine. It reads the program, line by line, and tells the motors how to move. Operators use its screen and keypad.">Controller</button><button type="button" class="opt" aria-pressed="false" data-info="On this vertical mill, X is left and right.">X axis</button><button type="button" class="opt" aria-pressed="false" data-info="On this vertical mill, Y is front and back.">Y axis</button><button type="button" class="opt" aria-pressed="false" data-info="On this vertical mill, Z is up and down.">Z axis</button><button type="button" class="opt" aria-pressed="false" data-info="Holds the cutting tool and spins it fast.">Spindle</button><button type="button" class="opt" aria-pressed="false" data-info="The end mills and drills that remove metal from the part.">Tooling</button><button type="button" class="opt" aria-pressed="false" data-info="The vise or fixture that holds the part still while it is cut.">Workholding</button></div><div class="tourpanel" id="tourpanel" aria-live="polite">Select a part to learn what it does.</div><p class="small" id="tourcount">You have explored 0 of 7 parts.</p>
+<details><summary>All parts at a glance (summary)</summary><ul><li><strong>Controller:</strong> The computer on the machine. It reads the program, line by line, and tells the motors how to move. Operators use its screen and keypad.</li><li><strong>X axis:</strong> On this vertical mill, X is left and right.</li><li><strong>Y axis:</strong> On this vertical mill, Y is front and back.</li><li><strong>Z axis:</strong> On this vertical mill, Z is up and down.</li><li><strong>Spindle:</strong> Holds the cutting tool and spins it fast.</li><li><strong>Tooling:</strong> The end mills and drills that remove metal from the part.</li><li><strong>Workholding:</strong> The vise or fixture that holds the part still while it is cut.</li></ul></details>
+<h3>Part 2: Check yourself</h3><p class="lead">Read each description. Choose the part it describes.</p>
+<p class="small">You get one hint if you miss. Miss again and we will show you the answer and explain why.</p>
+<div class="act-item" data-ans="Controller"><p class="stem"><span class="num">1</span>I read the program and send commands to the motors.</p><div class="opts" role="group" aria-label="Choose an answer for item 1"><button type="button" class="opt" data-v="Controller">Controller</button><button type="button" class="opt" data-v="Axis">Axis</button><button type="button" class="opt" data-v="Spindle">Spindle</button><button type="button" class="opt" data-v="Tooling">Tooling</button><button type="button" class="opt" data-v="Workholding">Workholding</button></div><p class="fb" aria-live="polite" data-hint="Which part is the computer on the machine?" data-explanation="This is the controller. It reads each line of the program and tells the motors how to move."></p></div>
+<div class="act-item" data-ans="Spindle"><p class="stem"><span class="num">2</span>I hold the cutting tool and spin it very fast.</p><div class="opts" role="group" aria-label="Choose an answer for item 2"><button type="button" class="opt" data-v="Controller">Controller</button><button type="button" class="opt" data-v="Axis">Axis</button><button type="button" class="opt" data-v="Spindle">Spindle</button><button type="button" class="opt" data-v="Tooling">Tooling</button><button type="button" class="opt" data-v="Workholding">Workholding</button></div><p class="fb" aria-live="polite" data-hint="Think about the part that turns at high speed." data-explanation="This is the spindle. On a mill, it holds the tool and spins it so the tool can cut."></p></div>
+<div class="act-item" data-ans="Tooling"><p class="stem"><span class="num">3</span>I am the end mill or drill that actually removes metal.</p><div class="opts" role="group" aria-label="Choose an answer for item 3"><button type="button" class="opt" data-v="Controller">Controller</button><button type="button" class="opt" data-v="Axis">Axis</button><button type="button" class="opt" data-v="Spindle">Spindle</button><button type="button" class="opt" data-v="Tooling">Tooling</button><button type="button" class="opt" data-v="Workholding">Workholding</button></div><p class="fb" aria-live="polite" data-hint="What touches the part and makes chips?" data-explanation="This is tooling. Cutters and drills remove material from the part."></p></div>
+<div class="act-item" data-ans="Workholding"><p class="stem"><span class="num">4</span>A worker tightens a vise around a block of aluminum before the program starts. What is the worker using?</p><div class="opts" role="group" aria-label="Choose an answer for item 4"><button type="button" class="opt" data-v="Controller">Controller</button><button type="button" class="opt" data-v="Axis">Axis</button><button type="button" class="opt" data-v="Spindle">Spindle</button><button type="button" class="opt" data-v="Tooling">Tooling</button><button type="button" class="opt" data-v="Workholding">Workholding</button></div><p class="fb" aria-live="polite" data-hint="What keeps the part from moving while it is cut?" data-explanation="This is workholding. A vise or fixture holds the part still so every cut lands in the right spot."></p></div>
+<div class="act-item" data-ans="Axis"><p class="stem"><span class="num">5</span>On the vertical mill in this module, the tool moves straight down toward the part. Which part of the machine names this direction?</p><div class="opts" role="group" aria-label="Choose an answer for item 5"><button type="button" class="opt" data-v="Controller">Controller</button><button type="button" class="opt" data-v="Axis">Axis</button><button type="button" class="opt" data-v="Spindle">Spindle</button><button type="button" class="opt" data-v="Tooling">Tooling</button><button type="button" class="opt" data-v="Workholding">Workholding</button></div><p class="fb" aria-live="polite" data-hint="Up and down is one of the X, Y, Z directions." data-explanation="This is an axis. On the vertical mill in this module, up and down is the Z axis."></p></div>
+<div class="act-item" data-ans="Controller"><p class="stem"><span class="num">6</span>An operator types a tool change into the keypad and screen on the machine. What is the operator using?</p><div class="opts" role="group" aria-label="Choose an answer for item 6"><button type="button" class="opt" data-v="Controller">Controller</button><button type="button" class="opt" data-v="Axis">Axis</button><button type="button" class="opt" data-v="Spindle">Spindle</button><button type="button" class="opt" data-v="Tooling">Tooling</button><button type="button" class="opt" data-v="Workholding">Workholding</button></div><p class="fb" aria-live="polite" data-hint="Where do people enter commands on a CNC machine?" data-explanation="This is the controller. Operators use its screen and keypad to enter commands and adjust settings."></p></div>
+</section>
+<section id="sec4" class="sec"><div class="eyebrow">SECTION 4  ·  REGION</div><h2>CNC in our region</h2>
+<div class="body"><p>CNC parts are made in plants near you.</p>
+<div class="cards3"><div class="card hi"><h4>Western North Carolina</h4><p>A Pratt &amp; Whitney plant in Asheville makes turbine airfoils for jet engines.<a class="cite" href="#src-4" aria-label="Source 4"><sup>4</sup></a></p></div>
+<div class="card"><h4>Central Texas</h4><p>The state is growing its computer chip industry.<a class="cite" href="#src-5" aria-label="Source 5"><sup>5</sup></a> Chip plants depend on precise machined parts and tools.</p></div>
+<div class="card"><h4>Georgia</h4><p>EV and auto plants such as Kia and Hyundai use many machined parts. Rivian is building a planned plant there.<a class="cite" href="#src-8" aria-label="Source 8"><sup>8</sup></a></p></div></div></div></section>
+<section class="sec quiz" id="quiz"><div class="eyebrow">LEARNING CHECK</div><h2>Learning Check: 5 questions</h2>
+<p class="lead">You need at least 4 out of 5 correct to pass. (The passing score is 75%.) If you miss a question, you will get a hint and one more try. A question counts as correct if you get it right on either try. If you miss it twice, we will show you the right answer and explain why, and that question counts as incorrect.</p>
+<div class="quiz-card" data-ans="1"><p class="stem"><span class="num">1</span>Which part of a CNC machine reads the program and tells the motors how to move?</p><div class="opts" role="group" aria-label="Question 1 options"><button type="button" class="opt" data-v="0">A. The spindle</button><button type="button" class="opt" data-v="1">B. The controller</button><button type="button" class="opt" data-v="2">C. The vise</button><button type="button" class="opt" data-v="3">D. The cutting tool</button></div><div class="quiz-feedback" aria-live="polite" data-hint="Think about the part that works like the machine&#x27;s computer." data-explanation="The controller reads the program and sends commands to the motors."></div></div>
+<div class="quiz-card" data-ans="2"><p class="stem"><span class="num">2</span>On the vertical CNC mill shown in this module, which axis moves the tool up and down?</p><div class="opts" role="group" aria-label="Question 2 options"><button type="button" class="opt" data-v="0">A. X axis</button><button type="button" class="opt" data-v="1">B. Y axis</button><button type="button" class="opt" data-v="2">C. Z axis</button><button type="button" class="opt" data-v="3">D. None of these</button></div><div class="quiz-feedback" aria-live="polite" data-hint="On this mill, X is left and right. Y is front and back." data-explanation="On the vertical mill shown in this module, the Z axis is up and down. X is left and right, and Y is front and back."></div></div>
+<div class="quiz-card" data-ans="1"><p class="stem"><span class="num">3</span>What is the biggest difference between CNC and manual machining?</p><div class="opts" role="group" aria-label="Question 3 options"><button type="button" class="opt" data-v="0">A. CNC machines do not use cutting tools</button><button type="button" class="opt" data-v="1">B. On a CNC machine, a computer follows a stored program to move the tool</button><button type="button" class="opt" data-v="2">C. Manual machines are always more exact</button><button type="button" class="opt" data-v="3">D. CNC machines do not need an operator</button></div><div class="quiz-feedback" aria-live="polite" data-hint="What does the C in CNC stand for?" data-explanation="CNC means Computer Numerical Control. The computer follows a stored program, so it can repeat the same cut on part after part."></div></div>
+<div class="quiz-card" data-ans="1"><p class="stem"><span class="num">4</span>Assume absolute positioning (G90). A CNC program has this line: G1 X2.0. What does it tell the machine to do?</p><div class="opts" role="group" aria-label="Question 4 options"><button type="button" class="opt" data-v="0">A. Turn the spindle on</button><button type="button" class="opt" data-v="1">B. Make a straight cutting move to the X 2.0 position</button><button type="button" class="opt" data-v="2">C. Stop the program</button><button type="button" class="opt" data-v="3">D. Turn the coolant on</button></div><div class="quiz-feedback" aria-live="polite" data-hint="G-codes move the tool. M-codes run machine functions." data-explanation="G1 is a straight cutting move. With absolute positioning, this line moves the tool in a straight line to the X 2.0 position."></div></div>
+<div class="quiz-card" data-ans="0"><p class="stem"><span class="num">5</span>Which is a real example of CNC machining in our region?</p><div class="opts" role="group" aria-label="Question 5 options"><button type="button" class="opt" data-v="0">A. A plant in Asheville, North Carolina that makes turbine airfoils for jet engines</button><button type="button" class="opt" data-v="1">B. A bakery that mixes bread dough</button><button type="button" class="opt" data-v="2">C. A farm that grows peaches</button><button type="button" class="opt" data-v="3">D. A store that sells car parts</button></div><div class="quiz-feedback" aria-live="polite" data-hint="Look for the choice where metal parts are cut to an exact shape." data-explanation="The Asheville plant machines turbine airfoils for jet engines. That is precision CNC work."></div></div>
+<div class="result" id="result" aria-live="polite"></div><button type="button" id="retake" class="btn" hidden>Retake the learning check</button></section>
+<section class="sec wrap" id="wrap"><div class="eyebrow">WRAP-UP</div><div class="body"><p>Nice work. You can now name the main parts of a CNC machine, explain how it follows a program, and spot CNC work in our region.</p><p>Next in Part 5: the industry module Elements of Computer Aided Manufacturing (IIT Guwahati). Then Module 2, CAD in the Design-to-Production Workflow.</p></div></section>
+<section class="sec refs"><details open><summary><h2>Key terms</h2></summary><dl class="terms"><dt>CNC (Computer Numerical Control)</dt><dd>A way of running a machine tool with a computer program instead of by hand.</dd><dt>Controller</dt><dd>The computer on a CNC machine. It reads the program and tells the motors how to move.</dd><dt>Axis (X, Y, Z)</dt><dd>A direction the tool or table can move. On the vertical mill in this module, X is left and right, Y is front and back, and Z is up and down. Other machines can be set up differently.</dd><dt>Spindle</dt><dd>The part that holds the cutting tool and spins it fast. (On a lathe, the spindle spins the part.)</dd><dt>Tooling</dt><dd>The cutters, drills, and holders that remove material from the part.</dd><dt>Workholding</dt><dd>The vise or fixture that holds the part still while it is cut.</dd><dt>G-code</dt><dd>Program codes that tell the machine how and where to move, such as G0 for a fast move and G1 for a straight cut.</dd><dt>M-code</dt><dd>Program codes that run machine functions, such as turning the spindle or coolant on and off.</dd></dl></details>
+<details><summary><h2>Sources</h2></summary><p class="small">APA 7th edition. Numbers match the superscripts in this module and the Part 5 section of the course Sources document.</p><ol class="sources"><li id="src-1" value="1">National Institute for Metalworking Skills. (n.d.). CNC milling: Programming setup &amp; operations [Machining Level I credential overview]. NIMS. <a href="https://www.nims-skills.org/sites/default/files/media/document/CNC%20Mill%20Programming%20and%20Setup%20Crosswalk%20FINAL.pdf">https://www.nims-skills.org/sites/default/files/media/document/CNC%20Mill%20Programming%20and%20Setup%20Crosswalk%20FINAL.pdf</a></li><li id="src-2" value="2">National Center for O*NET Development. (2026). 51-9161.00 - Computer numerically controlled tool operators. O*NET OnLine. U.S. Department of Labor. <a href="https://www.onetonline.org/link/summary/51-9161.00">https://www.onetonline.org/link/summary/51-9161.00</a></li><li id="src-3" value="3">Kramer, T. R., Proctor, F. M., &amp; Messina, E. R. (2000). The NIST RS274NGC interpreter - Version 3 (NISTIR 6556). National Institute of Standards and Technology. <a href="https://nvlpubs.nist.gov/nistpubs/Legacy/IR/nistir6556.pdf">https://nvlpubs.nist.gov/nistpubs/Legacy/IR/nistir6556.pdf</a></li><li id="src-4" value="4">Economic Development Partnership of North Carolina. (n.d.). Aerospace &amp; defense industry in North Carolina. EDPNC. <a href="https://edpnc.com/industries/aerospace/">https://edpnc.com/industries/aerospace/</a></li><li id="src-5" value="5">Office of the Texas Governor. (n.d.). Texas CHIPS Office. Texas Economic Development &amp; Tourism. <a href="https://gov.texas.gov/business/page/texas-chips-office">https://gov.texas.gov/business/page/texas-chips-office</a></li><li id="src-8" value="8">Georgia Department of Economic Development. (n.d.). Automotive &amp; EV. <a href="https://georgia.org/EV">https://georgia.org/EV</a></li></ol></details></section>
+</main>
+<footer class="foot">Universal Tech Movement  |  Part 5, Module 1: CNC Fundamentals  |  Advanced Manufacturing Foundations Course</footer>
+<script>
+(function(){
+  function fbOf(item){return item.querySelector('.quiz-feedback, .fb');}
+  function twoAttempt(item,isRight,onDone){
+    const fb=fbOf(item);const hint=fb.dataset.hint, explanation=fb.dataset.explanation;
+    item._tries=(item._tries||0)+1;
+    if(isRight){fb.className=fb.classList[0]+' ok';fb.innerHTML='<strong>Correct.</strong> '+explanation;finish(item,true);onDone&&onDone(true);return;}
+    if(item._tries === 1){fb.className=fb.classList[0]+' hint';fb.innerHTML='<strong>Not quite. Try again.</strong> Hint: '+hint;return;}
+    fb.className=fb.classList[0]+' reveal';fb.innerHTML='<strong>The correct answer is now highlighted.</strong> '+explanation;finish(item,false);onDone&&onDone(false);
+  }
+  function finish(item,ok){
+    item.querySelectorAll('.opts .opt').forEach(b=>{b.disabled=true;if(b.dataset.v===item.dataset.ans)b.classList.add('right');});
+    item.dataset.done=ok?'right':'wrong';
+    const slot=item.dataset.slot&&document.getElementById(item.dataset.slot);
+    if(slot){slot.classList.add('filled');slot.querySelector('.st').textContent=item.dataset.ans;}
+  }
+  function bindChoice(item,onDone){
+    item.querySelectorAll('.opts .opt').forEach(b=>b.addEventListener('click',()=>{
+      if(item.dataset.done)return;
+      item.querySelectorAll('.opt.wrong').forEach(x=>x.classList.remove('wrong'));
+      const right=b.dataset.v===item.dataset.ans;
+      if(!right)b.classList.add('wrong');
+      twoAttempt(item,right,onDone);
+    }));
+  }
+  document.querySelectorAll('.activity .act-item').forEach(item=>bindChoice(item));
+  // machine tour
+  const panel=document.getElementById('tourpanel');
+  document.querySelectorAll('.tour .opt').forEach(b=>b.addEventListener('click',()=>{
+    document.querySelectorAll('.tour .opt').forEach(x=>x.setAttribute('aria-pressed','false'));
+    b.setAttribute('aria-pressed','true');b.dataset.seen='1';
+    panel.innerHTML='<strong>'+b.textContent+':</strong> '+b.dataset.info;
+    const seen=document.querySelectorAll('.tour .opt[data-seen="1"]').length,total=document.querySelectorAll('.tour .opt').length;
+    document.getElementById('tourcount').textContent='You have explored '+seen+' of '+total+' parts.';
+  }));
+  // learning check: a question counts as correct if answered right on try 1 or 2
+  const qs=[...document.querySelectorAll('.quiz-card')];let answered=0,score=0;
+  const res=document.getElementById('result'),retake=document.getElementById('retake');
+  qs.forEach(item=>bindChoice(item,ok=>{answered++;if(ok)score++;if(answered===qs.length){
+    const pct=Math.round(score/qs.length*100),pass=pct >= 75;
+    res.innerHTML=(pass?'You passed: ':'You scored ')+score+' of '+qs.length+'. '+(pass?'Nice work. You can move on.':'You need at least 4 of 5 correct to pass. Review the sections, then try again.');
+    res.style.color=pass?'#2D7D46':'#B03A2E';if(!pass)retake.hidden=false;}}));
+  retake&&retake.addEventListener('click',()=>{answered=0;score=0;res.textContent='';retake.hidden=true;
+    qs.forEach(it=>{delete it.dataset.done;it._tries=0;it.querySelectorAll('.opt').forEach(b=>{b.disabled=false;b.classList.remove('right','wrong');});const f=fbOf(it);f.className='quiz-feedback';f.textContent='';});
+    document.getElementById('quiz').scrollIntoView();});
+})();
+</script></body></html>

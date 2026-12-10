@@ -1,0 +1,233 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Part 2 | Module 4: Blueprint Quality Check</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Montserrat:ital,wght@0,400;0,600;0,700;0,800;1,400&display=swap" rel="stylesheet">
+<style>:root{--navy:#123A5C;--deep:#0B2C47;--teal:#7FCDCB;--tealtext:#2A7F7C;--yellow:#F5C518;--grey:#5F6672;--card:#F5F8FA;--strip:#E8ECEF;--border:#DDE4EA;--muted:#A9B6C2;--green:#2D7D46;--red:#B03A2E;--amber:#8A6500}
+*{box-sizing:border-box}
+body{margin:0;font-family:'Montserrat',Arial,sans-serif;color:var(--navy);background:#fff;line-height:1.6;font-size:16px}
+a{color:var(--navy)}
+.skip{position:absolute;left:-999px}.skip:focus{left:12px;top:12px;background:var(--yellow);padding:8px 12px;z-index:10}
+.top{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;padding:14px 32px;border-bottom:1px solid var(--border)}
+.brand{display:flex;align-items:center;gap:10px;font-weight:800;font-size:12px;letter-spacing:.08em}
+.course{font-size:11px;font-weight:700;letter-spacing:.08em;color:var(--grey)}
+.progress{display:flex;align-items:center;gap:14px;padding:10px 32px;background:var(--card);border-bottom:1px solid var(--border);flex-wrap:wrap}
+.plabel{font-size:11px;font-weight:800;letter-spacing:.12em}
+.track{flex:1;min-width:140px;height:10px;background:var(--border);border-radius:5px;overflow:hidden}
+.fill{height:100%;background:var(--yellow)}
+.ptext{font-size:13px;font-weight:700}
+.hero{background:var(--deep);color:#fff;display:flex;justify-content:space-between;align-items:center;padding:48px 32px;gap:24px}
+.heroin{max-width:720px}
+.eyebrow{font-size:12px;font-weight:800;letter-spacing:.16em;color:var(--tealtext);margin-bottom:6px}
+.eyebrow.light{color:var(--teal)}
+.pill{display:inline-block;background:var(--yellow);color:var(--deep);font-weight:800;font-size:12px;letter-spacing:.08em;border-radius:20px;padding:5px 16px;margin:6px 0 10px}
+h1{font-size:44px;line-height:1.15;margin:8px 0;color:#fff}
+.sub{font-size:18px;color:#fff;margin:0 0 18px}
+.meta{list-style:none;padding:0;margin:0;display:flex;flex-wrap:wrap;gap:10px}
+.meta li{border:1px solid #27435C;border-radius:20px;padding:5px 14px;font-size:13px;color:#DDE4EA}
+.chev{width:220px;flex-shrink:0}
+.tracker{position:sticky;top:0;z-index:5;display:flex;gap:6px;padding:10px 32px;background:#fff;border-bottom:1px solid var(--border);overflow-x:auto}
+.tracker a{font-size:11px;font-weight:700;letter-spacing:.1em;text-decoration:none;color:var(--grey);padding:6px 10px;border-bottom:4px solid var(--border);white-space:nowrap}
+.tracker a:hover,.tracker a:focus{color:var(--navy);border-bottom-color:var(--yellow)}
+main{max-width:1040px;margin:0 auto;padding:12px 24px 40px}
+.sec{padding:34px 0;border-bottom:1px solid var(--border)}
+h2{font-size:28px;line-height:1.25;margin:0 0 16px}
+h3{font-size:18px;margin:0 0 10px}
+h4{font-size:16px;margin:0 0 6px}
+.body p{max-width:760px}
+.q{margin-bottom:2px}
+.card{background:var(--card);border:1px solid var(--border);border-radius:10px;padding:20px 22px}
+.card.hi{background:var(--navy);color:#fff;border-color:var(--navy)}
+.card.hi h4{color:var(--yellow)}
+.cq{font-weight:600}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:20px}
+.three,.cards3{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin:18px 0}
+.checks{padding-left:0;list-style:none}.checks li{padding-left:28px;position:relative;margin:6px 0}.checks li:before{content:"✓";position:absolute;left:4px;color:var(--green);font-weight:800}
+.roadmap{list-style:none;padding:0;margin:0}.roadmap li{display:grid;grid-template-columns:26px 74px 1fr auto;gap:8px;align-items:center;padding:7px 0;border-bottom:1px solid var(--border);font-size:14px}
+.rk{font-weight:800;font-size:11px;letter-spacing:.08em;color:var(--tealtext)}.rmin{color:var(--grey);font-size:13px}
+.callout{border-radius:10px;padding:14px 18px;margin:16px 0;max-width:800px}
+.callout.key{background:var(--strip)}.callout.warn{background:#FFF6D6}.callout.ex{background:var(--card);border:1px solid var(--border)}
+ol.steps{padding-left:22px}ol.steps li{margin:8px 0}
+.flow{list-style:none;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:12px;margin:20px 0}
+.flow li{background:var(--card);border:1px solid var(--border);border-radius:10px;padding:14px;display:flex;flex-direction:column;gap:4px}
+.flow small{color:var(--grey)}
+.num{display:inline-flex;align-items:center;justify-content:center;width:30px;height:30px;border-radius:50%;background:var(--navy);color:var(--yellow);font-weight:800;font-size:14px;margin-right:10px;flex-shrink:0}
+.viz{margin:20px 0}.viz figcaption{font-size:13px;color:var(--grey);margin-top:6px}
+.chart{width:100%;height:auto;background:#fff;border:1px solid var(--border);border-radius:10px}
+.chart .ax{font-size:11px;fill:var(--grey);font-family:inherit}.chart .lim{font-size:11px;font-weight:700;font-family:inherit}
+svg .lab{font-size:13px;font-weight:700;fill:var(--navy);font-family:inherit}svg .ax{font-size:11px;fill:var(--grey);font-family:inherit}svg .lim{font-size:12px;font-weight:800;font-family:inherit}
+.datatable{font-size:13px;margin-top:6px}.datatable table{border-collapse:collapse;margin-top:6px;overflow-x:auto;display:block}.datatable th,.datatable td{border:1px solid var(--border);padding:4px 7px;text-align:center}
+.chart circle[data-hl="1"].show{fill:var(--red);r:7}
+.chip{display:inline-block;border-radius:16px;padding:4px 14px;font-size:12px;font-weight:800;letter-spacing:.06em;margin-bottom:10px;color:#fff}
+.z-acc{background:var(--green)}.z-rew{background:var(--yellow);color:var(--deep)}.z-rej{background:var(--red)}
+.note{background:var(--strip);border-radius:10px;padding:12px 16px}
+.ncr{border:2px solid var(--navy);border-radius:10px;padding:14px 18px;max-width:520px}.ncrhead{font-weight:800;font-size:13px;letter-spacing:.06em;margin-bottom:8px}
+.ncrrow{display:flex;gap:10px;align-items:flex-end;margin:8px 0;font-size:14px}.ncrrow span:first-child{width:130px}.ncrrow .line{flex:1;border-bottom:1px solid var(--muted);height:18px}
+.video{background:var(--card);border:1px solid var(--border);border-radius:10px;padding:18px 20px;margin-bottom:18px}
+.vbadge{font-size:11px;font-weight:800;letter-spacing:.1em;color:var(--tealtext)}
+.vplaceholder{background:var(--deep);color:#fff;border-radius:8px;padding:28px 20px;margin:10px 0;font-size:14px}
+details summary{cursor:pointer;font-weight:700}
+details summary h2{display:inline;font-size:22px}
+.lead{font-size:17px}.small{font-size:13px;color:var(--grey)}
+.act-item,.q-item{background:var(--card);border:1px solid var(--border);border-radius:10px;padding:18px 20px;margin:16px 0}
+.stem{display:flex;align-items:flex-start;font-weight:600;margin:0 0 12px}
+.opts{display:flex;flex-wrap:wrap;gap:10px}.q-item .opts{flex-direction:column}
+.opt,.btn,.chk-lim{font:inherit;font-size:15px;text-align:left;background:#fff;color:var(--navy);border:2px solid var(--border);border-radius:8px;padding:10px 14px;cursor:pointer}
+.opt:hover,.opt:focus,.btn:focus,.chk-lim:focus{border-color:var(--navy);outline:3px solid var(--yellow);outline-offset:1px}
+.opt.right{border-color:var(--green);background:#E3F2E7}.opt.wrong{border-color:var(--red);background:#F9E3E0}
+.opt:disabled{cursor:default}
+.btn,.chk-lim{background:var(--navy);color:#fff;border-color:var(--navy);font-weight:700}
+.fb{margin:10px 0 0;font-size:15px}.fb.hint{color:var(--amber)}.fb.ok{color:var(--green)}.fb.reveal{color:var(--red)}
+.limits{display:flex;flex-wrap:wrap;gap:14px;align-items:flex-end;margin-bottom:6px}.limits label{display:flex;flex-direction:column;font-size:13px;font-weight:700}
+.limits input{font:inherit;padding:8px;border:2px solid var(--border);border-radius:8px;width:150px;margin-top:4px}
+.result{margin-top:20px;font-size:18px;font-weight:700}
+.complete{background:var(--deep);color:#fff;border-radius:14px;padding:34px 32px;margin:34px 0}.complete h2{color:#fff}.upnext{color:var(--yellow);font-weight:800;font-size:18px}
+.terms dt{font-weight:800;margin-top:12px}.terms dd{margin:2px 0 0}
+.sources li{margin:8px 0;font-size:14px;word-break:break-word}
+sup a{text-decoration:none;font-weight:700;color:var(--tealtext)}
+.foot{border-top:1px solid var(--border);padding:16px 32px;font-size:12px;color:var(--grey)}
+@media(max-width:760px){.two,.three,.cards3{grid-template-columns:1fr}.hero{flex-direction:column;align-items:flex-start;padding:32px 16px}h1{font-size:32px}.chev{width:140px}.top,.progress,.tracker{padding-left:16px;padding-right:16px}main{padding:8px 16px 32px}.roadmap li{grid-template-columns:26px 1fr auto}.rk{display:none}}
+@media print{.tracker,.skip{display:none}}
+[hidden]{display:none!important}
+
+.cards4{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin:18px 0}.cards2{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin:18px 0}
+.cards4 .card,.cards3 .card,.cards2 .card{margin:0}
+.tablewrap{overflow-x:auto;margin:16px 0}
+table.cmp{border-collapse:collapse;width:100%;font-size:14px;min-width:520px}
+table.cmp th,table.cmp td{border:1px solid var(--border);padding:9px 11px;text-align:left;vertical-align:top}
+table.cmp thead th{background:var(--navy);color:#fff;font-weight:700}
+table.cmp tbody th{background:var(--card);color:var(--navy);font-weight:700;white-space:nowrap}
+table.cmp tbody tr:nth-child(even) td{background:#FAFBFC}
+@media(max-width:900px){.cards4{grid-template-columns:1fr 1fr}}
+@media(max-width:560px){.cards4,.cards2{grid-template-columns:1fr}}
+
+.quiz-card{background:var(--card);border:1px solid var(--border);border-radius:10px;padding:18px 20px;margin:16px 0}
+.quiz-card .opts{flex-direction:column}
+.quiz-feedback{margin:10px 0 0;font-size:15px}.quiz-feedback.hint{color:var(--amber)}.quiz-feedback.ok{color:var(--green)}.quiz-feedback.reveal{color:var(--red)}
+a.cite{text-decoration:none;font-weight:700;color:var(--tealtext)}
+table.code code{font-family:Consolas,'Courier New',monospace;font-size:15px}
+table.cmp caption{caption-side:top;text-align:left;margin-bottom:6px;font-weight:700}
+.tour{display:flex;flex-wrap:wrap;gap:10px;margin:14px 0}
+.tourpanel{background:var(--strip);border-radius:10px;padding:12px 16px;min-height:52px;max-width:800px}
+.tour .opt[aria-pressed="true"]{border-color:var(--navy);background:#FFF6D6}
+.timeline{list-style:none;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin:14px 0}
+.timeline li{border:2px dashed var(--border);border-radius:10px;padding:10px;min-height:64px;font-size:14px}
+.timeline li.filled{border-style:solid;border-color:var(--green);background:#E3F2E7}
+.timeline .tn{font-weight:800;color:var(--tealtext);font-size:12px;letter-spacing:.08em;display:block}
+.datatable caption{text-align:left}
+.card.hi .small{color:#DDE4EA}.card.hi a.cite{color:#7FCDCB}.card.hi .cq{color:#fff}
+.act-item .stem{white-space:pre-line}.mathbox{font-size:17px;font-weight:600}
+.flipbtn{margin-top:8px}.flipans{margin-top:8px;font-weight:600}
+
+.checklist{counter-reset:ck;list-style:none;padding:0}.checklist li{counter-increment:ck;background:var(--card);border:1px solid var(--border);border-radius:8px;padding:10px 12px 10px 46px;margin:8px 0;position:relative}
+.checklist li:before{content:counter(ck);position:absolute;left:12px;top:9px;width:24px;height:24px;border-radius:50%;background:var(--navy);color:#F5C518;font-weight:800;text-align:center;line-height:24px}
+</style></head><body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="top"><div class="brand"><svg width="22" height="17" viewBox="0 0 22 17" aria-hidden="true"><path d="M0 0h11l11 8.5L11 17H0l11-8.5z" fill="#7FCDCB"/></svg><span>UNIVERSAL TECH MOVEMENT</span></div>
+<div class="course">Advanced Manufacturing Foundations Course  |  PART 2  |  MODULE 4 OF 4</div></header>
+<div class="hero"><div class="heroin"><div class="eyebrow light">PART 2  |  BLUEPRINT READING &amp; PRECISION MEASUREMENT</div><span class="pill">MODULE 4 OF 4</span>
+<h1>Blueprint Quality Check</h1><p class="sub">Check the print before you make the part</p>
+<ul class="meta"><li>⏱ About 2 hours</li><li>✅ Passing score: 75%</li><li>🎯 5-question learning check</li><li>No prior experience needed</li></ul></div>
+<svg class="chev" viewBox="0 0 220 120" aria-hidden="true"><path d="M0 0h60l50 60-50 60H0l50-60z" fill="#fff"/><path d="M90 0h60l50 60-50 60H90l50-60z" fill="#7FCDCB"/></svg></div>
+<nav class="tracker" aria-label="Module sections"><a href="#sec1">WHY CHECK</a><a href="#sec2">CHECKLIST</a><a href="#sec3">SPOT IT</a><a href="#sec4">WHAT TO DO</a><a href="#quiz">LEARNING CHECK</a></nav>
+<main id="main">
+<section class="sec intro"><div class="two"><div class="card"><div class="eyebrow">WHAT YOU WILL LEARN</div><h3>By the end of this module, you will be able to:</h3><ul class="checks"><li>List what a complete print needs</li><li>Check a print against a checklist</li><li>Spot missing or wrong information</li><li>Explain why each problem matters and what to do</li></ul></div>
+<div class="card"><div class="eyebrow">MODULE ROADMAP</div><h3>Here is what you will do</h3><ol class="roadmap"><li><span class="ricon" aria-hidden="true">▶</span><span class="rk">Watch</span><span class="rt">Check the Print First</span><span class="rmin">3 min</span></li><li><span class="ricon" aria-hidden="true">📄</span><span class="rk">Read</span><span class="rt">Why Check the Print</span><span class="rmin">15 min</span></li><li><span class="ricon" aria-hidden="true">📄</span><span class="rk">Read</span><span class="rt">The Completeness Checklist</span><span class="rmin">20 min</span></li><li><span class="ricon" aria-hidden="true">📄</span><span class="rk">Read</span><span class="rt">Spotting Problems</span><span class="rmin">20 min</span></li><li><span class="ricon" aria-hidden="true">📄</span><span class="rk">Read</span><span class="rt">What to Do</span><span class="rmin">15 min</span></li><li><span class="ricon" aria-hidden="true">🖱</span><span class="rk">Activity</span><span class="rt">Error Spotter</span><span class="rmin">30 min</span></li><li><span class="ricon" aria-hidden="true">✅</span><span class="rk">Check</span><span class="rt">Learning Check</span><span class="rmin">15 min</span></li></ol></div></div></section>
+<section id="sec1" class="sec"><div class="eyebrow">SECTION 1  ·  WHY CHECK</div><h2>Why check the print</h2>
+<div class="video"><div class="vbadge">▶ WATCH FIRST · ABOUT 3 MINUTES</div><h4>Check the Print First</h4>
+<div class="vplaceholder" role="note">Video coming soon. This video will appear here once it is recorded.</div>
+<details><summary>Read the transcript</summary><p>Welcome to Module 4, the last module in Part 2. Before you make a part, check the print. In this module, you will use a simple checklist to catch problems before they turn into scrap.</p><p>Print problems are much cheaper to catch before you start. Making a part from an old revision, or guessing at a missing size, can turn good work into scrap. A quick check at the start saves time and material.</p><p>Use six checks. Is the title block complete? Does the revision match the work order? Are all the needed views there? Does every feature have a size? Are the tolerances stated? Are the lines and symbols clear? If every answer is yes, the print passes this basic check. Then follow your site&#x27;s process for released drawings and work orders.</p><p>Here are three common problems. A hole has no size. The print says revision B, but the work order says revision C. And no tolerance is given for a key size, and the title block has none either. Each one means the part cannot be made right yet.</p><p>When you find a problem, stop and flag it to your lead. Do not guess a size, and do not measure the drawing with a ruler. Wait for a corrected print or a written answer. That is part of doing the job right.</p><p>Quality starts with the print. A correct print leads to a correct part, and inspectors check the part against that same print. You will learn more about inspection in Part 3.</p><p>Now it is your turn. Read through the module, then try the Error Spotter activity on a sample print. Then take the short learning check to finish Part 2.</p></details></div>
+<div class="body"><p>Print problems are much cheaper to catch before you start. Making a part from an old revision, or guessing at a missing size, can turn good work into scrap.</p>
+<div class="cards2"><div class="card hi"><h4>Caught early</h4><p>A quick fix before the first cut</p></div><div class="card"><h4>Caught late</h4><p>Scrap, rework, and lost time</p></div></div>
+<p>Always check that the print revision matches your work order.<a class="cite" href="#src-8" aria-label="Source 8"><sup>8</sup></a></p>
+<div class="callout ex"><strong>Scenario:</strong> A Georgia EV parts supplier catches a REV B print on a REV C job before the first cut.</div></div></section>
+<section id="sec2" class="sec"><div class="eyebrow">SECTION 2  ·  CHECKLIST</div><h2>The Blueprint Completeness Checklist</h2>
+<div class="body"><p>Six basic checks:<a class="cite" href="#src-8" aria-label="Source 8"><sup>8</sup></a><sup>,</sup><a class="cite" href="#src-9" aria-label="Source 9"><sup>9</sup></a></p>
+<ol class="checklist"><li>Title block is complete (part name and number, material, scale, drawn and approved by)</li><li>Revision matches the work order</li><li>All needed views are shown</li><li>Every feature has a dimension</li><li>Tolerances are stated, on the dimension or in the title block</li><li>Lines and symbols are clear</li></ol>
+<div class="callout key"><strong>If all six pass:</strong> the print passes this basic completeness check. Then follow your site's process for released drawings and work orders.</div></div></section>
+<section id="sec3" class="sec"><div class="eyebrow">SECTION 3  ·  SPOT IT</div><h2>Spotting problems</h2>
+<div class="body"><p>Three common problems. Each one means the part cannot be made right yet.<a class="cite" href="#src-9" aria-label="Source 9"><sup>9</sup></a></p>
+<figure class="viz"><svg viewBox="0 0 720 360" class="chart" role="img" aria-labelledby="epT epD"><title id="epT">Sample print with problems to find</title><desc id="epD">A sample print for Part 2201 with three views and a title block that says REV B. A work order card beside it says REV C. Problem 1: the revision does not match. Problem 2: the hole in the top view has a center line but no size. Problem 3: the overall length 4.000 has no tolerance, and the title block tolerance box is blank.</desc>
+<g font-family="Montserrat,Arial,sans-serif"><rect x="5" y="5" width="560" height="350" fill="#FFFFFF" stroke="#123A5C" stroke-width="2"/><g transform="translate(10,20)" fill="none" stroke="#123A5C" stroke-width="3"><path d="M40 150 L40 250 L200 250 L200 200 L120 200 L120 150 Z"/><line x1="70" y1="150" x2="70" y2="250" stroke-dasharray="8 6" stroke-width="2"/><line x1="90" y1="150" x2="90" y2="250" stroke-dasharray="8 6" stroke-width="2"/><rect x="40" y="40" width="160" height="80"/><line x1="120" y1="40" x2="120" y2="120"/><circle cx="80" cy="80" r="10"/><line x1="60" y1="80" x2="100" y2="80" stroke-width="1.5" stroke-dasharray="14 4 3 4"/><line x1="80" y1="60" x2="80" y2="100" stroke-width="1.5" stroke-dasharray="14 4 3 4"/><rect x="240" y="150" width="80" height="100"/><line x1="240" y1="200" x2="320" y2="200"/></g><g transform="translate(10,20)" stroke="#5F6672" stroke-width="1.2" fill="#5F6672"><line x1="40" y1="272" x2="200" y2="272"/><path d="M40 272 l8 -4 v8 z M200 272 l-8 -4 v8 z"/><text x="120" y="290" text-anchor="middle" font-size="12" stroke="none" font-family="Montserrat,Arial,sans-serif">4.000</text></g>
+<g transform="translate(250,282)"><rect width="305" height="68" fill="#F5F8FA" stroke="#123A5C" stroke-width="2"/><line x1="0" y1="22" x2="305" y2="22" stroke="#123A5C"/><line x1="0" y1="45" x2="305" y2="45" stroke="#123A5C"/><line x1="160" y1="22" x2="160" y2="68" stroke="#123A5C"/>
+<text x="10" y="16" font-size="12" font-weight="800" fill="#123A5C">STEP BLOCK  |  PART 2201</text><text x="10" y="38" font-size="11" fill="#123A5C">6061 AL  SCALE 1:2</text><text x="170" y="38" font-size="12" font-weight="800" fill="#B03A2E">REV B</text>
+<text x="10" y="61" font-size="11" fill="#123A5C">DRAWN: JM  APPR: KT</text><text x="170" y="61" font-size="11" fill="#123A5C">TOLERANCE: (blank)</text></g>
+<g transform="translate(585,30)"><rect width="125" height="110" rx="8" fill="#123A5C"/><text x="62" y="28" text-anchor="middle" font-size="12" font-weight="800" fill="#F5C518">WORK ORDER</text><text x="62" y="55" text-anchor="middle" font-size="12" fill="#FFFFFF">Part 2201</text><text x="62" y="80" text-anchor="middle" font-size="14" font-weight="800" fill="#FFFFFF">REV C</text><text x="62" y="100" text-anchor="middle" font-size="11" fill="#DDE4EA">Qty 50</text></g>
+<g id="ep1"><circle cx="485" cy="316" r="14" fill="#F5C518" stroke="#0B2C47" stroke-width="2"/><text x="485" y="321" text-anchor="middle" font-size="14" font-weight="800" fill="#0B2C47">1</text></g><g id="ep2"><circle cx="140" cy="95" r="14" fill="#F5C518" stroke="#0B2C47" stroke-width="2"/><text x="140" y="100" text-anchor="middle" font-size="14" font-weight="800" fill="#0B2C47">2</text></g><g id="ep3"><circle cx="195" cy="312" r="14" fill="#F5C518" stroke="#0B2C47" stroke-width="2"/><text x="195" y="317" text-anchor="middle" font-size="14" font-weight="800" fill="#0B2C47">3</text></g></g></svg><figcaption>Sample print with three numbered problems.</figcaption></figure>
+<div class="datatable"><table><caption class="small">Problems on the sample print (text version)</caption><thead><tr><th scope="col">#</th><th scope="col">Problem</th><th scope="col">Why it matters</th></tr></thead><tbody><tr><td>1</td><td>Outdated revision: REV B on a REV C job</td><td>You could make the wrong version</td></tr><tr><td>2</td><td>Missing dimension: the hole has no size</td><td>You would have to guess</td></tr><tr><td>3</td><td>Missing tolerance: 4.000 with no tolerance, and the title block is blank</td><td>You cannot tell if the part is good</td></tr></tbody></table></div></div></section>
+<section id="sec4" class="sec"><div class="eyebrow">SECTION 4  ·  WHAT TO DO</div><h2>What to do</h2>
+<div class="body"><p>When you find a problem:</p>
+<ol class="flow"><li><strong>1. Stop</strong><small>Before you start the job</small></li><li><strong>2. Flag</strong><small>Tell your lead</small></li><li><strong>3. Wait</strong><small>For a corrected print or a written answer</small></li></ol>
+<div class="callout warn"><strong>Do not scale the drawing.</strong> Do not guess a size or measure the drawing with a ruler.</div>
+<p>Quality starts with the print. Inspectors check the finished part against the same print. You will learn more in Part 3.</p></div></section>
+<section class="sec activity" id="activity"><div class="eyebrow">PRACTICE  ·  NOT GRADED</div><h2>Activity: Error Spotter</h2>
+<p class="lead">Check the sample print against the work order (Part 2201, REV C). For each check, choose what to do.</p>
+<figure class="viz"><svg viewBox="0 0 720 360" class="chart" role="img" aria-labelledby="epT2 epD2"><title id="epT2">Sample print with problems to find</title><desc id="epD2">A sample print for Part 2201 with three views and a title block that says REV B. A work order card beside it says REV C. Problem 1: the revision does not match. Problem 2: the hole in the top view has a center line but no size. Problem 3: the overall length 4.000 has no tolerance, and the title block tolerance box is blank.</desc>
+<g font-family="Montserrat,Arial,sans-serif"><rect x="5" y="5" width="560" height="350" fill="#FFFFFF" stroke="#123A5C" stroke-width="2"/><g transform="translate(10,20)" fill="none" stroke="#123A5C" stroke-width="3"><path d="M40 150 L40 250 L200 250 L200 200 L120 200 L120 150 Z"/><line x1="70" y1="150" x2="70" y2="250" stroke-dasharray="8 6" stroke-width="2"/><line x1="90" y1="150" x2="90" y2="250" stroke-dasharray="8 6" stroke-width="2"/><rect x="40" y="40" width="160" height="80"/><line x1="120" y1="40" x2="120" y2="120"/><circle cx="80" cy="80" r="10"/><line x1="60" y1="80" x2="100" y2="80" stroke-width="1.5" stroke-dasharray="14 4 3 4"/><line x1="80" y1="60" x2="80" y2="100" stroke-width="1.5" stroke-dasharray="14 4 3 4"/><rect x="240" y="150" width="80" height="100"/><line x1="240" y1="200" x2="320" y2="200"/></g><g transform="translate(10,20)" stroke="#5F6672" stroke-width="1.2" fill="#5F6672"><line x1="40" y1="272" x2="200" y2="272"/><path d="M40 272 l8 -4 v8 z M200 272 l-8 -4 v8 z"/><text x="120" y="290" text-anchor="middle" font-size="12" stroke="none" font-family="Montserrat,Arial,sans-serif">4.000</text></g>
+<g transform="translate(250,282)"><rect width="305" height="68" fill="#F5F8FA" stroke="#123A5C" stroke-width="2"/><line x1="0" y1="22" x2="305" y2="22" stroke="#123A5C"/><line x1="0" y1="45" x2="305" y2="45" stroke="#123A5C"/><line x1="160" y1="22" x2="160" y2="68" stroke="#123A5C"/>
+<text x="10" y="16" font-size="12" font-weight="800" fill="#123A5C">STEP BLOCK  |  PART 2201</text><text x="10" y="38" font-size="11" fill="#123A5C">6061 AL  SCALE 1:2</text><text x="170" y="38" font-size="12" font-weight="800" fill="#B03A2E">REV B</text>
+<text x="10" y="61" font-size="11" fill="#123A5C">DRAWN: JM  APPR: KT</text><text x="170" y="61" font-size="11" fill="#123A5C">TOLERANCE: (blank)</text></g>
+<g transform="translate(585,30)"><rect width="125" height="110" rx="8" fill="#123A5C"/><text x="62" y="28" text-anchor="middle" font-size="12" font-weight="800" fill="#F5C518">WORK ORDER</text><text x="62" y="55" text-anchor="middle" font-size="12" fill="#FFFFFF">Part 2201</text><text x="62" y="80" text-anchor="middle" font-size="14" font-weight="800" fill="#FFFFFF">REV C</text><text x="62" y="100" text-anchor="middle" font-size="11" fill="#DDE4EA">Qty 50</text></g>
+<g id="eq1"><circle cx="485" cy="316" r="14" fill="#F5C518" stroke="#0B2C47" stroke-width="2"/><text x="485" y="321" text-anchor="middle" font-size="14" font-weight="800" fill="#0B2C47">1</text></g><g id="eq2"><circle cx="140" cy="95" r="14" fill="#F5C518" stroke="#0B2C47" stroke-width="2"/><text x="140" y="100" text-anchor="middle" font-size="14" font-weight="800" fill="#0B2C47">2</text></g><g id="eq3"><circle cx="195" cy="312" r="14" fill="#F5C518" stroke="#0B2C47" stroke-width="2"/><text x="195" y="317" text-anchor="middle" font-size="14" font-weight="800" fill="#0B2C47">3</text></g></g></svg><figcaption>Sample print and work order for the Error Spotter.</figcaption></figure>
+<p class="small">You get one hint if you miss. Miss again and we will show you the answer and explain why.</p>
+<div class="act-item" data-ans="Complete: move on"><p class="stem"><span class="num">1</span>Check 1: The title block shows the part name, part number, material, scale, and who drew and approved it.</p><div class="opts" role="group" aria-label="Choose an answer for item 1"><button type="button" class="opt" data-v="Problem: flag it to your lead">Problem: flag it to your lead</button><button type="button" class="opt" data-v="Complete: move on">Complete: move on</button><button type="button" class="opt" data-v="Fix it yourself on the print">Fix it yourself on the print</button></div><p class="fb" aria-live="polite" data-hint="Is anything missing from the title block?" data-explanation="The title block is complete, so this check passes."></p></div>
+<div class="act-item" data-ans="Problem: flag it to your lead"><p class="stem"><span class="num">2</span>Check 2: The title block says REV B. The work order says REV C.</p><div class="opts" role="group" aria-label="Choose an answer for item 2"><button type="button" class="opt" data-v="Complete: move on">Complete: move on</button><button type="button" class="opt" data-v="Fix it yourself on the print">Fix it yourself on the print</button><button type="button" class="opt" data-v="Problem: flag it to your lead">Problem: flag it to your lead</button></div><p class="fb" aria-live="polite" data-hint="The revisions must match." data-explanation="The print is an outdated revision. Flag it and get the REV C print before you start."></p></div>
+<div class="act-item" data-ans="Complete: move on"><p class="stem"><span class="num">3</span>Check 3: The front, top, and right side views are all shown.</p><div class="opts" role="group" aria-label="Choose an answer for item 3"><button type="button" class="opt" data-v="Fix it yourself on the print">Fix it yourself on the print</button><button type="button" class="opt" data-v="Problem: flag it to your lead">Problem: flag it to your lead</button><button type="button" class="opt" data-v="Complete: move on">Complete: move on</button></div><p class="fb" aria-live="polite" data-hint="Do the views shown fully describe this part?" data-explanation="The views shown fully describe this sample part, so this check passes. Not every print needs three views; it needs the views that fully describe the part."></p></div>
+<div class="act-item" data-ans="Problem: flag it to your lead"><p class="stem"><span class="num">4</span>Check 4: The large hole in the top view has a center line but no size.</p><div class="opts" role="group" aria-label="Choose an answer for item 4"><button type="button" class="opt" data-v="Problem: flag it to your lead">Problem: flag it to your lead</button><button type="button" class="opt" data-v="Complete: move on">Complete: move on</button><button type="button" class="opt" data-v="Fix it yourself on the print">Fix it yourself on the print</button></div><p class="fb" aria-live="polite" data-hint="Every feature needs a size." data-explanation="This is a missing dimension. Flag it; do not guess or measure the drawing."></p></div>
+<div class="act-item" data-ans="Problem: flag it to your lead"><p class="stem"><span class="num">5</span>Check 5: The overall length is 4.000 in, but no tolerance is shown, and the title block has no general tolerance.</p><div class="opts" role="group" aria-label="Choose an answer for item 5"><button type="button" class="opt" data-v="Complete: move on">Complete: move on</button><button type="button" class="opt" data-v="Problem: flag it to your lead">Problem: flag it to your lead</button><button type="button" class="opt" data-v="Fix it yourself on the print">Fix it yourself on the print</button></div><p class="fb" aria-live="polite" data-hint="How close is close enough?" data-explanation="With no tolerance, you cannot tell if the part is good. Flag it."></p></div>
+<div class="act-item" data-ans="Problem: flag it to your lead"><p class="stem"><span class="num">6</span>Check 6: You notice the hole size is missing. A coworker says, &quot;Just measure it on the drawing.&quot; What do you do?</p><div class="opts" role="group" aria-label="Choose an answer for item 6"><button type="button" class="opt" data-v="Fix it yourself on the print">Fix it yourself on the print</button><button type="button" class="opt" data-v="Complete: move on">Complete: move on</button><button type="button" class="opt" data-v="Problem: flag it to your lead">Problem: flag it to your lead</button></div><p class="fb" aria-live="polite" data-hint="Should you scale the drawing?" data-explanation="Do not scale the drawing. Flag the missing dimension and wait for a corrected print."></p></div>
+
+</section>
+<section class="sec quiz" id="quiz"><div class="eyebrow">LEARNING CHECK</div><h2>Learning Check: 5 questions</h2>
+<p class="lead">Passing score 75%: you need at least 4 out of 5 correct. If you miss a question, you will get a hint and one more try. A question counts as correct if you get it right on either try. If you miss it twice, we will show you the right answer and explain why, and that question counts as incorrect.</p>
+<div class="quiz-card" data-ans="0"><p class="stem"><span class="num">1</span>Which of these is on the Blueprint Completeness Checklist?</p><div class="opts" role="group" aria-label="Question 1 options"><button type="button" class="opt" data-v="0">A. The revision matches the work order</button><button type="button" class="opt" data-v="1">B. The print is printed in color</button><button type="button" class="opt" data-v="2">C. The part is painted</button><button type="button" class="opt" data-v="3">D. The machine is warmed up</button></div><div class="quiz-feedback" aria-live="polite" data-hint="Think about what must match the job paperwork." data-explanation="The revision on the print must match the work order. It is one of the six checks."></div></div>
+<div class="quiz-card" data-ans="1"><p class="stem"><span class="num">2</span>Scenario: Your print says REV B, and the work order says REV C. What should you do?</p><div class="opts" role="group" aria-label="Question 2 options"><button type="button" class="opt" data-v="0">A. Make the part from REV B</button><button type="button" class="opt" data-v="1">B. Flag it and get the REV C print</button><button type="button" class="opt" data-v="2">C. Make half from each</button><button type="button" class="opt" data-v="3">D. Change the work order yourself</button></div><div class="quiz-feedback" aria-live="polite" data-hint="The revisions must match." data-explanation="Flag it and get the correct revision before you start."></div></div>
+<div class="quiz-card" data-ans="2"><p class="stem"><span class="num">3</span>Scenario: A hole on the print has no size. What should you do?</p><div class="opts" role="group" aria-label="Question 3 options"><button type="button" class="opt" data-v="0">A. Measure the drawing with a ruler</button><button type="button" class="opt" data-v="1">B. Guess from a similar part</button><button type="button" class="opt" data-v="2">C. Flag the missing dimension to your lead</button><button type="button" class="opt" data-v="3">D. Skip the hole</button></div><div class="quiz-feedback" aria-live="polite" data-hint="Do not guess and do not scale the drawing." data-explanation="Flag the missing dimension and wait for a corrected print."></div></div>
+<div class="quiz-card" data-ans="3"><p class="stem"><span class="num">4</span>Why is a missing tolerance a problem?</p><div class="opts" role="group" aria-label="Question 4 options"><button type="button" class="opt" data-v="0">A. It changes the part&#x27;s color</button><button type="button" class="opt" data-v="1">B. It makes the print too long</button><button type="button" class="opt" data-v="2">C. It means the part needs no inspection</button><button type="button" class="opt" data-v="3">D. You cannot tell how close is close enough, so you cannot tell if the part is good</button></div><div class="quiz-feedback" aria-live="polite" data-hint="Tolerance answers: how close is close enough?" data-explanation="Without a tolerance, there is no way to judge if the part is good. Flag it."></div></div>
+<div class="quiz-card" data-ans="0"><p class="stem"><span class="num">5</span>Scenario: All six checks pass. What does that mean?</p><div class="opts" role="group" aria-label="Question 5 options"><button type="button" class="opt" data-v="0">A. The print passes this basic completeness check</button><button type="button" class="opt" data-v="1">B. The part is already good</button><button type="button" class="opt" data-v="2">C. You can skip inspection</button><button type="button" class="opt" data-v="3">D. The revision does not matter</button></div><div class="quiz-feedback" aria-live="polite" data-hint="The checklist is about the print, not the part." data-explanation="The print passes this basic completeness check. Follow your site&#x27;s process for released drawings and work orders, and the finished part still gets inspected."></div></div>
+<div class="result" id="result" aria-live="polite"></div><button type="button" id="retake" class="btn" hidden>Retake the learning check</button></section>
+<section class="complete" id="wrap" aria-label="Part 2 complete"><div class="eyebrow light">PART 2 COMPLETE</div><h2>Part 2 complete - 2 of 9 Parts finished in the Advanced Manufacturing Foundations Course.</h2><p class="upnext">Up Next: Part 3 - Quality Control &amp; Inspection.</p><p>Great work. You can now read a print, recognize GD&amp;T, measure with precision tools, and check a print before you start.</p></section>
+<section class="sec refs"><details open><summary><h2>Key terms</h2></summary><dl class="terms"><dt>Completeness Checklist</dt><dd>A list of things a print must have before you use it.</dd><dt>Work Order</dt><dd>The job paperwork that says what to make, how many, and which print revision to use.</dd><dt>Missing Dimension</dt><dd>A size the part needs that the print does not show.</dd><dt>Outdated Revision</dt><dd>An older version of the print that does not match the work order.</dd><dt>Flag</dt><dd>To stop and report a problem with the print to your lead before you go on.</dd><dt>Scaling the Drawing</dt><dd>Measuring the drawing with a ruler to guess a size. Do not do it; ask for the missing dimension.</dd></dl></details>
+<details><summary><h2>Sources</h2></summary><p class="small">APA 7th edition. Numbers match the superscripts in this module and the Part 2 section of the course Sources document.</p><ol class="sources"><li id="src-8" value="8">WisTech Open. (2025). Blueprint reading. Wisconsin Technical College System. <a href="https://wtcs.pressbooks.pub/blueprintreading/">https://wtcs.pressbooks.pub/blueprintreading/</a></li><li id="src-9" value="9">American Society of Mechanical Engineers. (2018). ASME Y14.5-2018: Dimensioning and tolerancing. ASME. <a href="https://www.asme.org/codes-standards/find-codes-standards/y14-5-dimensioning-tolerancing">https://www.asme.org/codes-standards/find-codes-standards/y14-5-dimensioning-tolerancing</a></li></ol></details></section>
+</main>
+<footer class="foot">Universal Tech Movement  |  Part 2, Module 4: Blueprint Quality Check  |  Advanced Manufacturing Foundations Course</footer>
+<script>
+(function(){
+  function fbOf(item){return item.querySelector('.quiz-feedback, .fb');}
+  function twoAttempt(item,isRight,onDone){
+    const fb=fbOf(item);const hint=fb.dataset.hint, explanation=fb.dataset.explanation;
+    item._tries=(item._tries||0)+1;
+    if(isRight){fb.className=fb.classList[0]+' ok';fb.innerHTML='<strong>Correct.</strong> '+explanation;finish(item,true);onDone&&onDone(true);return;}
+    if(item._tries === 1){fb.className=fb.classList[0]+' hint';fb.innerHTML='<strong>Not quite. Try again.</strong> Hint: '+hint;return;}
+    fb.className=fb.classList[0]+' reveal';fb.innerHTML='<strong>The correct answer is now highlighted.</strong> '+explanation;finish(item,false);onDone&&onDone(false);
+  }
+  function finish(item,ok){
+    item.querySelectorAll('.opts .opt').forEach(b=>{b.disabled=true;if(b.dataset.v===item.dataset.ans)b.classList.add('right');});
+    item.dataset.done=ok?'right':'wrong';
+    const slot=item.dataset.slot&&document.getElementById(item.dataset.slot);
+    if(slot){slot.classList.add('filled');slot.querySelector('.st').textContent=item.dataset.label||item.dataset.ans;}
+  }
+  function bindChoice(item,onDone){
+    item.querySelectorAll('.opts .opt').forEach(b=>b.addEventListener('click',()=>{
+      if(item.dataset.done)return;
+      item.querySelectorAll('.opt.wrong').forEach(x=>x.classList.remove('wrong'));
+      const right=b.dataset.v===item.dataset.ans;
+      if(!right)b.classList.add('wrong');
+      twoAttempt(item,right,onDone);
+    }));
+  }
+  document.querySelectorAll('.activity .act-item').forEach(item=>bindChoice(item));
+  document.querySelectorAll('.flipbtn').forEach(b=>b.addEventListener('click',()=>{
+    const a=document.getElementById(b.getAttribute('aria-controls'));const open=a.hidden;a.hidden=!open;
+    b.setAttribute('aria-expanded',String(open));b.textContent=open?'Hide what to do':'Show what to do';}));
+  const qs=[...document.querySelectorAll('.quiz-card')];let answered=0,score=0;
+  const res=document.getElementById('result'),retake=document.getElementById('retake');
+  qs.forEach(item=>bindChoice(item,ok=>{answered++;if(ok)score++;if(answered===qs.length){
+    const pct=Math.round(score/qs.length*100),pass=pct >= 75;
+    res.innerHTML=(pass?'You passed: ':'You scored ')+score+' of '+qs.length+'. '+(pass?'Nice work. You can move on.':'You need at least 4 of 5 correct to pass. Review the sections, then try again.');
+    res.style.color=pass?'#2D7D46':'#B03A2E';if(!pass)retake.hidden=false;
+    const done=document.querySelector('section.complete[data-gated]'),note=document.getElementById('finishnote');
+    if(pass&&done){done.hidden=false;if(note)note.hidden=true;}}}));
+  retake&&retake.addEventListener('click',()=>{answered=0;score=0;res.textContent='';retake.hidden=true;
+    qs.forEach(it=>{delete it.dataset.done;it._tries=0;it.querySelectorAll('.opt').forEach(b=>{b.disabled=false;b.classList.remove('right','wrong');});const f=fbOf(it);f.className='quiz-feedback';f.textContent='';});
+    document.getElementById('quiz').scrollIntoView();});
+})();
+</script></body></html>

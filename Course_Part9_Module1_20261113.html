@@ -1,0 +1,239 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Part 9 | Module 1: Career Pathway Mapping</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Montserrat:ital,wght@0,400;0,600;0,700;0,800;1,400&display=swap" rel="stylesheet">
+<style>:root{--navy:#123A5C;--deep:#0B2C47;--teal:#7FCDCB;--tealtext:#2A7F7C;--yellow:#F5C518;--grey:#5F6672;--card:#F5F8FA;--strip:#E8ECEF;--border:#DDE4EA;--muted:#A9B6C2;--green:#2D7D46;--red:#B03A2E;--amber:#8A6500}
+*{box-sizing:border-box}
+body{margin:0;font-family:'Montserrat',Arial,sans-serif;color:var(--navy);background:#fff;line-height:1.6;font-size:16px}
+a{color:var(--navy)}
+.skip{position:absolute;left:-999px}.skip:focus{left:12px;top:12px;background:var(--yellow);padding:8px 12px;z-index:10}
+.top{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;padding:14px 32px;border-bottom:1px solid var(--border)}
+.brand{display:flex;align-items:center;gap:10px;font-weight:800;font-size:12px;letter-spacing:.08em}
+.course{font-size:11px;font-weight:700;letter-spacing:.08em;color:var(--grey)}
+.progress{display:flex;align-items:center;gap:14px;padding:10px 32px;background:var(--card);border-bottom:1px solid var(--border);flex-wrap:wrap}
+.plabel{font-size:11px;font-weight:800;letter-spacing:.12em}
+.track{flex:1;min-width:140px;height:10px;background:var(--border);border-radius:5px;overflow:hidden}
+.fill{height:100%;background:var(--yellow)}
+.ptext{font-size:13px;font-weight:700}
+.hero{background:var(--deep);color:#fff;display:flex;justify-content:space-between;align-items:center;padding:48px 32px;gap:24px}
+.heroin{max-width:720px}
+.eyebrow{font-size:12px;font-weight:800;letter-spacing:.16em;color:var(--tealtext);margin-bottom:6px}
+.eyebrow.light{color:var(--teal)}
+.pill{display:inline-block;background:var(--yellow);color:var(--deep);font-weight:800;font-size:12px;letter-spacing:.08em;border-radius:20px;padding:5px 16px;margin:6px 0 10px}
+h1{font-size:44px;line-height:1.15;margin:8px 0;color:#fff}
+.sub{font-size:18px;color:#fff;margin:0 0 18px}
+.meta{list-style:none;padding:0;margin:0;display:flex;flex-wrap:wrap;gap:10px}
+.meta li{border:1px solid #27435C;border-radius:20px;padding:5px 14px;font-size:13px;color:#DDE4EA}
+.chev{width:220px;flex-shrink:0}
+.tracker{position:sticky;top:0;z-index:5;display:flex;gap:6px;padding:10px 32px;background:#fff;border-bottom:1px solid var(--border);overflow-x:auto}
+.tracker a{font-size:11px;font-weight:700;letter-spacing:.1em;text-decoration:none;color:var(--grey);padding:6px 10px;border-bottom:4px solid var(--border);white-space:nowrap}
+.tracker a:hover,.tracker a:focus{color:var(--navy);border-bottom-color:var(--yellow)}
+main{max-width:1040px;margin:0 auto;padding:12px 24px 40px}
+.sec{padding:34px 0;border-bottom:1px solid var(--border)}
+h2{font-size:28px;line-height:1.25;margin:0 0 16px}
+h3{font-size:18px;margin:0 0 10px}
+h4{font-size:16px;margin:0 0 6px}
+.body p{max-width:760px}
+.q{margin-bottom:2px}
+.card{background:var(--card);border:1px solid var(--border);border-radius:10px;padding:20px 22px}
+.card.hi{background:var(--navy);color:#fff;border-color:var(--navy)}
+.card.hi h4{color:var(--yellow)}
+.cq{font-weight:600}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:20px}
+.three,.cards3{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin:18px 0}
+.checks{padding-left:0;list-style:none}.checks li{padding-left:28px;position:relative;margin:6px 0}.checks li:before{content:"✓";position:absolute;left:4px;color:var(--green);font-weight:800}
+.roadmap{list-style:none;padding:0;margin:0}.roadmap li{display:grid;grid-template-columns:26px 74px 1fr auto;gap:8px;align-items:center;padding:7px 0;border-bottom:1px solid var(--border);font-size:14px}
+.rk{font-weight:800;font-size:11px;letter-spacing:.08em;color:var(--tealtext)}.rmin{color:var(--grey);font-size:13px}
+.callout{border-radius:10px;padding:14px 18px;margin:16px 0;max-width:800px}
+.callout.key{background:var(--strip)}.callout.warn{background:#FFF6D6}.callout.ex{background:var(--card);border:1px solid var(--border)}
+ol.steps{padding-left:22px}ol.steps li{margin:8px 0}
+.flow{list-style:none;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:12px;margin:20px 0}
+.flow li{background:var(--card);border:1px solid var(--border);border-radius:10px;padding:14px;display:flex;flex-direction:column;gap:4px}
+.flow small{color:var(--grey)}
+.num{display:inline-flex;align-items:center;justify-content:center;width:30px;height:30px;border-radius:50%;background:var(--navy);color:var(--yellow);font-weight:800;font-size:14px;margin-right:10px;flex-shrink:0}
+.viz{margin:20px 0}.viz figcaption{font-size:13px;color:var(--grey);margin-top:6px}
+.chart{width:100%;height:auto;background:#fff;border:1px solid var(--border);border-radius:10px}
+.chart .ax{font-size:11px;fill:var(--grey);font-family:inherit}.chart .lim{font-size:11px;font-weight:700;font-family:inherit}
+svg .lab{font-size:13px;font-weight:700;fill:var(--navy);font-family:inherit}svg .ax{font-size:11px;fill:var(--grey);font-family:inherit}svg .lim{font-size:12px;font-weight:800;font-family:inherit}
+.datatable{font-size:13px;margin-top:6px}.datatable table{border-collapse:collapse;margin-top:6px;overflow-x:auto;display:block}.datatable th,.datatable td{border:1px solid var(--border);padding:4px 7px;text-align:center}
+.chart circle[data-hl="1"].show{fill:var(--red);r:7}
+.chip{display:inline-block;border-radius:16px;padding:4px 14px;font-size:12px;font-weight:800;letter-spacing:.06em;margin-bottom:10px;color:#fff}
+.z-acc{background:var(--green)}.z-rew{background:var(--yellow);color:var(--deep)}.z-rej{background:var(--red)}
+.note{background:var(--strip);border-radius:10px;padding:12px 16px}
+.ncr{border:2px solid var(--navy);border-radius:10px;padding:14px 18px;max-width:520px}.ncrhead{font-weight:800;font-size:13px;letter-spacing:.06em;margin-bottom:8px}
+.ncrrow{display:flex;gap:10px;align-items:flex-end;margin:8px 0;font-size:14px}.ncrrow span:first-child{width:130px}.ncrrow .line{flex:1;border-bottom:1px solid var(--muted);height:18px}
+.video{background:var(--card);border:1px solid var(--border);border-radius:10px;padding:18px 20px;margin-bottom:18px}
+.vbadge{font-size:11px;font-weight:800;letter-spacing:.1em;color:var(--tealtext)}
+.vplaceholder{background:var(--deep);color:#fff;border-radius:8px;padding:28px 20px;margin:10px 0;font-size:14px}
+details summary{cursor:pointer;font-weight:700}
+details summary h2{display:inline;font-size:22px}
+.lead{font-size:17px}.small{font-size:13px;color:var(--grey)}
+.act-item,.q-item{background:var(--card);border:1px solid var(--border);border-radius:10px;padding:18px 20px;margin:16px 0}
+.stem{display:flex;align-items:flex-start;font-weight:600;margin:0 0 12px}
+.opts{display:flex;flex-wrap:wrap;gap:10px}.q-item .opts{flex-direction:column}
+.opt,.btn,.chk-lim{font:inherit;font-size:15px;text-align:left;background:#fff;color:var(--navy);border:2px solid var(--border);border-radius:8px;padding:10px 14px;cursor:pointer}
+.opt:hover,.opt:focus,.btn:focus,.chk-lim:focus{border-color:var(--navy);outline:3px solid var(--yellow);outline-offset:1px}
+.opt.right{border-color:var(--green);background:#E3F2E7}.opt.wrong{border-color:var(--red);background:#F9E3E0}
+.opt:disabled{cursor:default}
+.btn,.chk-lim{background:var(--navy);color:#fff;border-color:var(--navy);font-weight:700}
+.fb{margin:10px 0 0;font-size:15px}.fb.hint{color:var(--amber)}.fb.ok{color:var(--green)}.fb.reveal{color:var(--red)}
+.limits{display:flex;flex-wrap:wrap;gap:14px;align-items:flex-end;margin-bottom:6px}.limits label{display:flex;flex-direction:column;font-size:13px;font-weight:700}
+.limits input{font:inherit;padding:8px;border:2px solid var(--border);border-radius:8px;width:150px;margin-top:4px}
+.result{margin-top:20px;font-size:18px;font-weight:700}
+.complete{background:var(--deep);color:#fff;border-radius:14px;padding:34px 32px;margin:34px 0}.complete h2{color:#fff}.upnext{color:var(--yellow);font-weight:800;font-size:18px}
+.terms dt{font-weight:800;margin-top:12px}.terms dd{margin:2px 0 0}
+.sources li{margin:8px 0;font-size:14px;word-break:break-word}
+sup a{text-decoration:none;font-weight:700;color:var(--tealtext)}
+.foot{border-top:1px solid var(--border);padding:16px 32px;font-size:12px;color:var(--grey)}
+@media(max-width:760px){.two,.three,.cards3{grid-template-columns:1fr}.hero{flex-direction:column;align-items:flex-start;padding:32px 16px}h1{font-size:32px}.chev{width:140px}.top,.progress,.tracker{padding-left:16px;padding-right:16px}main{padding:8px 16px 32px}.roadmap li{grid-template-columns:26px 1fr auto}.rk{display:none}}
+@media print{.tracker,.skip{display:none}}
+[hidden]{display:none!important}
+
+.cards4{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin:18px 0}.cards2{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin:18px 0}
+.cards4 .card,.cards3 .card,.cards2 .card{margin:0}
+.tablewrap{overflow-x:auto;margin:16px 0}
+table.cmp{border-collapse:collapse;width:100%;font-size:14px;min-width:520px}
+table.cmp th,table.cmp td{border:1px solid var(--border);padding:9px 11px;text-align:left;vertical-align:top}
+table.cmp thead th{background:var(--navy);color:#fff;font-weight:700}
+table.cmp tbody th{background:var(--card);color:var(--navy);font-weight:700;white-space:nowrap}
+table.cmp tbody tr:nth-child(even) td{background:#FAFBFC}
+@media(max-width:900px){.cards4{grid-template-columns:1fr 1fr}}
+@media(max-width:560px){.cards4,.cards2{grid-template-columns:1fr}}
+
+.quiz-card{background:var(--card);border:1px solid var(--border);border-radius:10px;padding:18px 20px;margin:16px 0}
+.quiz-card .opts{flex-direction:column}
+.quiz-feedback{margin:10px 0 0;font-size:15px}.quiz-feedback.hint{color:var(--amber)}.quiz-feedback.ok{color:var(--green)}.quiz-feedback.reveal{color:var(--red)}
+a.cite{text-decoration:none;font-weight:700;color:var(--tealtext)}
+table.code code{font-family:Consolas,'Courier New',monospace;font-size:15px}
+table.cmp caption{caption-side:top;text-align:left;margin-bottom:6px;font-weight:700}
+.tour{display:flex;flex-wrap:wrap;gap:10px;margin:14px 0}
+.tourpanel{background:var(--strip);border-radius:10px;padding:12px 16px;min-height:52px;max-width:800px}
+.tour .opt[aria-pressed="true"]{border-color:var(--navy);background:#FFF6D6}
+.timeline{list-style:none;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin:14px 0}
+.timeline li{border:2px dashed var(--border);border-radius:10px;padding:10px;min-height:64px;font-size:14px}
+.timeline li.filled{border-style:solid;border-color:var(--green);background:#E3F2E7}
+.timeline .tn{font-weight:800;color:var(--tealtext);font-size:12px;letter-spacing:.08em;display:block}
+.datatable caption{text-align:left}
+.card.hi .small{color:#DDE4EA}.card.hi a.cite{color:#7FCDCB}.card.hi .cq{color:#fff}
+.act-item .stem{white-space:pre-line}.mathbox{font-size:17px;font-weight:600}
+.flipbtn{margin-top:8px}.flipans{margin-top:8px;font-weight:600}
+
+.pmap{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin:14px 0}.pcol{background:var(--card);border:1px solid var(--border);border-radius:10px;padding:12px;display:flex;flex-direction:column;gap:8px}
+.pcol h4{margin:0 0 4px;color:var(--tealtext);letter-spacing:.08em;text-transform:uppercase;font-size:13px}.pmap .role[aria-pressed="true"]{border-color:var(--navy);background:#FFF6D6}
+.rlabel{display:block;padding:10px 14px;border:1px dashed var(--border);border-radius:8px;color:var(--grey,#5F6672);font-size:15px}
+.skillcheck{list-style:none;padding-left:0}.skillcheck li{margin:6px 0}.skillcheck input{width:auto;margin-right:8px}
+.planner{background:var(--card);border:1px solid var(--border);border-radius:12px;padding:18px 20px;margin:22px 0}
+.pgrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.pf{display:flex;flex-direction:column}.plab{font-size:14px;letter-spacing:0;font-weight:700;margin-bottom:4px}
+.pf input,.pf textarea{width:100%;box-sizing:border-box;font:inherit;padding:8px;border:2px solid var(--border);border-radius:8px}
+.pbtns{display:flex;flex-wrap:wrap;gap:10px;margin-top:14px}.nextstep{color:var(--yellow);font-weight:800;font-size:18px}
+.finishnote{background:var(--strip);border-radius:10px;padding:14px 18px;font-weight:700}
+@media (max-width:700px){.pmap,.pgrid{grid-template-columns:1fr}}
+@media print{.planner{border:none}.pbtns{display:none}}
+</style></head><body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="top"><div class="brand"><svg width="22" height="17" viewBox="0 0 22 17" aria-hidden="true"><path d="M0 0h11l11 8.5L11 17H0l11-8.5z" fill="#7FCDCB"/></svg><span>UNIVERSAL TECH MOVEMENT</span></div>
+<div class="course">Advanced Manufacturing Foundations Course  |  PART 9  |  MODULE 1 OF 4</div></header>
+<div class="progress-wrap"><div class="progress" aria-label="Part 9 progress"><div class="plabel">PART 9 PROGRESS</div><div class="track"><div class="fill progress-fill" style="width:25%"></div></div><div class="ptext">Module 1 of 4 - 25%</div></div></div>
+<div class="hero"><div class="heroin"><div class="eyebrow light">PART 9  |  MANUFACTURING CAREERS &amp; SKILLS READINESS</div><span class="pill">MODULE 1 OF 4</span>
+<h1>Career Pathway Mapping</h1><p class="sub">Find roles that fit you, and plan one real next step</p>
+<ul class="meta"><li>⏱ About 1 hour</li><li>✅ Passing score: 75%</li><li>🎯 5-question learning check</li><li>No prior experience needed</li></ul></div>
+<svg class="chev" viewBox="0 0 220 120" aria-hidden="true"><path d="M0 0h60l50 60-50 60H0l50-60z" fill="#fff"/><path d="M90 0h60l50 60-50 60H90l50-60z" fill="#7FCDCB"/></svg></div>
+<nav class="tracker" aria-label="Module sections"><a href="#sec1">OPENINGS</a><a href="#sec2">THE MAP</a><a href="#sec3">INTERESTS</a><a href="#sec4">YOUR PLAN</a><a href="#quiz">LEARNING CHECK</a></nav>
+<main id="main">
+<section class="sec intro"><div class="two"><div class="card"><div class="eyebrow">WHAT YOU WILL LEARN</div><h3>By the end of this module, you will be able to:</h3><ul class="checks"><li>Describe entry, skilled, and advanced manufacturing roles</li><li>Find current pay and education data for a role</li><li>Match roles to your interests and strengths</li><li>Plan one specific next step</li></ul></div>
+<div class="card"><div class="eyebrow">MODULE ROADMAP</div><h3>Here is what you will do</h3><ol class="roadmap"><li><span class="ricon" aria-hidden="true">▶</span><span class="rk">Watch</span><span class="rt">Find Your Place in Manufacturing</span><span class="rmin">3 min</span></li><li><span class="ricon" aria-hidden="true">📄</span><span class="rk">Read</span><span class="rt">Where Jobs Come From</span><span class="rmin">6 min</span></li><li><span class="ricon" aria-hidden="true">📄</span><span class="rk">Read</span><span class="rt">The Career Pathway Map</span><span class="rmin">10 min</span></li><li><span class="ricon" aria-hidden="true">📄</span><span class="rk">Read</span><span class="rt">Skills and Interests</span><span class="rmin">6 min</span></li><li><span class="ricon" aria-hidden="true">📄</span><span class="rk">Read</span><span class="rt">Ways In and Your Plan</span><span class="rmin">6 min</span></li><li><span class="ricon" aria-hidden="true">🖱</span><span class="rk">Activity</span><span class="rt">Career Pathway Map</span><span class="rmin">15 min</span></li><li><span class="ricon" aria-hidden="true">✅</span><span class="rk">Check</span><span class="rt">Learning Check</span><span class="rmin">10 min</span></li></ol></div></div></section>
+<section id="sec1" class="sec"><div class="eyebrow">SECTION 1  ·  OPENINGS</div><h2>Where jobs come from</h2>
+<div class="video"><div class="vbadge">▶ WATCH FIRST · ABOUT 3 MINUTES</div><h4>Find Your Place in Manufacturing</h4>
+<div class="vplaceholder" role="note">Video coming soon. This video will appear here once it is recorded.</div>
+<details><summary>Read the transcript</summary><p>Welcome to Part 9, Manufacturing Careers and Skills Readiness. In this first module, you will explore the kinds of jobs in advanced manufacturing, match them to what you like and what you do well, and plan one real next step.</p><p>Manufacturing has job openings every year. Some come from new jobs as plants grow. Many come from replacing workers who retire or move to other jobs. Openings exist at every level, from entry roles to skilled trades to leadership.</p><p>One way to picture a career path is in three levels. Entry roles include assemblers, production technicians, and machine operators. Skilled roles include machinists, quality inspectors, and semiconductor processing technicians. Advanced roles include leads, programmers, supervisors, and engineers. Many people move up as they gain skills and credentials.</p><p>Start with you. Do you like hands-on work? Assembly or machining may fit. Do you notice small details? Quality inspection may fit. Do you like figuring out why a machine stopped? Maintenance may fit. Skills you already have, like teamwork and showing up on time, carry over to any role.</p><p>There is more than one way to move toward a role. A credential shows employers what you know. A Registered Apprenticeship lets you earn a paycheck while you train. And many entry roles include on-the-job training, so you can apply now and keep learning.</p><p>A good career plan is specific. List three roles you want to explore, then pick one as your target. List the skills you already have. Then pick one step you can take this week, like signing up for a credential class or searching for an apprenticeship near you.</p><p>Now it is your turn. Read through the module, then try the Career Pathway Map activity and fill in your own My Next Step plan. Then take the short learning check.</p></details></div>
+<div class="body"><p>Manufacturing has job openings every year. Openings come from new jobs and from replacing workers who retire or change jobs.<a class="cite" href="#src-1" aria-label="Source 1"><sup>1</sup></a></p>
+<figure class="viz"><svg viewBox="0 0 680 230" class="chart" role="img" aria-labelledby="opT opD"><title id="opT">Where job openings come from</title><desc id="opD">Two arrows point into a box labeled Job openings. One arrow is labeled New jobs, as plants grow. The other is labeled Replacing workers, who retire or change jobs.</desc>
+<g font-family="Montserrat,Arial,sans-serif"><rect x="20" y="20" width="250" height="80" rx="12" fill="#F5F8FA" stroke="#DDE4EA"/><text x="145" y="55" text-anchor="middle" font-size="18" font-weight="800" fill="#123A5C">New jobs</text><text x="145" y="80" text-anchor="middle" font-size="14" fill="#5F6672">as plants grow</text>
+<rect x="20" y="130" width="250" height="80" rx="12" fill="#F5F8FA" stroke="#DDE4EA"/><text x="145" y="165" text-anchor="middle" font-size="18" font-weight="800" fill="#123A5C">Replacing workers</text><text x="145" y="190" text-anchor="middle" font-size="14" fill="#5F6672">who retire or change jobs</text>
+<path d="M275 60 L420 105" stroke="#2A7F7C" stroke-width="5"/><path d="M275 170 L420 125" stroke="#2A7F7C" stroke-width="5"/><path d="M412 92 L440 115 L405 120 Z" fill="#2A7F7C"/><path d="M405 110 L440 115 L412 138 Z" fill="#2A7F7C"/>
+<rect x="445" y="65" width="215" height="100" rx="14" fill="#123A5C"/><text x="552" y="108" text-anchor="middle" font-size="20" font-weight="800" fill="#F5C518">Job openings</text><text x="552" y="135" text-anchor="middle" font-size="14" fill="#FFFFFF">at every level</text></g></svg><figcaption>Where job openings come from.</figcaption></figure>
+<p>Advanced manufacturing roles and skills, like continuous improvement, are in demand.<a class="cite" href="#src-3" aria-label="Source 3"><sup>3</sup></a></p>
+<p>Many entry roles start with a high school diploma or equivalent and on-the-job training. Some roles prefer a certificate or an associate's degree.<a class="cite" href="#src-1" aria-label="Source 1"><sup>1</sup></a><sup>,</sup><a class="cite" href="#src-2" aria-label="Source 2"><sup>2</sup></a></p></div></section>
+<section id="sec2" class="sec"><div class="eyebrow">SECTION 2  ·  THE MAP</div><h2>The Career Pathway Map</h2>
+<div class="body"><p>One way to picture a career path is in three levels:</p>
+<ul><li><strong>Entry:</strong> assembler, production technician, machine operator, food processing equipment worker</li><li><strong>Skilled:</strong> machinist, quality inspector, semiconductor processing technician, maintenance technician</li><li><strong>Advanced:</strong> lead, CNC programmer, supervisor, engineer</li></ul>
+<p>Explore the map. Five roles have short profile cards.<a class="cite" href="#src-2" aria-label="Source 2"><sup>2</sup></a></p>
+<div class="pmap" aria-label="Career Pathway Map"><div class="pcol"><h4>Entry</h4><button type="button" class="opt role" data-role="asm" aria-pressed="false" aria-controls="rolepanel">Assembler</button><button type="button" class="opt role" data-role="food" aria-pressed="false" aria-controls="rolepanel">Food processing equipment worker</button><span class="rlabel">Production technician</span><span class="rlabel">Machine operator</span></div><div class="pcol"><h4>Skilled</h4><button type="button" class="opt role" data-role="semi" aria-pressed="false" aria-controls="rolepanel">Semiconductor processing technician</button><button type="button" class="opt role" data-role="mach" aria-pressed="false" aria-controls="rolepanel">Machinist</button><button type="button" class="opt role" data-role="qual" aria-pressed="false" aria-controls="rolepanel">Quality inspector</button><span class="rlabel">Maintenance technician</span></div><div class="pcol"><h4>Advanced</h4><span class="rlabel">Lead</span><span class="rlabel">CNC programmer</span><span class="rlabel">Supervisor</span><span class="rlabel">Engineer</span></div></div><p class="small">Roles with a button open a short profile. Other roles are shown as labels only.</p><div class="tourpanel" id="rolepanel" aria-live="polite">Choose a role button to see its profile.</div><script>(function(){const P={"semi": "<h4>Semiconductor processing technician</h4><p><strong>What the job does:</strong> Helps make microchips. Checks that automated machines run within set limits so the chips work.</p><p><strong>Typical education and training:</strong> A high school diploma or equivalent. Some finish a certificate or associate's degree. On-the-job training, often 1 month to 1 year.</p><p><strong>A credential that may help:</strong> Safety training like OSHA 10 (see Module 3).</p><p><strong>Scenario:</strong> You might do this job at a Central Texas chip plant.</p><p><a href=\"https://www.bls.gov/ooh/production/semiconductor-processing-technicians.htm\">Check current pay and education on the BLS page</a></p>", "mach": "<h4>Machinist</h4><p><strong>What the job does:</strong> Sets up and runs machines, like CNC machines, to make precise metal parts.</p><p><strong>Typical education and training:</strong> A high school diploma or equivalent. Training on the job or through an apprenticeship, a technical school, or a community college.</p><p><strong>A credential that may help:</strong> A NIMS machining credential (see Module 3).</p><p><strong>Scenario:</strong> You might do this job at a Western North Carolina aerospace shop.</p><p><a href=\"https://www.bls.gov/ooh/production/machinists-and-tool-and-die-makers.htm\">Check current pay and education on the BLS page</a></p>", "asm": "<h4>Assembler</h4><p><strong>What the job does:</strong> Builds finished products and the parts that go into them, using hand tools and machines. Checks for mistakes along the way.</p><p><strong>Typical education and training:</strong> A high school diploma or equivalent. Several months of on-the-job training.</p><p><strong>A credential that may help:</strong> MSSC CPT (see Module 3).</p><p><strong>Scenario:</strong> You might do this job at a Georgia EV plant.</p><p><a href=\"https://www.bls.gov/ooh/production/assemblers-and-fabricators.htm\">Check current pay and education on the BLS page</a></p>", "food": "<h4>Food processing equipment worker</h4><p><strong>What the job does:</strong> Runs machines that mix, cook, or process ingredients to make food products.</p><p><strong>Typical education and training:</strong> Varies. Some jobs need no diploma; others ask for a high school diploma or equivalent. Workers learn on the job.</p><p><strong>A credential that may help:</strong> Safety training like OSHA 10 (see Module 3).</p><p><strong>Scenario:</strong> You might do this job at a Georgia food plant.</p><p><a href=\"https://www.bls.gov/ooh/production/food-and-tobacco-processing-workers.htm\">Check current pay and education on the BLS page</a></p>", "qual": "<h4>Quality inspector</h4><p><strong>What the job does:</strong> Checks products and materials against drawings and specs. Measures parts with tools like calipers and gauges.</p><p><strong>Typical education and training:</strong> A high school diploma or equivalent. On-the-job training, often up to 1 year.</p><p><strong>A credential that may help:</strong> MSSC CPT, which includes Quality Practices & Measurement (see Module 3).</p><p><a href=\"https://www.bls.gov/ooh/production/quality-control-inspectors.htm\">Check current pay and education on the BLS page</a></p>"};document.querySelectorAll(".pmap .role").forEach(b=>b.addEventListener("click",()=>{document.querySelectorAll(".pmap .role").forEach(x=>x.setAttribute("aria-pressed","false"));b.setAttribute("aria-pressed","true");document.getElementById("rolepanel").innerHTML=P[b.dataset.role];}));})();</script>
+<div class="datatable"><table><caption class="small">Role profiles (text version of the map)</caption><thead><tr><th scope="col">Role</th><th scope="col">Level</th><th scope="col">What the job does</th><th scope="col">Typical education and training</th><th scope="col">A credential that may help</th></tr></thead><tbody><tr><td>Semiconductor processing technician</td><td>Skilled</td><td>Helps make microchips. Checks that automated machines run within set limits so the chips work.</td><td>A high school diploma or equivalent. Some finish a certificate or associate's degree. On-the-job training, often 1 month to 1 year.</td><td>Safety training like OSHA 10 (see Module 3).</td></tr><tr><td>Machinist</td><td>Skilled</td><td>Sets up and runs machines, like CNC machines, to make precise metal parts.</td><td>A high school diploma or equivalent. Training on the job or through an apprenticeship, a technical school, or a community college.</td><td>A NIMS machining credential (see Module 3).</td></tr><tr><td>Assembler</td><td>Entry</td><td>Builds finished products and the parts that go into them, using hand tools and machines. Checks for mistakes along the way.</td><td>A high school diploma or equivalent. Several months of on-the-job training.</td><td>MSSC CPT (see Module 3).</td></tr><tr><td>Food processing equipment worker</td><td>Entry</td><td>Runs machines that mix, cook, or process ingredients to make food products.</td><td>Varies. Some jobs need no diploma; others ask for a high school diploma or equivalent. Workers learn on the job.</td><td>Safety training like OSHA 10 (see Module 3).</td></tr><tr><td>Quality inspector</td><td>Skilled</td><td>Checks products and materials against drawings and specs. Measures parts with tools like calipers and gauges.</td><td>A high school diploma or equivalent. On-the-job training, often up to 1 year.</td><td>MSSC CPT, which includes Quality Practices & Measurement (see Module 3).</td></tr></tbody></table></div>
+<div class="callout key"><strong>Check current numbers:</strong> Find current pay and typical education for any role in the <a href="https://www.bls.gov/ooh/production/home.htm">BLS Occupational Outlook Handbook</a>.<a class="cite" href="#src-2" aria-label="Source 2"><sup>2</sup></a></div>
+<p class="small">Places named in the profiles are scenarios, not cited facts.</p></div></section>
+<section id="sec3" class="sec"><div class="eyebrow">SECTION 3  ·  INTERESTS</div><h2>Skills and interests</h2>
+<div class="body"><p>Start with you.</p>
+<div class="cards3"><div class="card"><h4>Like hands-on work?</h4><p>Assembly or machining may fit.</p></div><div class="card hi"><h4>Notice small details?</h4><p>Quality inspection may fit.</p></div><div class="card"><h4>Like to figure out why a machine stopped?</h4><p>Maintenance may fit.</p></div></div>
+<p>Transferable skills, like teamwork, showing up on time, and solving problems, carry over to any role. Check the ones you have. (This list is not saved or scored.)</p>
+<ul class="skillcheck"><li><label><input type="checkbox"> Teamwork</label></li><li><label><input type="checkbox"> Showing up on time</label></li><li><label><input type="checkbox"> Solving problems</label></li><li><label><input type="checkbox"> Following steps carefully</label></li><li><label><input type="checkbox"> Speaking up about safety</label></li></ul></div></section>
+<section id="sec4" class="sec"><div class="eyebrow">SECTION 4  ·  YOUR PLAN</div><h2>Ways in and your plan</h2>
+<div class="body"><p>Ways to move toward a role:</p>
+<div class="cards3"><div class="card"><h4>Credential</h4><p>Shows employers what you know (see Module 3).</p></div><div class="card hi"><h4>Registered Apprenticeship</h4><p>Earn a paycheck while you train.<a class="cite" href="#src-4" aria-label="Source 4"><sup>4</sup></a></p></div><div class="card"><h4>Apply now</h4><p>Many entry roles include on-the-job training.</p></div></div>
+<p>A good plan is specific. In the activity below, you will answer five guided questions:</p>
+<ol><li>Three roles I want to explore</li><li>My target role (pick one of the three)</li><li>Skills I already have</li><li>A credential or training that would help</li><li>One step I can take this week</li></ol></div></section>
+<section class="sec activity" id="activity"><div class="eyebrow">PRACTICE  ·  NOT GRADED</div><h2>Activity: Career Pathway Map</h2>
+<p class="lead">Part A: Read each person&#x27;s interests and choose a role or next step that fits. Part B (not scored): fill in your own My Next Step plan.</p>
+<h3>Part A: Match people to roles</h3>
+<p class="small">You get one hint if you miss. Miss again and we will show you the answer and explain why.</p>
+<div class="act-item" data-ans="Production or assembly technician"><p class="stem"><span class="num">1</span>Maria likes hands-on work and following clear steps. She has no manufacturing experience yet. Which role is a good one to explore first?</p><div class="opts" role="group" aria-label="Choose an answer for item 1"><button type="button" class="opt" data-v="Plant manager">Plant manager</button><button type="button" class="opt" data-v="Production or assembly technician">Production or assembly technician</button><button type="button" class="opt" data-v="Process engineer">Process engineer</button></div><p class="fb" aria-live="polite" data-hint="Look for an entry role with on-the-job training." data-explanation="A production or assembly technician role is an entry role, and many include on-the-job training."></p></div>
+<div class="act-item" data-ans="CNC machine operator or machinist"><p class="stem"><span class="num">2</span>James enjoys precise measuring and reading prints. He did well in Parts 2 and 5 of this course. Which role fits his interests?</p><div class="opts" role="group" aria-label="Choose an answer for item 2"><button type="button" class="opt" data-v="Shipping clerk">Shipping clerk</button><button type="button" class="opt" data-v="Maintenance supervisor">Maintenance supervisor</button><button type="button" class="opt" data-v="CNC machine operator or machinist">CNC machine operator or machinist</button></div><p class="fb" aria-live="polite" data-hint="Which role uses prints, measuring, and machines every day?" data-explanation="A CNC operator or machinist reads prints and measures parts all day, so it matches his interests."></p></div>
+<div class="act-item" data-ans="Maintenance technician"><p class="stem"><span class="num">3</span>Ana likes fixing things and figuring out why machines stop. Which role fits her interests?</p><div class="opts" role="group" aria-label="Choose an answer for item 3"><button type="button" class="opt" data-v="Maintenance technician">Maintenance technician</button><button type="button" class="opt" data-v="Quality inspector">Quality inspector</button><button type="button" class="opt" data-v="Assembler">Assembler</button></div><p class="fb" aria-live="polite" data-hint="Who keeps machines running?" data-explanation="A maintenance technician finds and fixes machine problems, which matches what Ana enjoys."></p></div>
+<div class="act-item" data-ans="Quality inspector"><p class="stem"><span class="num">4</span>Devon notices small details and likes checking parts against the drawing. Which role fits?</p><div class="opts" role="group" aria-label="Choose an answer for item 4"><button type="button" class="opt" data-v="Forklift operator">Forklift operator</button><button type="button" class="opt" data-v="Maintenance technician">Maintenance technician</button><button type="button" class="opt" data-v="Quality inspector">Quality inspector</button></div><p class="fb" aria-live="polite" data-hint="Which role compares parts to the specs?" data-explanation="A quality inspector checks parts against drawings and specs, which matches Devon&#x27;s strengths."></p></div>
+<div class="act-item" data-ans="Look for a Registered Apprenticeship"><p class="stem"><span class="num">5</span>Kim wants to earn a paycheck while she trains for a skilled trade. Which next step fits?</p><div class="opts" role="group" aria-label="Choose an answer for item 5"><button type="button" class="opt" data-v="Wait until she has 10 years of experience">Wait until she has 10 years of experience</button><button type="button" class="opt" data-v="Look for a Registered Apprenticeship">Look for a Registered Apprenticeship</button><button type="button" class="opt" data-v="Apply only for engineering roles">Apply only for engineering roles</button></div><p class="fb" aria-live="polite" data-hint="Which option pays you while you learn?" data-explanation="A Registered Apprenticeship lets Kim earn while she learns on the job and in class."></p></div>
+<div class="planner" id="planner"><h3>Part B: My Next Step plan (not scored)</h3><p class="small">Your plan stays on this device. This page does not send or save anything. Print it or save it as a PDF to keep it.</p><div class="pgrid"><div class="pf"><label class="plab" for="pr1">Role to explore 1</label><input id="pr1" type="text"></div><div class="pf"><label class="plab" for="pr2">Role to explore 2</label><input id="pr2" type="text"></div><div class="pf"><label class="plab" for="pr3">Role to explore 3</label><input id="pr3" type="text"></div><div class="pf"><label class="plab" for="ptarget">My target role (pick one of the three)</label><input id="ptarget" type="text"></div><div class="pf"><label class="plab" for="pskills">Skills I already have</label><textarea id="pskills" rows="2"></textarea></div><div class="pf"><label class="plab" for="pcred">A credential or training that would help</label><input id="pcred" type="text"></div><div class="pf"><label class="plab" for="pstep">One step I can take this week</label><input id="pstep" type="text"></div></div><div class="pbtns"><button type="button" class="btn" id="plancheck">Check my plan</button><button type="button" class="btn" id="planex" aria-expanded="false" aria-controls="planexample">See an example</button><button type="button" class="btn" id="planprint">Print or save my plan</button></div><p class="fb" id="planfb" aria-live="polite"></p><div class="callout ex" id="planexample" hidden><strong>Example plan</strong><ul><li><strong>Roles to explore:</strong> Assembler, quality inspector, maintenance technician</li><li><strong>Target role:</strong> Quality inspector</li><li><strong>Skills I already have:</strong> I show up on time, I notice small details, and I measured parts in Part 2.</li><li><strong>Credential or training:</strong> MSSC CPT</li><li><strong>One step this week:</strong> On Friday, look up MSSC CPT test sites near me.</li></ul></div><script>(function(){const v=id=>document.getElementById(id).value.trim();let tries=0;document.getElementById("plancheck").addEventListener("click",()=>{const fb=document.getElementById("planfb");const miss=[];const roles=["pr1","pr2","pr3"].filter(i=>v(i)).length;if(roles<3)miss.push("three roles to explore");if(!v("ptarget"))miss.push("one target role");if(!v("pstep"))miss.push("one step you can take this week");if(!miss.length){fb.className="fb ok";fb.innerHTML="<strong>Great plan.</strong> You named three roles, a target role, and a real step. Print or save it so you can come back to it.";return;}tries++;fb.className="fb hint";fb.innerHTML="<strong>Almost there.</strong> Your plan still needs: "+miss.join(", ")+"."+(tries>1?" Need an idea? Choose See an example.":"");});const ex=document.getElementById("planex");ex.addEventListener("click",()=>{const e=document.getElementById("planexample");e.hidden=!e.hidden;ex.setAttribute("aria-expanded",String(!e.hidden));ex.textContent=e.hidden?"See an example":"Hide the example";});document.getElementById("planprint").addEventListener("click",()=>window.print());})();</script></div>
+</section>
+<section class="sec quiz" id="quiz"><div class="eyebrow">LEARNING CHECK</div><h2>Learning Check: 5 questions</h2>
+<p class="lead">Passing score 75%: you need at least 4 out of 5 correct. If you miss a question, you will get a hint and one more try. A question counts as correct if you get it right on either try. If you miss it twice, we will show you the right answer and explain why, and that question counts as incorrect.</p>
+<div class="quiz-card" data-ans="1"><p class="stem"><span class="num">1</span>Where do manufacturing job openings come from?</p><div class="opts" role="group" aria-label="Question 1 options"><button type="button" class="opt" data-v="0">A. Only brand-new factories</button><button type="button" class="opt" data-v="1">B. New jobs, and replacing workers who retire or change jobs</button><button type="button" class="opt" data-v="2">C. Only management roles</button><button type="button" class="opt" data-v="3">D. Only jobs in other countries</button></div><div class="quiz-feedback" aria-live="polite" data-hint="Think about two reasons a job needs to be filled." data-explanation="Openings come from new jobs and from replacing workers who retire or move on."></div></div>
+<div class="quiz-card" data-ans="0"><p class="stem"><span class="num">2</span>Which is an entry-level role in advanced manufacturing?</p><div class="opts" role="group" aria-label="Question 2 options"><button type="button" class="opt" data-v="0">A. Production technician</button><button type="button" class="opt" data-v="1">B. Plant manager</button><button type="button" class="opt" data-v="2">C. Engineering director</button><button type="button" class="opt" data-v="3">D. Chief operating officer</button></div><div class="quiz-feedback" aria-live="polite" data-hint="Which role can you start with on-the-job training?" data-explanation="A production technician is an entry role, and many include on-the-job training."></div></div>
+<div class="quiz-card" data-ans="3"><p class="stem"><span class="num">3</span>Where can you check current pay and education for a production job?</p><div class="opts" role="group" aria-label="Question 3 options"><button type="button" class="opt" data-v="0">A. A social media post</button><button type="button" class="opt" data-v="1">B. A job ad from 10 years ago</button><button type="button" class="opt" data-v="2">C. A video game</button><button type="button" class="opt" data-v="3">D. The BLS Occupational Outlook Handbook</button></div><div class="quiz-feedback" aria-live="polite" data-hint="Look for an official, up-to-date source." data-explanation="The BLS Occupational Outlook Handbook lists current pay and typical education for production jobs."></div></div>
+<div class="quiz-card" data-ans="2"><p class="stem"><span class="num">4</span>Scenario: Lee notices small details and likes checking parts against the drawing. Which role is a good match to explore?</p><div class="opts" role="group" aria-label="Question 4 options"><button type="button" class="opt" data-v="0">A. Forklift operator</button><button type="button" class="opt" data-v="1">B. Sales representative</button><button type="button" class="opt" data-v="2">C. Quality inspector</button><button type="button" class="opt" data-v="3">D. Truck driver</button></div><div class="quiz-feedback" aria-live="polite" data-hint="Which role compares parts to the specs?" data-explanation="A quality inspector checks parts against drawings and specs."></div></div>
+<div class="quiz-card" data-ans="1"><p class="stem"><span class="num">5</span>Which is a specific next step toward a career goal?</p><div class="opts" role="group" aria-label="Question 5 options"><button type="button" class="opt" data-v="0">A. Think about a career someday</button><button type="button" class="opt" data-v="1">B. Search this week for a Registered Apprenticeship as a maintenance technician</button><button type="button" class="opt" data-v="2">C. Wait and see what happens</button><button type="button" class="opt" data-v="3">D. Pick any job at random</button></div><div class="quiz-feedback" aria-live="polite" data-hint="A good step names a role and an action you can take soon." data-explanation="Searching this week for a Registered Apprenticeship names a role and a clear action."></div></div>
+<div class="result" id="result" aria-live="polite"></div><button type="button" id="retake" class="btn" hidden>Retake the learning check</button></section>
+<section class="sec wrap" id="wrap"><div class="eyebrow">WRAP-UP</div><div class="body"><p>Nice work. You explored roles at every level, matched them to your strengths, and named a real next step.</p><p>Up next in Part 9: Module 2, Professional Communication.</p></div></section>
+<section class="sec refs"><details open><summary><h2>Key terms</h2></summary><dl class="terms"><dt>Career Pathway</dt><dd>A series of jobs that build on each other, from entry roles to more skilled and advanced roles.</dd><dt>Entry-Level Role</dt><dd>A job you can start with little or no experience, often with on-the-job training.</dd><dt>Job Opening</dt><dd>A job that needs to be filled, either a new job or one left by a worker who retired or moved on.</dd><dt>Median Pay</dt><dd>The middle pay for a job: half of workers earn more and half earn less.</dd><dt>Registered Apprenticeship</dt><dd>A program where you earn a paycheck while you train on the job and in class.</dd><dt>Transferable Skills</dt><dd>Skills you can use in many jobs, such as teamwork, showing up on time, and solving problems.</dd><dt>Career Goal</dt><dd>A role you want to work toward, with steps to get there.</dd></dl></details>
+<details><summary><h2>Sources</h2></summary><p class="small">APA 7th edition. Numbers match the superscripts in this module and the Part 9 section of the course Sources document.</p><ol class="sources"><li id="src-1" value="1">Riles, D. (2023, October). Occupational openings in manufacturing careers, projected 2022-32. Career Outlook. U.S. Bureau of Labor Statistics. <a href="https://www.bls.gov/careeroutlook/2023/data-on-display/manufacturing.htm">https://www.bls.gov/careeroutlook/2023/data-on-display/manufacturing.htm</a></li><li id="src-2" value="2">U.S. Bureau of Labor Statistics. (n.d.). Production occupations. Occupational Outlook Handbook. <a href="https://www.bls.gov/ooh/production/home.htm">https://www.bls.gov/ooh/production/home.htm</a></li><li id="src-3" value="3">ARM Institute. (2025). Labor market &amp; skills report for manufacturing. U.S. Department of Defense. <a href="https://arminstitute.org/news/labor-skills-fow/">https://arminstitute.org/news/labor-skills-fow/</a></li><li id="src-4" value="4">U.S. Department of Labor, Office of Apprenticeship. (n.d.). Apprenticeship.gov. <a href="https://www.apprenticeship.gov/">https://www.apprenticeship.gov/</a></li></ol></details></section>
+</main>
+<footer class="foot">Universal Tech Movement  |  Part 9, Module 1: Career Pathway Mapping  |  Advanced Manufacturing Foundations Course</footer>
+<script>
+(function(){
+  function fbOf(item){return item.querySelector('.quiz-feedback, .fb');}
+  function twoAttempt(item,isRight,onDone){
+    const fb=fbOf(item);const hint=fb.dataset.hint, explanation=fb.dataset.explanation;
+    item._tries=(item._tries||0)+1;
+    if(isRight){fb.className=fb.classList[0]+' ok';fb.innerHTML='<strong>Correct.</strong> '+explanation;finish(item,true);onDone&&onDone(true);return;}
+    if(item._tries === 1){fb.className=fb.classList[0]+' hint';fb.innerHTML='<strong>Not quite. Try again.</strong> Hint: '+hint;return;}
+    fb.className=fb.classList[0]+' reveal';fb.innerHTML='<strong>The correct answer is now highlighted.</strong> '+explanation;finish(item,false);onDone&&onDone(false);
+  }
+  function finish(item,ok){
+    item.querySelectorAll('.opts .opt').forEach(b=>{b.disabled=true;if(b.dataset.v===item.dataset.ans)b.classList.add('right');});
+    item.dataset.done=ok?'right':'wrong';
+    const slot=item.dataset.slot&&document.getElementById(item.dataset.slot);
+    if(slot){slot.classList.add('filled');slot.querySelector('.st').textContent=item.dataset.label||item.dataset.ans;}
+  }
+  function bindChoice(item,onDone){
+    item.querySelectorAll('.opts .opt').forEach(b=>b.addEventListener('click',()=>{
+      if(item.dataset.done)return;
+      item.querySelectorAll('.opt.wrong').forEach(x=>x.classList.remove('wrong'));
+      const right=b.dataset.v===item.dataset.ans;
+      if(!right)b.classList.add('wrong');
+      twoAttempt(item,right,onDone);
+    }));
+  }
+  document.querySelectorAll('.activity .act-item').forEach(item=>bindChoice(item));
+  document.querySelectorAll('.flipbtn').forEach(b=>b.addEventListener('click',()=>{
+    const a=document.getElementById(b.getAttribute('aria-controls'));const open=a.hidden;a.hidden=!open;
+    b.setAttribute('aria-expanded',String(open));b.textContent=open?'Hide what to do':'Show what to do';}));
+  const qs=[...document.querySelectorAll('.quiz-card')];let answered=0,score=0;
+  const res=document.getElementById('result'),retake=document.getElementById('retake');
+  qs.forEach(item=>bindChoice(item,ok=>{answered++;if(ok)score++;if(answered===qs.length){
+    const pct=Math.round(score/qs.length*100),pass=pct >= 75;
+    res.innerHTML=(pass?'You passed: ':'You scored ')+score+' of '+qs.length+'. '+(pass?'Nice work. You can move on.':'You need at least 4 of 5 correct to pass. Review the sections, then try again.');
+    res.style.color=pass?'#2D7D46':'#B03A2E';if(!pass)retake.hidden=false;
+    const done=document.querySelector('section.complete[data-gated]'),note=document.getElementById('finishnote');
+    if(pass&&done){done.hidden=false;if(note)note.hidden=true;}}}));
+  retake&&retake.addEventListener('click',()=>{answered=0;score=0;res.textContent='';retake.hidden=true;
+    qs.forEach(it=>{delete it.dataset.done;it._tries=0;it.querySelectorAll('.opt').forEach(b=>{b.disabled=false;b.classList.remove('right','wrong');});const f=fbOf(it);f.className='quiz-feedback';f.textContent='';});
+    document.getElementById('quiz').scrollIntoView();});
+})();
+</script></body></html>

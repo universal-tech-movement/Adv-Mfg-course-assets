@@ -1,0 +1,228 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Part 5 | Module 3: ERP &amp; MES Systems</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Montserrat:ital,wght@0,400;0,600;0,700;0,800;1,400&display=swap" rel="stylesheet">
+<style>:root{--navy:#123A5C;--deep:#0B2C47;--teal:#7FCDCB;--tealtext:#2A7F7C;--yellow:#F5C518;--grey:#5F6672;--card:#F5F8FA;--strip:#E8ECEF;--border:#DDE4EA;--muted:#A9B6C2;--green:#2D7D46;--red:#B03A2E;--amber:#8A6500}
+*{box-sizing:border-box}
+body{margin:0;font-family:'Montserrat',Arial,sans-serif;color:var(--navy);background:#fff;line-height:1.6;font-size:16px}
+a{color:var(--navy)}
+.skip{position:absolute;left:-999px}.skip:focus{left:12px;top:12px;background:var(--yellow);padding:8px 12px;z-index:10}
+.top{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;padding:14px 32px;border-bottom:1px solid var(--border)}
+.brand{display:flex;align-items:center;gap:10px;font-weight:800;font-size:12px;letter-spacing:.08em}
+.course{font-size:11px;font-weight:700;letter-spacing:.08em;color:var(--grey)}
+.progress{display:flex;align-items:center;gap:14px;padding:10px 32px;background:var(--card);border-bottom:1px solid var(--border);flex-wrap:wrap}
+.plabel{font-size:11px;font-weight:800;letter-spacing:.12em}
+.track{flex:1;min-width:140px;height:10px;background:var(--border);border-radius:5px;overflow:hidden}
+.fill{height:100%;background:var(--yellow)}
+.ptext{font-size:13px;font-weight:700}
+.hero{background:var(--deep);color:#fff;display:flex;justify-content:space-between;align-items:center;padding:48px 32px;gap:24px}
+.heroin{max-width:720px}
+.eyebrow{font-size:12px;font-weight:800;letter-spacing:.16em;color:var(--tealtext);margin-bottom:6px}
+.eyebrow.light{color:var(--teal)}
+.pill{display:inline-block;background:var(--yellow);color:var(--deep);font-weight:800;font-size:12px;letter-spacing:.08em;border-radius:20px;padding:5px 16px;margin:6px 0 10px}
+h1{font-size:44px;line-height:1.15;margin:8px 0;color:#fff}
+.sub{font-size:18px;color:#fff;margin:0 0 18px}
+.meta{list-style:none;padding:0;margin:0;display:flex;flex-wrap:wrap;gap:10px}
+.meta li{border:1px solid #27435C;border-radius:20px;padding:5px 14px;font-size:13px;color:#DDE4EA}
+.chev{width:220px;flex-shrink:0}
+.tracker{position:sticky;top:0;z-index:5;display:flex;gap:6px;padding:10px 32px;background:#fff;border-bottom:1px solid var(--border);overflow-x:auto}
+.tracker a{font-size:11px;font-weight:700;letter-spacing:.1em;text-decoration:none;color:var(--grey);padding:6px 10px;border-bottom:4px solid var(--border);white-space:nowrap}
+.tracker a:hover,.tracker a:focus{color:var(--navy);border-bottom-color:var(--yellow)}
+main{max-width:1040px;margin:0 auto;padding:12px 24px 40px}
+.sec{padding:34px 0;border-bottom:1px solid var(--border)}
+h2{font-size:28px;line-height:1.25;margin:0 0 16px}
+h3{font-size:18px;margin:0 0 10px}
+h4{font-size:16px;margin:0 0 6px}
+.body p{max-width:760px}
+.q{margin-bottom:2px}
+.card{background:var(--card);border:1px solid var(--border);border-radius:10px;padding:20px 22px}
+.card.hi{background:var(--navy);color:#fff;border-color:var(--navy)}
+.card.hi h4{color:var(--yellow)}
+.cq{font-weight:600}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:20px}
+.three,.cards3{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin:18px 0}
+.checks{padding-left:0;list-style:none}.checks li{padding-left:28px;position:relative;margin:6px 0}.checks li:before{content:"✓";position:absolute;left:4px;color:var(--green);font-weight:800}
+.roadmap{list-style:none;padding:0;margin:0}.roadmap li{display:grid;grid-template-columns:26px 74px 1fr auto;gap:8px;align-items:center;padding:7px 0;border-bottom:1px solid var(--border);font-size:14px}
+.rk{font-weight:800;font-size:11px;letter-spacing:.08em;color:var(--tealtext)}.rmin{color:var(--grey);font-size:13px}
+.callout{border-radius:10px;padding:14px 18px;margin:16px 0;max-width:800px}
+.callout.key{background:var(--strip)}.callout.warn{background:#FFF6D6}.callout.ex{background:var(--card);border:1px solid var(--border)}
+ol.steps{padding-left:22px}ol.steps li{margin:8px 0}
+.flow{list-style:none;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:12px;margin:20px 0}
+.flow li{background:var(--card);border:1px solid var(--border);border-radius:10px;padding:14px;display:flex;flex-direction:column;gap:4px}
+.flow small{color:var(--grey)}
+.num{display:inline-flex;align-items:center;justify-content:center;width:30px;height:30px;border-radius:50%;background:var(--navy);color:var(--yellow);font-weight:800;font-size:14px;margin-right:10px;flex-shrink:0}
+.viz{margin:20px 0}.viz figcaption{font-size:13px;color:var(--grey);margin-top:6px}
+.chart{width:100%;height:auto;background:#fff;border:1px solid var(--border);border-radius:10px}
+.chart .ax{font-size:11px;fill:var(--grey);font-family:inherit}.chart .lim{font-size:11px;font-weight:700;font-family:inherit}
+svg .lab{font-size:13px;font-weight:700;fill:var(--navy);font-family:inherit}svg .ax{font-size:11px;fill:var(--grey);font-family:inherit}svg .lim{font-size:12px;font-weight:800;font-family:inherit}
+.datatable{font-size:13px;margin-top:6px}.datatable table{border-collapse:collapse;margin-top:6px;overflow-x:auto;display:block}.datatable th,.datatable td{border:1px solid var(--border);padding:4px 7px;text-align:center}
+.chart circle[data-hl="1"].show{fill:var(--red);r:7}
+.chip{display:inline-block;border-radius:16px;padding:4px 14px;font-size:12px;font-weight:800;letter-spacing:.06em;margin-bottom:10px;color:#fff}
+.z-acc{background:var(--green)}.z-rew{background:var(--yellow);color:var(--deep)}.z-rej{background:var(--red)}
+.note{background:var(--strip);border-radius:10px;padding:12px 16px}
+.ncr{border:2px solid var(--navy);border-radius:10px;padding:14px 18px;max-width:520px}.ncrhead{font-weight:800;font-size:13px;letter-spacing:.06em;margin-bottom:8px}
+.ncrrow{display:flex;gap:10px;align-items:flex-end;margin:8px 0;font-size:14px}.ncrrow span:first-child{width:130px}.ncrrow .line{flex:1;border-bottom:1px solid var(--muted);height:18px}
+.video{background:var(--card);border:1px solid var(--border);border-radius:10px;padding:18px 20px;margin-bottom:18px}
+.vbadge{font-size:11px;font-weight:800;letter-spacing:.1em;color:var(--tealtext)}
+.vplaceholder{background:var(--deep);color:#fff;border-radius:8px;padding:28px 20px;margin:10px 0;font-size:14px}
+details summary{cursor:pointer;font-weight:700}
+details summary h2{display:inline;font-size:22px}
+.lead{font-size:17px}.small{font-size:13px;color:var(--grey)}
+.act-item,.q-item{background:var(--card);border:1px solid var(--border);border-radius:10px;padding:18px 20px;margin:16px 0}
+.stem{display:flex;align-items:flex-start;font-weight:600;margin:0 0 12px}
+.opts{display:flex;flex-wrap:wrap;gap:10px}.q-item .opts{flex-direction:column}
+.opt,.btn,.chk-lim{font:inherit;font-size:15px;text-align:left;background:#fff;color:var(--navy);border:2px solid var(--border);border-radius:8px;padding:10px 14px;cursor:pointer}
+.opt:hover,.opt:focus,.btn:focus,.chk-lim:focus{border-color:var(--navy);outline:3px solid var(--yellow);outline-offset:1px}
+.opt.right{border-color:var(--green);background:#E3F2E7}.opt.wrong{border-color:var(--red);background:#F9E3E0}
+.opt:disabled{cursor:default}
+.btn,.chk-lim{background:var(--navy);color:#fff;border-color:var(--navy);font-weight:700}
+.fb{margin:10px 0 0;font-size:15px}.fb.hint{color:var(--amber)}.fb.ok{color:var(--green)}.fb.reveal{color:var(--red)}
+.limits{display:flex;flex-wrap:wrap;gap:14px;align-items:flex-end;margin-bottom:6px}.limits label{display:flex;flex-direction:column;font-size:13px;font-weight:700}
+.limits input{font:inherit;padding:8px;border:2px solid var(--border);border-radius:8px;width:150px;margin-top:4px}
+.result{margin-top:20px;font-size:18px;font-weight:700}
+.complete{background:var(--deep);color:#fff;border-radius:14px;padding:34px 32px;margin:34px 0}.complete h2{color:#fff}.upnext{color:var(--yellow);font-weight:800;font-size:18px}
+.terms dt{font-weight:800;margin-top:12px}.terms dd{margin:2px 0 0}
+.sources li{margin:8px 0;font-size:14px;word-break:break-word}
+sup a{text-decoration:none;font-weight:700;color:var(--tealtext)}
+.foot{border-top:1px solid var(--border);padding:16px 32px;font-size:12px;color:var(--grey)}
+@media(max-width:760px){.two,.three,.cards3{grid-template-columns:1fr}.hero{flex-direction:column;align-items:flex-start;padding:32px 16px}h1{font-size:32px}.chev{width:140px}.top,.progress,.tracker{padding-left:16px;padding-right:16px}main{padding:8px 16px 32px}.roadmap li{grid-template-columns:26px 1fr auto}.rk{display:none}}
+@media print{.tracker,.skip{display:none}}
+[hidden]{display:none!important}
+
+.cards4{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin:18px 0}.cards2{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin:18px 0}
+.cards4 .card,.cards3 .card,.cards2 .card{margin:0}
+.tablewrap{overflow-x:auto;margin:16px 0}
+table.cmp{border-collapse:collapse;width:100%;font-size:14px;min-width:520px}
+table.cmp th,table.cmp td{border:1px solid var(--border);padding:9px 11px;text-align:left;vertical-align:top}
+table.cmp thead th{background:var(--navy);color:#fff;font-weight:700}
+table.cmp tbody th{background:var(--card);color:var(--navy);font-weight:700;white-space:nowrap}
+table.cmp tbody tr:nth-child(even) td{background:#FAFBFC}
+@media(max-width:900px){.cards4{grid-template-columns:1fr 1fr}}
+@media(max-width:560px){.cards4,.cards2{grid-template-columns:1fr}}
+
+.quiz-card{background:var(--card);border:1px solid var(--border);border-radius:10px;padding:18px 20px;margin:16px 0}
+.quiz-card .opts{flex-direction:column}
+.quiz-feedback{margin:10px 0 0;font-size:15px}.quiz-feedback.hint{color:var(--amber)}.quiz-feedback.ok{color:var(--green)}.quiz-feedback.reveal{color:var(--red)}
+a.cite{text-decoration:none;font-weight:700;color:var(--tealtext)}
+table.code code{font-family:Consolas,'Courier New',monospace;font-size:15px}
+table.cmp caption{caption-side:top;text-align:left;margin-bottom:6px;font-weight:700}
+.tour{display:flex;flex-wrap:wrap;gap:10px;margin:14px 0}
+.tourpanel{background:var(--strip);border-radius:10px;padding:12px 16px;min-height:52px;max-width:800px}
+.tour .opt[aria-pressed="true"]{border-color:var(--navy);background:#FFF6D6}
+.timeline{list-style:none;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin:14px 0}
+.timeline li{border:2px dashed var(--border);border-radius:10px;padding:10px;min-height:64px;font-size:14px}
+.timeline li.filled{border-style:solid;border-color:var(--green);background:#E3F2E7}
+.timeline .tn{font-weight:800;color:var(--tealtext);font-size:12px;letter-spacing:.08em;display:block}
+.datatable caption{text-align:left}
+.card.hi .small{color:#DDE4EA}.card.hi a.cite{color:#7FCDCB}.card.hi .cq{color:#fff}
+</style></head><body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="top"><div class="brand"><svg width="22" height="17" viewBox="0 0 22 17" aria-hidden="true"><path d="M0 0h11l11 8.5L11 17H0l11-8.5z" fill="#7FCDCB"/></svg><span>UNIVERSAL TECH MOVEMENT</span></div>
+<div class="course">Advanced Manufacturing Foundations Course  |  PART 5  |  MODULE 3 OF 3</div></header>
+<div class="hero"><div class="heroin"><div class="eyebrow light">PART 5  |  COMPUTER INTEGRATED MANUFACTURING</div><span class="pill">MODULE 3 OF 3</span>
+<h1>ERP &amp; MES Systems</h1><p class="sub">The computer systems that plan and track production</p>
+<ul class="meta"><li>⏱ About 1 hour</li><li>✅ Passing score: 75%</li><li>🎯 5-question learning check</li><li>No prior experience needed</li></ul></div>
+<svg class="chev" viewBox="0 0 220 120" aria-hidden="true"><path d="M0 0h60l50 60-50 60H0l50-60z" fill="#fff"/><path d="M90 0h60l50 60-50 60H90l50-60z" fill="#7FCDCB"/></svg></div>
+<nav class="tracker" aria-label="Module sections"><a href="#sec1">ERP AND MES</a><a href="#sec2">WHAT THEY TRACK</a><a href="#sec3">YOUR PART</a><a href="#sec4">DATA</a><a href="#quiz">LEARNING CHECK</a></nav>
+<main id="main">
+<section class="sec intro"><div class="two"><div class="card"><div class="eyebrow">WHAT YOU WILL LEARN</div><h3>By the end of this module, you will be able to:</h3><ul class="checks"><li>Explain what ERP and MES are in plain words</li><li>Name the kinds of information each system tracks</li><li>Describe how you enter data at your station</li><li>Explain what goes wrong when data is skipped or wrong</li></ul></div>
+<div class="card"><div class="eyebrow">MODULE ROADMAP</div><h3>Here is what you will do</h3><ol class="roadmap"><li><span class="ricon" aria-hidden="true">▶</span><span class="rk">Watch</span><span class="rt">The Systems Behind the Line</span><span class="rmin">3 min</span></li><li><span class="ricon" aria-hidden="true">📄</span><span class="rk">Read</span><span class="rt">ERP and MES in Plain Words</span><span class="rmin">8 min</span></li><li><span class="ricon" aria-hidden="true">📄</span><span class="rk">Read</span><span class="rt">What the Systems Track</span><span class="rmin">6 min</span></li><li><span class="ricon" aria-hidden="true">📄</span><span class="rk">Read</span><span class="rt">How You Use Them</span><span class="rmin">6 min</span></li><li><span class="ricon" aria-hidden="true">🖱</span><span class="rk">Activity</span><span class="rt">Which System?</span><span class="rmin">8 min</span></li><li><span class="ricon" aria-hidden="true">📄</span><span class="rk">Read</span><span class="rt">When Data Is Wrong</span><span class="rmin">5 min</span></li><li><span class="ricon" aria-hidden="true">✅</span><span class="rk">Check</span><span class="rt">Learning Check</span><span class="rmin">10 min</span></li></ol></div></div></section>
+<section id="sec1" class="sec"><div class="eyebrow">SECTION 1  ·  ERP AND MES</div><h2>ERP and MES in plain words</h2>
+<div class="video"><div class="vbadge">▶ WATCH FIRST · ABOUT 3 MINUTES</div><h4>The Systems Behind the Line</h4>
+<div class="vplaceholder" role="note">Video coming soon. This video will appear here once it is recorded.</div>
+<details><summary>Read the transcript</summary><p>Welcome to Module 3, the last module in Part 5. You have seen how a part is designed and cut. Now we look at the computer systems that plan the work and keep track of it.</p><p>Most plants use two big systems. ERP stands for Enterprise Resource Planning. It plans the business: customer orders, buying materials, inventory, and shipping. MES stands for Manufacturing Execution System. It runs and tracks the work on the plant floor as it happens.</p><p>You have seen systems like these before. ERP is a lot like a store&#x27;s inventory system. It knows what is on the shelves and what needs to be ordered. MES is more like a live scheduling app. It shows what is happening right now and what is next.</p><p>The two systems talk to each other. ERP sends work orders to the floor. MES tracks the work: how many parts were made, quality checks, scrap, and downtime. Then MES sends that data back up to ERP, so the business plan stays correct.</p><p>Here is where you come in. At your station, you may scan a work order, log how many good parts you made, record a quality check, or enter why a machine stopped. On an EV parts line or a food processing line in Georgia, those entries happen every shift.</p><p>These systems are only as good as the data people enter. If a count is skipped or wrong, the schedule is wrong. Inventory looks bigger or smaller than it really is. And quality problems can stay hidden. Accurate entries keep everyone on track.</p><p>Now it is your turn. Read through the module, then try the Which System activity. You will match real workplace tasks to ERP, MES, or both. Then take the short learning check to finish Part 5.</p></details></div>
+<div class="body"><p>Most plants use two big computer systems.</p>
+<div class="cards2"><div class="card"><h4>ERP (Enterprise Resource Planning)</h4><p class="cq">Plans the business</p><p>Customer orders, buying, inventory, and shipping.<a class="cite" href="#src-9" aria-label="Source 9"><sup>9</sup></a><sup>,</sup><a class="cite" href="#src-10" aria-label="Source 10"><sup>10</sup></a> It is like a store's inventory system.</p></div>
+<div class="card hi"><h4>MES (Manufacturing Execution System)</h4><p class="cq">Runs the plant floor</p><p>Runs and tracks the plant floor as work happens.<a class="cite" href="#src-9" aria-label="Source 9"><sup>9</sup></a><sup>,</sup><a class="cite" href="#src-12" aria-label="Source 12"><sup>12</sup></a> It is like a live scheduling app.</p></div></div></div></section>
+<section id="sec2" class="sec"><div class="eyebrow">SECTION 2  ·  WHAT THEY TRACK</div><h2>What the systems track</h2>
+<div class="body"><p>The two systems pass information back and forth.<a class="cite" href="#src-9" aria-label="Source 9"><sup>9</sup></a></p>
+<figure class="viz"><svg viewBox="0 0 700 300" class="chart" role="img" aria-labelledby="eT eD"><title id="eT">How ERP and MES share information</title><desc id="eD">ERP is at the top and MES is at the bottom. A down arrow labeled work orders and schedule goes from ERP to MES. An up arrow labeled counts, quality, downtime, and scrap goes from MES to ERP.</desc>
+<g font-family="Montserrat,Arial,sans-serif">
+<rect x="200" y="15" width="300" height="70" rx="10" fill="#123A5C"/><text x="350" y="47" text-anchor="middle" font-size="20" font-weight="800" fill="#F5C518">ERP</text><text x="350" y="70" text-anchor="middle" font-size="13" fill="#fff">Plans the business</text>
+<rect x="200" y="215" width="300" height="70" rx="10" fill="#F5F8FA" stroke="#DDE4EA"/><text x="350" y="247" text-anchor="middle" font-size="20" font-weight="800" fill="#2A7F7C">MES</text><text x="350" y="270" text-anchor="middle" font-size="13" fill="#123A5C">Runs the plant floor</text>
+<path d="M300 90 L300 205 m-9 -12 l9 12 l9 -12" stroke="#123A5C" stroke-width="4" fill="none"/>
+<path d="M400 210 L400 95 m-9 12 l9 -12 l9 12" stroke="#2A7F7C" stroke-width="4" fill="none"/>
+<text x="290" y="150" text-anchor="end" font-size="14" font-weight="700" fill="#123A5C">Work orders and schedule</text>
+<text x="410" y="150" font-size="14" font-weight="700" fill="#2A7F7C">Counts, quality, downtime, scrap</text>
+</g></svg><figcaption>ERP sends work orders down. MES sends results back up.</figcaption></figure>
+<ul><li>ERP tracks inventory, purchasing, and orders across the company.<a class="cite" href="#src-10" aria-label="Source 10"><sup>10</sup></a></li>
+<li>MES tracks scheduling, work orders, quality results, output, downtime, maintenance, and scrap.<a class="cite" href="#src-11" aria-label="Source 11"><sup>11</sup></a><sup>,</sup><a class="cite" href="#src-12" aria-label="Source 12"><sup>12</sup></a></li>
+<li>MES sends its data up to ERP, so the business plan stays correct.<a class="cite" href="#src-12" aria-label="Source 12"><sup>12</sup></a></li></ul>
+<div class="datatable"><table><caption class="small">Data table for the diagram</caption><thead><tr><th scope="col">From</th><th scope="col">To</th><th scope="col">What is sent</th></tr></thead><tbody><tr><td>ERP</td><td>MES</td><td>Work orders and schedule</td></tr><tr><td>MES</td><td>ERP</td><td>Counts, quality results, downtime, scrap</td></tr></tbody></table></div></div></section>
+<section id="sec3" class="sec"><div class="eyebrow">SECTION 3  ·  YOUR PART</div><h2>How you use these systems</h2>
+<div class="body"><p>You may use these systems at your station every shift.<a class="cite" href="#src-12" aria-label="Source 12"><sup>12</sup></a></p>
+<div class="cards2"><div class="card"><h4>At your station screen</h4><ul><li>Scan a work order or your badge to start a job.</li><li>Log how many good parts you made.</li><li>Record a quality check.</li><li>Enter why a machine stopped.</li></ul></div>
+<div class="card"><h4>Two examples</h4><p>On an EV parts line in Georgia, an operator logs each finished batch of brackets.<a class="cite" href="#src-8" aria-label="Source 8"><sup>8</sup></a><sup>,</sup><a class="cite" href="#src-12" aria-label="Source 12"><sup>12</sup></a></p><p>On a food processing line, a worker records a quality check on each batch.</p></div></div></div></section>
+<section class="sec activity" id="activity"><div class="eyebrow">PRACTICE  ·  NOT GRADED</div><h2>Activity: Which System?</h2>
+<p class="lead">Read each workplace task. Choose the system that handles it: ERP, MES, or Both.</p>
+<p class="small">You get one hint if you miss. Miss again and we will show you the answer and explain why.</p>
+<div class="act-item" data-ans="MES"><p class="stem"><span class="num">1</span>Track how many units were completed this shift on Line 2.</p><div class="opts" role="group" aria-label="Choose an answer for item 1"><button type="button" class="opt" data-v="ERP">ERP</button><button type="button" class="opt" data-v="MES">MES</button><button type="button" class="opt" data-v="Both">Both</button></div><p class="fb" aria-live="polite" data-hint="Is this about the business plan or what is happening on the floor right now?" data-explanation="This is MES. It tracks production on the plant floor as it happens."></p></div>
+<div class="act-item" data-ans="ERP"><p class="stem"><span class="num">2</span>Order more aluminum from a supplier because stock is running low.</p><div class="opts" role="group" aria-label="Choose an answer for item 2"><button type="button" class="opt" data-v="ERP">ERP</button><button type="button" class="opt" data-v="MES">MES</button><button type="button" class="opt" data-v="Both">Both</button></div><p class="fb" aria-live="polite" data-hint="Buying materials is part of planning the business." data-explanation="This is ERP. It handles purchasing and inventory across the company."></p></div>
+<div class="act-item" data-ans="MES"><p class="stem"><span class="num">3</span>Record that a machine was stopped for 20 minutes to clear a jam.</p><div class="opts" role="group" aria-label="Choose an answer for item 3"><button type="button" class="opt" data-v="ERP">ERP</button><button type="button" class="opt" data-v="MES">MES</button><button type="button" class="opt" data-v="Both">Both</button></div><p class="fb" aria-live="polite" data-hint="Downtime happens on the floor, in real time." data-explanation="This is MES. It records downtime so the team can see what slowed the line."></p></div>
+<div class="act-item" data-ans="ERP"><p class="stem"><span class="num">4</span>Plan which customer orders will ship next week.</p><div class="opts" role="group" aria-label="Choose an answer for item 4"><button type="button" class="opt" data-v="ERP">ERP</button><button type="button" class="opt" data-v="MES">MES</button><button type="button" class="opt" data-v="Both">Both</button></div><p class="fb" aria-live="polite" data-hint="Shipping and customer orders are business planning." data-explanation="This is ERP. It plans orders, logistics, and shipping."></p></div>
+<div class="act-item" data-ans="Both"><p class="stem"><span class="num">5</span>Keep track of how much finished product is in stock.</p><div class="opts" role="group" aria-label="Choose an answer for item 5"><button type="button" class="opt" data-v="ERP">ERP</button><button type="button" class="opt" data-v="MES">MES</button><button type="button" class="opt" data-v="Both">Both</button></div><p class="fb" aria-live="polite" data-hint="MES counts what was made. Which system keeps the company-wide inventory?" data-explanation="This is both. MES counts finished units on the floor and sends the numbers to ERP, which keeps the company-wide inventory."></p></div>
+<div class="act-item" data-ans="MES"><p class="stem"><span class="num">6</span>Log the result of a quality check on a batch of parts.</p><div class="opts" role="group" aria-label="Choose an answer for item 6"><button type="button" class="opt" data-v="ERP">ERP</button><button type="button" class="opt" data-v="MES">MES</button><button type="button" class="opt" data-v="Both">Both</button></div><p class="fb" aria-live="polite" data-hint="Quality checks happen at the station during production." data-explanation="This is MES. It records quality results as the work is done."></p></div>
+</section>
+<section id="sec4" class="sec"><div class="eyebrow">SECTION 4  ·  DATA</div><h2>When data is wrong</h2>
+<div class="body"><p>These systems are only as good as the data people enter.<a class="cite" href="#src-12" aria-label="Source 12"><sup>12</sup></a></p>
+<div class="cards3"><div class="card"><h4>Wrong schedule</h4><p>Plans are built on counts that are not real.</p></div><div class="card hi"><h4>Missing inventory</h4><p>Stock looks bigger or smaller than it really is.</p></div><div class="card"><h4>Hidden quality problems</h4><p>Scrap that is not logged can hide a problem.</p></div></div>
+<div class="callout key"><strong>Bottom line:</strong> Good data in, good decisions out. Accurate entries keep everyone on track.</div></div></section>
+<section class="sec quiz" id="quiz"><div class="eyebrow">LEARNING CHECK</div><h2>Learning Check: 5 questions</h2>
+<p class="lead">You need at least 4 out of 5 correct to pass. (The passing score is 75%.) If you miss a question, you will get a hint and one more try. A question counts as correct if you get it right on either try. If you miss it twice, we will show you the right answer and explain why, and that question counts as incorrect.</p>
+<div class="quiz-card" data-ans="1"><p class="stem"><span class="num">1</span>Which system plans customer orders, buying, inventory, and shipping for the whole company?</p><div class="opts" role="group" aria-label="Question 1 options"><button type="button" class="opt" data-v="0">A. MES</button><button type="button" class="opt" data-v="1">B. ERP</button><button type="button" class="opt" data-v="2">C. CAD</button><button type="button" class="opt" data-v="3">D. CNC</button></div><div class="quiz-feedback" aria-live="polite" data-hint="Think about the system that plans the business side." data-explanation="ERP (Enterprise Resource Planning) plans the business, including orders, purchasing, inventory, and shipping."></div></div>
+<div class="quiz-card" data-ans="2"><p class="stem"><span class="num">2</span>Which system runs and tracks work on the plant floor as it happens?</p><div class="opts" role="group" aria-label="Question 2 options"><button type="button" class="opt" data-v="0">A. ERP</button><button type="button" class="opt" data-v="1">B. CAM</button><button type="button" class="opt" data-v="2">C. MES</button><button type="button" class="opt" data-v="3">D. A spreadsheet of last year&#x27;s sales</button></div><div class="quiz-feedback" aria-live="polite" data-hint="Look for the system named for executing, or carrying out, the work." data-explanation="MES (Manufacturing Execution System) tracks the plant floor in real time."></div></div>
+<div class="quiz-card" data-ans="0"><p class="stem"><span class="num">3</span>Which of these does an MES usually track?</p><div class="opts" role="group" aria-label="Question 3 options"><button type="button" class="opt" data-v="0">A. Machine downtime and scrap</button><button type="button" class="opt" data-v="1">B. Employee vacation requests</button><button type="button" class="opt" data-v="2">C. Company stock prices</button><button type="button" class="opt" data-v="3">D. Sales tax rates</button></div><div class="quiz-feedback" aria-live="polite" data-hint="Pick the choice that happens on the plant floor." data-explanation="MES tracks production data such as output, quality results, downtime, maintenance, and scrap."></div></div>
+<div class="quiz-card" data-ans="1"><p class="stem"><span class="num">4</span>An operator on an EV parts line in Georgia finishes 40 brackets. What should the operator do next?</p><div class="opts" role="group" aria-label="Question 4 options"><button type="button" class="opt" data-v="0">A. Wait until the end of the month to report it</button><button type="button" class="opt" data-v="1">B. Log the count at the station screen so the MES is up to date</button><button type="button" class="opt" data-v="2">C. Email the count to a supplier</button><button type="button" class="opt" data-v="3">D. Nothing, because the system guesses the count</button></div><div class="quiz-feedback" aria-live="polite" data-hint="Shop floor data is entered as the work is done." data-explanation="The operator logs the count at the station. The MES records it and shares it with ERP."></div></div>
+<div class="quiz-card" data-ans="0"><p class="stem"><span class="num">5</span>An operator scraps 10 bad parts but does not enter them. What is most likely to happen?</p><div class="opts" role="group" aria-label="Question 5 options"><button type="button" class="opt" data-v="0">A. The schedule and inventory will be wrong, and the quality problem may stay hidden</button><button type="button" class="opt" data-v="1">B. Nothing, because scrap does not matter</button><button type="button" class="opt" data-v="2">C. The MES will fix the count on its own</button><button type="button" class="opt" data-v="3">D. The parts will be shipped to the customer automatically</button></div><div class="quiz-feedback" aria-live="polite" data-hint="A system is only as good as the data people enter." data-explanation="Missing scrap entries make inventory look higher than it is, throw off the schedule, and hide quality problems."></div></div>
+<div class="result" id="result" aria-live="polite"></div><button type="button" id="retake" class="btn" hidden>Retake the learning check</button></section>
+<section class="complete" id="wrap" aria-label="Part 5 complete"><div class="eyebrow light">PART 5 COMPLETE</div><h2>Part 5 complete - 5 of 9 Parts finished in the Advanced Manufacturing Foundations Course.</h2><p class="upnext">Up Next: Part 6 - Robotics &amp; Automation Systems (includes PLC Fundamentals)</p><p>Great work. You can now explain how CNC machines, CAD, and ERP and MES systems work together to make parts.</p></section>
+<section class="sec refs"><details open><summary><h2>Key terms</h2></summary><dl class="terms"><dt>ERP (Enterprise Resource Planning)</dt><dd>Software that plans the business side of a company, such as orders, buying, inventory, and shipping.</dd><dt>MES (Manufacturing Execution System)</dt><dd>Software that runs and tracks work on the plant floor as it happens.</dd><dt>Work Order</dt><dd>An instruction to make a set number of a part by a certain time.</dd><dt>Inventory</dt><dd>The materials, parts, and finished goods a company has on hand.</dd><dt>Production Scheduling</dt><dd>Planning which jobs run on which machines, and when.</dd><dt>Production Tracking</dt><dd>Recording what was made, how many, and how good they were.</dd><dt>Downtime</dt><dd>Time when a machine or line is stopped and not making parts.</dd><dt>Data Entry</dt><dd>Typing or scanning information into a system, such as a part count or a quality check.</dd></dl></details>
+<details><summary><h2>Sources</h2></summary><p class="small">APA 7th edition. Numbers match the superscripts in this module and the Part 5 section of the course Sources document.</p><ol class="sources"><li id="src-8" value="8">Georgia Department of Economic Development. (n.d.). Automotive &amp; EV. <a href="https://georgia.org/EV">https://georgia.org/EV</a></li><li id="src-9" value="9">International Society of Automation. (n.d.). ISA-95 standard: Enterprise-control system integration. ISA. <a href="https://www.isa.org/standards-and-publications/isa-standards/isa-95-standard">https://www.isa.org/standards-and-publications/isa-standards/isa-95-standard</a></li><li id="src-10" value="10">Barkmeyer, E. J., Jr., &amp; Algeo, M. B. (2000). Enterprise resource planning systems in manufacturing. In Handbook for industrial engineering. National Institute of Standards and Technology. <a href="https://www.nist.gov/publications/enterprise-resource-planning-systems-manufacturing">https://www.nist.gov/publications/enterprise-resource-planning-systems-manufacturing</a></li><li id="src-11" value="11">MESA International. (n.d.). History of the MESA models. Manufacturing Enterprise Solutions Association. <a href="https://mesa.org/topics-resources/mesa-model/history-of-the-mesa-models/">https://mesa.org/topics-resources/mesa-model/history-of-the-mesa-models/</a></li><li id="src-12" value="12">Werner, C. (2021, September 17). Why small manufacturers should consider a manufacturing execution system. Manufacturing Innovation Blog. National Institute of Standards and Technology. <a href="https://www.nist.gov/blogs/manufacturing-innovation-blog/why-small-manufacturers-should-consider-manufacturing-execution">https://www.nist.gov/blogs/manufacturing-innovation-blog/why-small-manufacturers-should-consider-manufacturing-execution</a></li></ol></details></section>
+</main>
+<footer class="foot">Universal Tech Movement  |  Part 5, Module 3: ERP &amp; MES Systems  |  Advanced Manufacturing Foundations Course</footer>
+<script>
+(function(){
+  function fbOf(item){return item.querySelector('.quiz-feedback, .fb');}
+  function twoAttempt(item,isRight,onDone){
+    const fb=fbOf(item);const hint=fb.dataset.hint, explanation=fb.dataset.explanation;
+    item._tries=(item._tries||0)+1;
+    if(isRight){fb.className=fb.classList[0]+' ok';fb.innerHTML='<strong>Correct.</strong> '+explanation;finish(item,true);onDone&&onDone(true);return;}
+    if(item._tries === 1){fb.className=fb.classList[0]+' hint';fb.innerHTML='<strong>Not quite. Try again.</strong> Hint: '+hint;return;}
+    fb.className=fb.classList[0]+' reveal';fb.innerHTML='<strong>The correct answer is now highlighted.</strong> '+explanation;finish(item,false);onDone&&onDone(false);
+  }
+  function finish(item,ok){
+    item.querySelectorAll('.opts .opt').forEach(b=>{b.disabled=true;if(b.dataset.v===item.dataset.ans)b.classList.add('right');});
+    item.dataset.done=ok?'right':'wrong';
+    const slot=item.dataset.slot&&document.getElementById(item.dataset.slot);
+    if(slot){slot.classList.add('filled');slot.querySelector('.st').textContent=item.dataset.ans;}
+  }
+  function bindChoice(item,onDone){
+    item.querySelectorAll('.opts .opt').forEach(b=>b.addEventListener('click',()=>{
+      if(item.dataset.done)return;
+      item.querySelectorAll('.opt.wrong').forEach(x=>x.classList.remove('wrong'));
+      const right=b.dataset.v===item.dataset.ans;
+      if(!right)b.classList.add('wrong');
+      twoAttempt(item,right,onDone);
+    }));
+  }
+  document.querySelectorAll('.activity .act-item').forEach(item=>bindChoice(item));
+  // machine tour
+  const panel=document.getElementById('tourpanel');
+  document.querySelectorAll('.tour .opt').forEach(b=>b.addEventListener('click',()=>{
+    document.querySelectorAll('.tour .opt').forEach(x=>x.setAttribute('aria-pressed','false'));
+    b.setAttribute('aria-pressed','true');b.dataset.seen='1';
+    panel.innerHTML='<strong>'+b.textContent+':</strong> '+b.dataset.info;
+    const seen=document.querySelectorAll('.tour .opt[data-seen="1"]').length,total=document.querySelectorAll('.tour .opt').length;
+    document.getElementById('tourcount').textContent='You have explored '+seen+' of '+total+' parts.';
+  }));
+  // learning check: a question counts as correct if answered right on try 1 or 2
+  const qs=[...document.querySelectorAll('.quiz-card')];let answered=0,score=0;
+  const res=document.getElementById('result'),retake=document.getElementById('retake');
+  qs.forEach(item=>bindChoice(item,ok=>{answered++;if(ok)score++;if(answered===qs.length){
+    const pct=Math.round(score/qs.length*100),pass=pct >= 75;
+    res.innerHTML=(pass?'You passed: ':'You scored ')+score+' of '+qs.length+'. '+(pass?'Nice work. You can move on.':'You need at least 4 of 5 correct to pass. Review the sections, then try again.');
+    res.style.color=pass?'#2D7D46':'#B03A2E';if(!pass)retake.hidden=false;}}));
+  retake&&retake.addEventListener('click',()=>{answered=0;score=0;res.textContent='';retake.hidden=true;
+    qs.forEach(it=>{delete it.dataset.done;it._tries=0;it.querySelectorAll('.opt').forEach(b=>{b.disabled=false;b.classList.remove('right','wrong');});const f=fbOf(it);f.className='quiz-feedback';f.textContent='';});
+    document.getElementById('quiz').scrollIntoView();});
+})();
+</script></body></html>

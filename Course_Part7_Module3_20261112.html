@@ -1,0 +1,231 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Part 7 | Module 3: Manufacturing Cybersecurity Basics</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Montserrat:ital,wght@0,400;0,600;0,700;0,800;1,400&display=swap" rel="stylesheet">
+<style>:root{--navy:#123A5C;--deep:#0B2C47;--teal:#7FCDCB;--tealtext:#2A7F7C;--yellow:#F5C518;--grey:#5F6672;--card:#F5F8FA;--strip:#E8ECEF;--border:#DDE4EA;--muted:#A9B6C2;--green:#2D7D46;--red:#B03A2E;--amber:#8A6500}
+*{box-sizing:border-box}
+body{margin:0;font-family:'Montserrat',Arial,sans-serif;color:var(--navy);background:#fff;line-height:1.6;font-size:16px}
+a{color:var(--navy)}
+.skip{position:absolute;left:-999px}.skip:focus{left:12px;top:12px;background:var(--yellow);padding:8px 12px;z-index:10}
+.top{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;padding:14px 32px;border-bottom:1px solid var(--border)}
+.brand{display:flex;align-items:center;gap:10px;font-weight:800;font-size:12px;letter-spacing:.08em}
+.course{font-size:11px;font-weight:700;letter-spacing:.08em;color:var(--grey)}
+.progress{display:flex;align-items:center;gap:14px;padding:10px 32px;background:var(--card);border-bottom:1px solid var(--border);flex-wrap:wrap}
+.plabel{font-size:11px;font-weight:800;letter-spacing:.12em}
+.track{flex:1;min-width:140px;height:10px;background:var(--border);border-radius:5px;overflow:hidden}
+.fill{height:100%;background:var(--yellow)}
+.ptext{font-size:13px;font-weight:700}
+.hero{background:var(--deep);color:#fff;display:flex;justify-content:space-between;align-items:center;padding:48px 32px;gap:24px}
+.heroin{max-width:720px}
+.eyebrow{font-size:12px;font-weight:800;letter-spacing:.16em;color:var(--tealtext);margin-bottom:6px}
+.eyebrow.light{color:var(--teal)}
+.pill{display:inline-block;background:var(--yellow);color:var(--deep);font-weight:800;font-size:12px;letter-spacing:.08em;border-radius:20px;padding:5px 16px;margin:6px 0 10px}
+h1{font-size:44px;line-height:1.15;margin:8px 0;color:#fff}
+.sub{font-size:18px;color:#fff;margin:0 0 18px}
+.meta{list-style:none;padding:0;margin:0;display:flex;flex-wrap:wrap;gap:10px}
+.meta li{border:1px solid #27435C;border-radius:20px;padding:5px 14px;font-size:13px;color:#DDE4EA}
+.chev{width:220px;flex-shrink:0}
+.tracker{position:sticky;top:0;z-index:5;display:flex;gap:6px;padding:10px 32px;background:#fff;border-bottom:1px solid var(--border);overflow-x:auto}
+.tracker a{font-size:11px;font-weight:700;letter-spacing:.1em;text-decoration:none;color:var(--grey);padding:6px 10px;border-bottom:4px solid var(--border);white-space:nowrap}
+.tracker a:hover,.tracker a:focus{color:var(--navy);border-bottom-color:var(--yellow)}
+main{max-width:1040px;margin:0 auto;padding:12px 24px 40px}
+.sec{padding:34px 0;border-bottom:1px solid var(--border)}
+h2{font-size:28px;line-height:1.25;margin:0 0 16px}
+h3{font-size:18px;margin:0 0 10px}
+h4{font-size:16px;margin:0 0 6px}
+.body p{max-width:760px}
+.q{margin-bottom:2px}
+.card{background:var(--card);border:1px solid var(--border);border-radius:10px;padding:20px 22px}
+.card.hi{background:var(--navy);color:#fff;border-color:var(--navy)}
+.card.hi h4{color:var(--yellow)}
+.cq{font-weight:600}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:20px}
+.three,.cards3{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin:18px 0}
+.checks{padding-left:0;list-style:none}.checks li{padding-left:28px;position:relative;margin:6px 0}.checks li:before{content:"✓";position:absolute;left:4px;color:var(--green);font-weight:800}
+.roadmap{list-style:none;padding:0;margin:0}.roadmap li{display:grid;grid-template-columns:26px 74px 1fr auto;gap:8px;align-items:center;padding:7px 0;border-bottom:1px solid var(--border);font-size:14px}
+.rk{font-weight:800;font-size:11px;letter-spacing:.08em;color:var(--tealtext)}.rmin{color:var(--grey);font-size:13px}
+.callout{border-radius:10px;padding:14px 18px;margin:16px 0;max-width:800px}
+.callout.key{background:var(--strip)}.callout.warn{background:#FFF6D6}.callout.ex{background:var(--card);border:1px solid var(--border)}
+ol.steps{padding-left:22px}ol.steps li{margin:8px 0}
+.flow{list-style:none;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:12px;margin:20px 0}
+.flow li{background:var(--card);border:1px solid var(--border);border-radius:10px;padding:14px;display:flex;flex-direction:column;gap:4px}
+.flow small{color:var(--grey)}
+.num{display:inline-flex;align-items:center;justify-content:center;width:30px;height:30px;border-radius:50%;background:var(--navy);color:var(--yellow);font-weight:800;font-size:14px;margin-right:10px;flex-shrink:0}
+.viz{margin:20px 0}.viz figcaption{font-size:13px;color:var(--grey);margin-top:6px}
+.chart{width:100%;height:auto;background:#fff;border:1px solid var(--border);border-radius:10px}
+.chart .ax{font-size:11px;fill:var(--grey);font-family:inherit}.chart .lim{font-size:11px;font-weight:700;font-family:inherit}
+svg .lab{font-size:13px;font-weight:700;fill:var(--navy);font-family:inherit}svg .ax{font-size:11px;fill:var(--grey);font-family:inherit}svg .lim{font-size:12px;font-weight:800;font-family:inherit}
+.datatable{font-size:13px;margin-top:6px}.datatable table{border-collapse:collapse;margin-top:6px;overflow-x:auto;display:block}.datatable th,.datatable td{border:1px solid var(--border);padding:4px 7px;text-align:center}
+.chart circle[data-hl="1"].show{fill:var(--red);r:7}
+.chip{display:inline-block;border-radius:16px;padding:4px 14px;font-size:12px;font-weight:800;letter-spacing:.06em;margin-bottom:10px;color:#fff}
+.z-acc{background:var(--green)}.z-rew{background:var(--yellow);color:var(--deep)}.z-rej{background:var(--red)}
+.note{background:var(--strip);border-radius:10px;padding:12px 16px}
+.ncr{border:2px solid var(--navy);border-radius:10px;padding:14px 18px;max-width:520px}.ncrhead{font-weight:800;font-size:13px;letter-spacing:.06em;margin-bottom:8px}
+.ncrrow{display:flex;gap:10px;align-items:flex-end;margin:8px 0;font-size:14px}.ncrrow span:first-child{width:130px}.ncrrow .line{flex:1;border-bottom:1px solid var(--muted);height:18px}
+.video{background:var(--card);border:1px solid var(--border);border-radius:10px;padding:18px 20px;margin-bottom:18px}
+.vbadge{font-size:11px;font-weight:800;letter-spacing:.1em;color:var(--tealtext)}
+.vplaceholder{background:var(--deep);color:#fff;border-radius:8px;padding:28px 20px;margin:10px 0;font-size:14px}
+details summary{cursor:pointer;font-weight:700}
+details summary h2{display:inline;font-size:22px}
+.lead{font-size:17px}.small{font-size:13px;color:var(--grey)}
+.act-item,.q-item{background:var(--card);border:1px solid var(--border);border-radius:10px;padding:18px 20px;margin:16px 0}
+.stem{display:flex;align-items:flex-start;font-weight:600;margin:0 0 12px}
+.opts{display:flex;flex-wrap:wrap;gap:10px}.q-item .opts{flex-direction:column}
+.opt,.btn,.chk-lim{font:inherit;font-size:15px;text-align:left;background:#fff;color:var(--navy);border:2px solid var(--border);border-radius:8px;padding:10px 14px;cursor:pointer}
+.opt:hover,.opt:focus,.btn:focus,.chk-lim:focus{border-color:var(--navy);outline:3px solid var(--yellow);outline-offset:1px}
+.opt.right{border-color:var(--green);background:#E3F2E7}.opt.wrong{border-color:var(--red);background:#F9E3E0}
+.opt:disabled{cursor:default}
+.btn,.chk-lim{background:var(--navy);color:#fff;border-color:var(--navy);font-weight:700}
+.fb{margin:10px 0 0;font-size:15px}.fb.hint{color:var(--amber)}.fb.ok{color:var(--green)}.fb.reveal{color:var(--red)}
+.limits{display:flex;flex-wrap:wrap;gap:14px;align-items:flex-end;margin-bottom:6px}.limits label{display:flex;flex-direction:column;font-size:13px;font-weight:700}
+.limits input{font:inherit;padding:8px;border:2px solid var(--border);border-radius:8px;width:150px;margin-top:4px}
+.result{margin-top:20px;font-size:18px;font-weight:700}
+.complete{background:var(--deep);color:#fff;border-radius:14px;padding:34px 32px;margin:34px 0}.complete h2{color:#fff}.upnext{color:var(--yellow);font-weight:800;font-size:18px}
+.terms dt{font-weight:800;margin-top:12px}.terms dd{margin:2px 0 0}
+.sources li{margin:8px 0;font-size:14px;word-break:break-word}
+sup a{text-decoration:none;font-weight:700;color:var(--tealtext)}
+.foot{border-top:1px solid var(--border);padding:16px 32px;font-size:12px;color:var(--grey)}
+@media(max-width:760px){.two,.three,.cards3{grid-template-columns:1fr}.hero{flex-direction:column;align-items:flex-start;padding:32px 16px}h1{font-size:32px}.chev{width:140px}.top,.progress,.tracker{padding-left:16px;padding-right:16px}main{padding:8px 16px 32px}.roadmap li{grid-template-columns:26px 1fr auto}.rk{display:none}}
+@media print{.tracker,.skip{display:none}}
+[hidden]{display:none!important}
+
+.cards4{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin:18px 0}.cards2{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin:18px 0}
+.cards4 .card,.cards3 .card,.cards2 .card{margin:0}
+.tablewrap{overflow-x:auto;margin:16px 0}
+table.cmp{border-collapse:collapse;width:100%;font-size:14px;min-width:520px}
+table.cmp th,table.cmp td{border:1px solid var(--border);padding:9px 11px;text-align:left;vertical-align:top}
+table.cmp thead th{background:var(--navy);color:#fff;font-weight:700}
+table.cmp tbody th{background:var(--card);color:var(--navy);font-weight:700;white-space:nowrap}
+table.cmp tbody tr:nth-child(even) td{background:#FAFBFC}
+@media(max-width:900px){.cards4{grid-template-columns:1fr 1fr}}
+@media(max-width:560px){.cards4,.cards2{grid-template-columns:1fr}}
+
+.quiz-card{background:var(--card);border:1px solid var(--border);border-radius:10px;padding:18px 20px;margin:16px 0}
+.quiz-card .opts{flex-direction:column}
+.quiz-feedback{margin:10px 0 0;font-size:15px}.quiz-feedback.hint{color:var(--amber)}.quiz-feedback.ok{color:var(--green)}.quiz-feedback.reveal{color:var(--red)}
+a.cite{text-decoration:none;font-weight:700;color:var(--tealtext)}
+table.code code{font-family:Consolas,'Courier New',monospace;font-size:15px}
+table.cmp caption{caption-side:top;text-align:left;margin-bottom:6px;font-weight:700}
+.tour{display:flex;flex-wrap:wrap;gap:10px;margin:14px 0}
+.tourpanel{background:var(--strip);border-radius:10px;padding:12px 16px;min-height:52px;max-width:800px}
+.tour .opt[aria-pressed="true"]{border-color:var(--navy);background:#FFF6D6}
+.timeline{list-style:none;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin:14px 0}
+.timeline li{border:2px dashed var(--border);border-radius:10px;padding:10px;min-height:64px;font-size:14px}
+.timeline li.filled{border-style:solid;border-color:var(--green);background:#E3F2E7}
+.timeline .tn{font-weight:800;color:var(--tealtext);font-size:12px;letter-spacing:.08em;display:block}
+.datatable caption{text-align:left}
+.card.hi .small{color:#DDE4EA}.card.hi a.cite{color:#7FCDCB}.card.hi .cq{color:#fff}
+.flipbtn{margin-top:8px}.flipans{margin-top:8px;font-weight:600}
+</style></head><body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="top"><div class="brand"><svg width="22" height="17" viewBox="0 0 22 17" aria-hidden="true"><path d="M0 0h11l11 8.5L11 17H0l11-8.5z" fill="#7FCDCB"/></svg><span>UNIVERSAL TECH MOVEMENT</span></div>
+<div class="course">Advanced Manufacturing Foundations Course  |  PART 7  |  MODULE 3 OF 3</div></header>
+<div class="hero"><div class="heroin"><div class="eyebrow light">PART 7  |  DIGITAL MANUFACTURING / INDUSTRY 4.0</div><span class="pill">MODULE 3 OF 3</span>
+<h1>Manufacturing Cybersecurity Basics</h1><p class="sub">Spot it, stop, and report it</p>
+<ul class="meta"><li>⏱ About 1 hour</li><li>✅ Passing score: 75%</li><li>🎯 5-question learning check</li><li>No prior experience needed</li></ul></div>
+<svg class="chev" viewBox="0 0 220 120" aria-hidden="true"><path d="M0 0h60l50 60-50 60H0l50-60z" fill="#fff"/><path d="M90 0h60l50 60-50 60H90l50-60z" fill="#7FCDCB"/></svg></div>
+<nav class="tracker" aria-label="Module sections"><a href="#sec1">WHY PLANTS</a><a href="#sec2">THREATS</a><a href="#sec3">PROTECT</a><a href="#sec4">WHO TO TELL</a><a href="#quiz">LEARNING CHECK</a></nav>
+<main id="main">
+<section class="sec intro"><div class="two"><div class="card"><div class="eyebrow">WHAT YOU WILL LEARN</div><h3>By the end of this module, you will be able to:</h3><ul class="checks"><li>Explain why connected plants are targets</li><li>Recognize phishing, ransomware, and unauthorized access</li><li>Name simple habits that protect your plant</li><li>Explain who to tell when something seems wrong</li></ul></div>
+<div class="card"><div class="eyebrow">MODULE ROADMAP</div><h3>Here is what you will do</h3><ol class="roadmap"><li><span class="ricon" aria-hidden="true">▶</span><span class="rk">Watch</span><span class="rt">Spot It, Stop, Report It</span><span class="rmin">3 min</span></li><li><span class="ricon" aria-hidden="true">📄</span><span class="rk">Read</span><span class="rt">Why Plants Are Targets</span><span class="rmin">6 min</span></li><li><span class="ricon" aria-hidden="true">📄</span><span class="rk">Read</span><span class="rt">Common Threats</span><span class="rmin">8 min</span></li><li><span class="ricon" aria-hidden="true">📄</span><span class="rk">Read</span><span class="rt">Protect Your Plant</span><span class="rmin">6 min</span></li><li><span class="ricon" aria-hidden="true">📄</span><span class="rk">Read</span><span class="rt">Who to Tell</span><span class="rmin">6 min</span></li><li><span class="ricon" aria-hidden="true">🖱</span><span class="rk">Activity</span><span class="rt">Spot the Threat</span><span class="rmin">8 min</span></li><li><span class="ricon" aria-hidden="true">✅</span><span class="rk">Check</span><span class="rt">Learning Check</span><span class="rmin">10 min</span></li></ol></div></div></section>
+<section id="sec1" class="sec"><div class="eyebrow">SECTION 1  ·  WHY PLANTS</div><h2>Why plants are targets</h2>
+<div class="video"><div class="vbadge">▶ WATCH FIRST · ABOUT 3 MINUTES</div><h4>Spot It, Stop, Report It</h4>
+<div class="vplaceholder" role="note">Video coming soon. This video will appear here once it is recorded.</div>
+<details><summary>Read the transcript</summary><p>Welcome to Module 3, the last module in Part 7. Connected plants bring big benefits, but they also open new doors for attackers. In this module, you will learn common cyber threats and simple steps that help keep your plant safe.</p><p>Plants have two kinds of systems. Information technology, or IT, handles email and business data. Operational technology, or OT, runs the machines and processes. As more machines connect to networks, attackers have more ways in. An attack on OT can stop production and can even affect safety.</p><p>Here are common threats you may see. Phishing is a fake email, text, or call that tries to trick you into clicking a link, opening a file, or sharing a password. Ransomware is harmful software that locks files and systems until a ransom is paid. Unauthorized access means someone gets into a system who should not be there. And a USB drive you find can carry harmful software.</p><p>Small habits make a big difference. Use strong passwords and never share them. Check before you click a link or open a file. Never plug in a USB drive you found. Lock your screen when you step away. And report anything that seems odd.</p><p>If you think something is wrong, stop. Do not try to fix it yourself. Report it right away to your supervisor and your plant&#x27;s IT, OT, or security contact, and follow your site&#x27;s procedure. Your company may also report incidents to CISA, the national cyber defense agency.</p><p>Picture this. At a composites plant, the touch screen on a machine starts changing settings by itself. The right move is to stop, keep people clear, and report it right away. Trained staff will check it.</p><p>Now it is your turn. Read through the module, then try the Spot the Threat activity. Then take the short learning check to finish Part 7.</p></details></div>
+<div class="body"><p>Plants have two kinds of systems:<a class="cite" href="#src-7" aria-label="Source 7"><sup>7</sup></a></p>
+<figure class="viz"><svg viewBox="0 0 760 260" class="chart" role="img" aria-labelledby="itT itD"><title id="itT">IT and OT, and ways an attacker can get in</title><desc id="itD">Two boxes. IT handles email, office computers, and business data. OT runs and watches machines, such as PLCs and machine touch screens. Ways in, shown with arrows: email, remote access, USB drives, and sensor or network links.</desc>
+<g font-family="Montserrat,Arial,sans-serif"><rect x="20" y="20" width="330" height="140" rx="12" fill="#F5F8FA" stroke="#123A5C" stroke-width="2"/><text x="40" y="52" font-size="16" font-weight="800" fill="#2A7F7C">IT: information technology</text>
+<text x="40" y="84" font-size="14" fill="#123A5C">Email and office computers</text><text x="40" y="110" font-size="14" fill="#123A5C">Business data and orders</text>
+<rect x="410" y="20" width="330" height="140" rx="12" fill="#123A5C"/><text x="430" y="52" font-size="16" font-weight="800" fill="#F5C518">OT: operational technology</text>
+<text x="430" y="84" font-size="14" fill="#FFFFFF">PLCs and controllers</text><text x="430" y="110" font-size="14" fill="#FFFFFF">Machine touch screens</text>
+<line x1="350" y1="90" x2="410" y2="90" stroke="#5F6672" stroke-width="3" stroke-dasharray="6 4"/><path d="M95 230 L95 172 m-8 10 l8 -10 l8 10" stroke="#B03A2E" stroke-width="3" fill="none"/><text x="95" y="250" text-anchor="middle" font-size="13" font-weight="700" fill="#B03A2E">Email</text><path d="M275 230 L275 172 m-8 10 l8 -10 l8 10" stroke="#B03A2E" stroke-width="3" fill="none"/><text x="275" y="250" text-anchor="middle" font-size="13" font-weight="700" fill="#B03A2E">Remote access</text><path d="M455 230 L455 172 m-8 10 l8 -10 l8 10" stroke="#B03A2E" stroke-width="3" fill="none"/><text x="455" y="250" text-anchor="middle" font-size="13" font-weight="700" fill="#B03A2E">USB drive</text><path d="M635 230 L635 172 m-8 10 l8 -10 l8 10" stroke="#B03A2E" stroke-width="3" fill="none"/><text x="635" y="250" text-anchor="middle" font-size="13" font-weight="700" fill="#B03A2E">Sensor link</text></g></svg><figcaption>IT and OT, and common ways in.</figcaption></figure>
+<div class="tablewrap"><table class="cmp"><caption>IT vs. OT</caption><thead><tr><th scope="col"></th><th scope="col">IT</th><th scope="col">OT</th></tr></thead><tbody>
+<tr><th scope="row">Stands for</th><td>Information technology</td><td>Operational technology</td></tr>
+<tr><th scope="row">What it handles</th><td>Email, office computers, business data</td><td>Systems that run and watch machines and processes</td></tr>
+<tr><th scope="row">Examples</th><td>Email, ordering software</td><td>PLCs, machine touch screens</td></tr></tbody></table></div>
+<p>Sensors, remote access, and network links can each be a way in. An attack on OT can stop production and can even affect safety.<a class="cite" href="#src-7" aria-label="Source 7"><sup>7</sup></a></p>
+<div class="callout ex"><strong>Scenario:</strong> At a chip plant in Central Texas, one infected laptop on the wrong network could stop production tools.</div></div></section>
+<section id="sec2" class="sec"><div class="eyebrow">SECTION 2  ·  THREATS</div><h2>Common threats</h2>
+<div class="body"><p>Here are common threats you may see:</p>
+<div class="cards4"><div class="card"><h4>Phishing</h4><p>A fake email, text, or call that tries to trick you into clicking, opening a file, or sharing a password.<a class="cite" href="#src-8" aria-label="Source 8"><sup>8</sup></a></p></div>
+<div class="card hi"><h4>Ransomware</h4><p>Malware that locks files and systems and demands payment.<a class="cite" href="#src-9" aria-label="Source 9"><sup>9</sup></a></p></div>
+<div class="card"><h4>Unauthorized access</h4><p>Someone gets into a system who is not allowed to be there.<a class="cite" href="#src-7" aria-label="Source 7"><sup>7</sup></a></p></div>
+<div class="card"><h4>Found USB drive</h4><p>It may carry malware.<a class="cite" href="#src-7" aria-label="Source 7"><sup>7</sup></a></p></div></div>
+<div class="callout ex"><strong>Scenario:</strong> Ransomware locks the computers that run a food processing line in Georgia. The line stops until the problem is fixed.</div></div></section>
+<section id="sec3" class="sec"><div class="eyebrow">SECTION 3  ·  PROTECT</div><h2>Protect your plant</h2>
+<div class="body"><p>Small habits block many attacks:<a class="cite" href="#src-7" aria-label="Source 7"><sup>7</sup></a><sup>,</sup><a class="cite" href="#src-8" aria-label="Source 8"><sup>8</sup></a></p>
+<div class="cards4" role="group" aria-label="Threat and Response cards">
+<div class="card"><h4>Phishing</h4><p>Urgent message with a link or a password request.</p><button type="button" class="opt flipbtn" aria-expanded="false" aria-controls="todo1">Show what to do</button><p class="flipans" id="todo1" hidden>Do not click. Report it using your site's process.</p></div>
+<div class="card"><h4>Ransomware</h4><p>Files lock and a message demands payment.</p><button type="button" class="opt flipbtn" aria-expanded="false" aria-controls="todo2">Show what to do</button><p class="flipans" id="todo2" hidden>Stop and report it right away. Do not pay.</p></div>
+<div class="card"><h4>Unauthorized access</h4><p>Someone asks for your password or login.</p><button type="button" class="opt flipbtn" aria-expanded="false" aria-controls="todo3">Show what to do</button><p class="flipans" id="todo3" hidden>Never share it. Report the request.</p></div>
+<div class="card hi"><h4>Found USB drive</h4><p>A drive you did not bring in.</p><button type="button" class="opt flipbtn" aria-expanded="false" aria-controls="todo4">Show what to do</button><p class="flipans" id="todo4" hidden>Do not plug it in. Turn it in to IT or security.</p></div></div>
+<ul><li>Use strong passwords, and never share them.</li><li>Check before you click a link or open a file.</li><li>Never plug in a USB drive you found.</li><li>Lock your screen when you step away.</li><li>Report anything that seems odd.</li></ul>
+<div class="callout key"><strong>Warning signs of phishing:</strong> urgent or scary wording, requests for passwords or money, links or senders that look a little off.<a class="cite" href="#src-8" aria-label="Source 8"><sup>8</sup></a></div></div></section>
+<section id="sec4" class="sec"><div class="eyebrow">SECTION 4  ·  WHO TO TELL</div><h2>Who to tell</h2>
+<div class="body"><p>If you think something is wrong:</p>
+<ol class="flow"><li><strong>1. Stop</strong><small>Do not try to fix it yourself</small></li><li><strong>2. Report</strong><small>Your supervisor and your IT, OT, or security contact</small></li><li><strong>3. Follow</strong><small>Your site's procedure</small></li></ol>
+<p>Unauthorized access, a disruption, or misuse of a system can be a cyber incident. Your company may also report incidents to CISA, the national cyber defense agency.<a class="cite" href="#src-10" aria-label="Source 10"><sup>10</sup></a></p>
+<div class="callout ex"><strong>Scenario:</strong> At a composites plant in Western North Carolina, the touch screen on a machine starts changing settings by itself. The operator stops, keeps people clear, and reports it.</div>
+<div class="callout warn"><strong>Site note:</strong> Every plant has its own reporting steps. Ask your supervisor who your IT, OT, or security contact is.</div></div></section>
+<section class="sec activity" id="activity"><div class="eyebrow">PRACTICE  ·  NOT GRADED</div><h2>Activity: Spot the Threat</h2>
+<p class="lead">Read each situation. Choose the threat and the right response.</p>
+
+<p class="small">You get one hint if you miss. Miss again and we will show you the answer and explain why.</p>
+<div class="act-item" data-ans="Phishing. Do not click. Report it."><p class="stem"><span class="num">1</span>An email says your paycheck is on hold. It asks you to log in through a link right now.</p><div class="opts" role="group" aria-label="Choose an answer for item 1"><button type="button" class="opt" data-v="Click the link to fix your paycheck">Click the link to fix your paycheck</button><button type="button" class="opt" data-v="Phishing. Do not click. Report it.">Phishing. Do not click. Report it.</button><button type="button" class="opt" data-v="Forward it to coworkers so they can check too">Forward it to coworkers so they can check too</button></div><p class="fb" aria-live="polite" data-hint="Urgent requests and links that ask you to log in are warning signs." data-explanation="This is phishing. Do not click the link. Report it using your site&#x27;s process, then delete it if your site says to."></p></div>
+<div class="act-item" data-ans="Do not plug it in. Turn it in to IT or security."><p class="stem"><span class="num">2</span>You find a USB drive in the parking lot labeled &quot;Pay Raises 2027.&quot;</p><div class="opts" role="group" aria-label="Choose an answer for item 2"><button type="button" class="opt" data-v="Plug it into a shop computer to find the owner">Plug it into a shop computer to find the owner</button><button type="button" class="opt" data-v="Do not plug it in. Turn it in to IT or security.">Do not plug it in. Turn it in to IT or security.</button><button type="button" class="opt" data-v="Take it home to check it">Take it home to check it</button></div><p class="fb" aria-live="polite" data-hint="A found drive could carry harmful software." data-explanation="Do not plug it in. A found USB drive can carry malware into plant systems. Turn it in to IT or security."></p></div>
+<div class="act-item" data-ans="Ransomware. Stop and report it right away."><p class="stem"><span class="num">3</span>Files on the shared drive will not open. A message demands payment to unlock them.</p><div class="opts" role="group" aria-label="Choose an answer for item 3"><button type="button" class="opt" data-v="Pay the money to get the files back">Pay the money to get the files back</button><button type="button" class="opt" data-v="Ransomware. Stop and report it right away.">Ransomware. Stop and report it right away.</button><button type="button" class="opt" data-v="Restart every computer on the line">Restart every computer on the line</button></div><p class="fb" aria-live="polite" data-hint="Which threat locks files and asks for money?" data-explanation="This is ransomware. Stop and report it right away so trained staff can respond. Do not pay or try to fix it yourself."></p></div>
+<div class="act-item" data-ans="Do not share it. Hang up and report the call."><p class="stem"><span class="num">4</span>Someone you do not know calls and says they are from IT. They ask for your password to fix your account.</p><div class="opts" role="group" aria-label="Choose an answer for item 4"><button type="button" class="opt" data-v="Give the password, since they say they are from IT">Give the password, since they say they are from IT</button><button type="button" class="opt" data-v="Do not share it. Hang up and report the call.">Do not share it. Hang up and report the call.</button><button type="button" class="opt" data-v="Text the password to them instead">Text the password to them instead</button></div><p class="fb" aria-live="polite" data-hint="Would real IT staff ask for your password?" data-explanation="Never share your password. This could be phishing by phone or an attempt at unauthorized access. Hang up and report it."></p></div>
+<div class="act-item" data-ans="Stop, keep people clear, and report it right away."><p class="stem"><span class="num">5</span>The touch screen on your machine starts changing settings by itself.</p><div class="opts" role="group" aria-label="Choose an answer for item 5"><button type="button" class="opt" data-v="Try to change the settings back yourself">Try to change the settings back yourself</button><button type="button" class="opt" data-v="Stop, keep people clear, and report it right away.">Stop, keep people clear, and report it right away.</button><button type="button" class="opt" data-v="Ignore it until the end of the shift">Ignore it until the end of the shift</button></div><p class="fb" aria-live="polite" data-hint="Should you fix it yourself, or get the right people involved?" data-explanation="Stop, keep people clear, and report it right away to your supervisor and your IT, OT, or security contact. Trained staff will check it."></p></div>
+</section>
+<section class="sec quiz" id="quiz"><div class="eyebrow">LEARNING CHECK</div><h2>Learning Check: 5 questions</h2>
+<p class="lead">Passing score 75%: you need at least 4 out of 5 correct. If you miss a question, you will get a hint and one more try. A question counts as correct if you get it right on either try. If you miss it twice, we will show you the right answer and explain why, and that question counts as incorrect.</p>
+<div class="quiz-card" data-ans="1"><p class="stem"><span class="num">1</span>Why are connected plants a target for cyberattacks?</p><div class="opts" role="group" aria-label="Question 1 options"><button type="button" class="opt" data-v="0">A. Machines are too old to be attacked</button><button type="button" class="opt" data-v="1">B. Machines on a network give attackers more ways in, and an attack can stop production</button><button type="button" class="opt" data-v="2">C. Only office computers can be attacked</button><button type="button" class="opt" data-v="3">D. Plants never use networks</button></div><div class="quiz-feedback" aria-live="polite" data-hint="Think about what happens when machines connect to a network." data-explanation="Each network connection can be a way in, and an attack on operational technology can stop production."></div></div>
+<div class="quiz-card" data-ans="1"><p class="stem"><span class="num">2</span>Scenario: An email says &quot;Your account will be locked in 1 hour. Click here to log in.&quot; What is this most likely?</p><div class="opts" role="group" aria-label="Question 2 options"><button type="button" class="opt" data-v="0">A. A normal reminder</button><button type="button" class="opt" data-v="1">B. Phishing</button><button type="button" class="opt" data-v="2">C. A software update</button><button type="button" class="opt" data-v="3">D. A safety drill</button></div><div class="quiz-feedback" aria-live="polite" data-hint="Urgent warnings with a login link are a common trick." data-explanation="This is most likely phishing. Do not click. Report it using your site&#x27;s process."></div></div>
+<div class="quiz-card" data-ans="1"><p class="stem"><span class="num">3</span>What does ransomware do?</p><div class="opts" role="group" aria-label="Question 3 options"><button type="button" class="opt" data-v="0">A. Speeds up computers</button><button type="button" class="opt" data-v="1">B. Locks files and systems and demands payment to unlock them</button><button type="button" class="opt" data-v="2">C. Backs up your files</button><button type="button" class="opt" data-v="3">D. Cleans viruses off computers</button></div><div class="quiz-feedback" aria-live="polite" data-hint="The name has a clue: ransom." data-explanation="Ransomware is malware that locks files and systems until a ransom is paid."></div></div>
+<div class="quiz-card" data-ans="1"><p class="stem"><span class="num">4</span>Scenario: You find a USB drive near the break room. What should you do?</p><div class="opts" role="group" aria-label="Question 4 options"><button type="button" class="opt" data-v="0">A. Plug it in to see who owns it</button><button type="button" class="opt" data-v="1">B. Do not plug it in. Turn it in to IT or security.</button><button type="button" class="opt" data-v="2">C. Give it to a coworker</button><button type="button" class="opt" data-v="3">D. Throw it in the trash without telling anyone</button></div><div class="quiz-feedback" aria-live="polite" data-hint="A found drive could carry harmful software." data-explanation="Do not plug it in. Turn it in to IT or security so it does not bring malware into plant systems."></div></div>
+<div class="quiz-card" data-ans="1"><p class="stem"><span class="num">5</span>Scenario: The touch screen on a machine starts acting oddly and changing settings. What should you do first?</p><div class="opts" role="group" aria-label="Question 5 options"><button type="button" class="opt" data-v="0">A. Try to fix the settings yourself</button><button type="button" class="opt" data-v="1">B. Stop and report it right away to your supervisor and your IT, OT, or security contact</button><button type="button" class="opt" data-v="2">C. Wait until next week</button><button type="button" class="opt" data-v="3">D. Unplug every machine in the plant</button></div><div class="quiz-feedback" aria-live="polite" data-hint="Who should handle a possible cyber incident?" data-explanation="Stop and report it right away, and follow your site&#x27;s procedure. Trained staff will check it."></div></div>
+<div class="result" id="result" aria-live="polite"></div><button type="button" id="retake" class="btn" hidden>Retake the learning check</button></section>
+<section class="complete" id="wrap" aria-label="Part 7 complete"><div class="eyebrow light">PART 7 COMPLETE</div><h2>Part 7 complete - 7 of 9 Parts finished in the Advanced Manufacturing Foundations Course.</h2><p class="upnext">Up Next: Part 8 - Applied Math for Advanced Manufacturing.</p><p>Great work. You can now explain the core technologies of a smart factory, what a digital twin does, and how to help keep a connected plant safe.</p></section>
+<section class="sec refs"><details open><summary><h2>Key terms</h2></summary><dl class="terms"><dt>Cybersecurity</dt><dd>Protecting computers, networks, machines, and data from attacks.</dd><dt>Information Technology (IT)</dt><dd>Systems for business data, such as email, office computers, and ordering.</dd><dt>Operational Technology (OT)</dt><dd>Systems that run and watch machines and processes, such as PLCs and machine touch screens.</dd><dt>Phishing</dt><dd>A fake email, text, or call that tries to trick you into clicking a link, opening a file, or sharing a password.</dd><dt>Malware</dt><dd>Harmful software, such as a virus.</dd><dt>Ransomware</dt><dd>Malware that locks files and systems and demands payment to unlock them.</dd><dt>Unauthorized Access</dt><dd>When someone gets into a system who is not allowed to be there.</dd><dt>Incident Reporting</dt><dd>Telling the right people right away when you think a cyber problem has happened.</dd></dl></details>
+<details><summary><h2>Sources</h2></summary><p class="small">APA 7th edition. Numbers match the superscripts in this module and the Part 7 section of the course Sources document.</p><ol class="sources"><li id="src-7" value="7">Stouffer, K., Pease, M., Tang, C., Zimmerman, T., Pillitteri, V., Lightman, S., Hahn, A., Saravia, S., Sherule, A., &amp; Thompson, M. (2023). Guide to operational technology (OT) security (NIST Special Publication 800-82r3). National Institute of Standards and Technology. <a href="https://csrc.nist.gov/pubs/sp/800/82/r3/final">https://csrc.nist.gov/pubs/sp/800/82/r3/final</a></li><li id="src-8" value="8">Cybersecurity and Infrastructure Security Agency. (n.d.). Recognize and report phishing. <a href="https://www.cisa.gov/secure-our-world/recognize-and-report-phishing">https://www.cisa.gov/secure-our-world/recognize-and-report-phishing</a></li><li id="src-9" value="9">Cybersecurity and Infrastructure Security Agency. (2023). Ransomware 101. <a href="https://www.cisa.gov/stopransomware/ransomware-101">https://www.cisa.gov/stopransomware/ransomware-101</a></li><li id="src-10" value="10">Cybersecurity and Infrastructure Security Agency. (n.d.). Report a cyber issue. <a href="https://www.cisa.gov/report">https://www.cisa.gov/report</a></li></ol></details></section>
+</main>
+<footer class="foot">Universal Tech Movement  |  Part 7, Module 3: Manufacturing Cybersecurity Basics  |  Advanced Manufacturing Foundations Course</footer>
+<script>
+(function(){
+  function fbOf(item){return item.querySelector('.quiz-feedback, .fb');}
+  function twoAttempt(item,isRight,onDone){
+    const fb=fbOf(item);const hint=fb.dataset.hint, explanation=fb.dataset.explanation;
+    item._tries=(item._tries||0)+1;
+    if(isRight){fb.className=fb.classList[0]+' ok';fb.innerHTML='<strong>Correct.</strong> '+explanation;finish(item,true);onDone&&onDone(true);return;}
+    if(item._tries === 1){fb.className=fb.classList[0]+' hint';fb.innerHTML='<strong>Not quite. Try again.</strong> Hint: '+hint;return;}
+    fb.className=fb.classList[0]+' reveal';fb.innerHTML='<strong>The correct answer is now highlighted.</strong> '+explanation;finish(item,false);onDone&&onDone(false);
+  }
+  function finish(item,ok){
+    item.querySelectorAll('.opts .opt').forEach(b=>{b.disabled=true;if(b.dataset.v===item.dataset.ans)b.classList.add('right');});
+    item.dataset.done=ok?'right':'wrong';
+    const slot=item.dataset.slot&&document.getElementById(item.dataset.slot);
+    if(slot){slot.classList.add('filled');slot.querySelector('.st').textContent=item.dataset.label||item.dataset.ans;}
+  }
+  function bindChoice(item,onDone){
+    item.querySelectorAll('.opts .opt').forEach(b=>b.addEventListener('click',()=>{
+      if(item.dataset.done)return;
+      item.querySelectorAll('.opt.wrong').forEach(x=>x.classList.remove('wrong'));
+      const right=b.dataset.v===item.dataset.ans;
+      if(!right)b.classList.add('wrong');
+      twoAttempt(item,right,onDone);
+    }));
+  }
+  document.querySelectorAll('.activity .act-item').forEach(item=>bindChoice(item));
+  document.querySelectorAll('.flipbtn').forEach(b=>b.addEventListener('click',()=>{
+    const a=document.getElementById(b.getAttribute('aria-controls'));const open=a.hidden;a.hidden=!open;
+    b.setAttribute('aria-expanded',String(open));b.textContent=open?'Hide what to do':'Show what to do';}));
+  const qs=[...document.querySelectorAll('.quiz-card')];let answered=0,score=0;
+  const res=document.getElementById('result'),retake=document.getElementById('retake');
+  qs.forEach(item=>bindChoice(item,ok=>{answered++;if(ok)score++;if(answered===qs.length){
+    const pct=Math.round(score/qs.length*100),pass=pct >= 75;
+    res.innerHTML=(pass?'You passed: ':'You scored ')+score+' of '+qs.length+'. '+(pass?'Nice work. You can move on.':'You need at least 4 of 5 correct to pass. Review the sections, then try again.');
+    res.style.color=pass?'#2D7D46':'#B03A2E';if(!pass)retake.hidden=false;}}));
+  retake&&retake.addEventListener('click',()=>{answered=0;score=0;res.textContent='';retake.hidden=true;
+    qs.forEach(it=>{delete it.dataset.done;it._tries=0;it.querySelectorAll('.opt').forEach(b=>{b.disabled=false;b.classList.remove('right','wrong');});const f=fbOf(it);f.className='quiz-feedback';f.textContent='';});
+    document.getElementById('quiz').scrollIntoView();});
+})();
+</script></body></html>
