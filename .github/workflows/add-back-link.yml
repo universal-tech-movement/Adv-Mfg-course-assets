@@ -1,0 +1,47 @@
+name: Add Back Link to HTML Files
+
+on:
+  workflow_dispatch: # Allows you to run this manually with a button click
+
+permissions:
+  contents: write # Allows the workflow to commit the updated files back to your repo
+
+jobs:
+  update-html:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Insert back link after body tag
+        run: |
+          python3 -c '
+          import glob, re
+
+          snippet = """<div style="text-align:right;padding:6px 32px;background:#fff;font-family:\x27Montserrat\x27,Arial,sans-serif;font-size:12px;font-weight:400;"><a href="index.html" style="color:#123A5C;text-decoration:none;">&larr; Back to course index</a></div>"""
+
+          for filepath in glob.glob("**/*.html", recursive=True):
+              # Skip the index page itself
+              if filepath.endswith("index.html"):
+                  continue
+              
+              with open(filepath, "r", encoding="utf-8") as f:
+                  content = f.read()
+              
+              # Only insert if the back link is not already present
+              if "Back to course index" not in content:
+                  # Matches <body> as well as <body class="..."> or <body style="...">
+                  new_content = re.sub(r"(<body[^>]*>)", r"\1\n" + snippet, content, count=1, flags=re.IGNORECASE)
+                  if new_content != content:
+                      with open(filepath, "w", encoding="utf-8") as f:
+                          f.write(new_content)
+                      print(f"Updated: {filepath}")
+          '
+
+      - name: Commit and push changes
+        run: |
+          git config --local user.email "github-actions[bot]@https://github.com"
+          git config --local user.name "github-actions[bot]"
+          git add .
+          git diff --quiet && git diff --staged --quiet || git commit -m "Batch add back-to-index link to HTML pages"
+          git push
